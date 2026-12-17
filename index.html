@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ELIAS SPIRIT | عالم الأبراج والفلك</title>
+<meta name="description" content="اكتشف برجك، توقعاتك الفلكية، الحب، المال، العمل والتوافق بين الأبراج مع ELIAS SPIRIT.">
+<style>
+:root{
+ --bg:#090909;--panel:#141414;--panel2:#1b1915;
+ --gold:#d5b16a;--gold2:#f2d89e;--text:#f4efe5;
+ --muted:#b7ad9c;--line:#393126;--red:#a83d35;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Tahoma,Arial,sans-serif;line-height:1.9;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+ background:linear-gradient(140deg,#17130d,#080808 70%);
+ border-bottom:1px solid var(--line);
+ padding:25px 16px 18px;text-align:center;
+}
+.logo{font-size:34px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+.logo-sub{color:var(--muted);font-size:13px;letter-spacing:2px}
+.flag{font-size:23px;margin-top:8px}
+nav{
+ display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+ padding:13px;background:#100e0b;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid var(--line)
+}
+nav a{
+ padding:7px 12px;border:1px solid #493c27;border-radius:20px;
+ font-size:13px;color:var(--gold2)
+}
+nav a:hover{background:#302515}
+main{max-width:1100px;margin:auto;padding:20px 15px}
+.hero{
+ text-align:center;padding:45px 20px;margin:15px 0 30px;
+ border:1px solid var(--line);border-radius:18px;
+ background:radial-gradient(ellipse at top,#352817 0%,#17120c 38%,#101010 78%);
+}
+.hero h1{font-size:30px;color:var(--gold2);margin:0 0 10px}
+.hero p{color:var(--muted);max-width:700px;margin:10px auto}
+.gold{color:var(--gold)}
+.section{margin:38px 0}
+.section-title{
+ text-align:center;color:var(--gold2);font-size:25px;
+ margin-bottom:8px
+}
+.section-desc{text-align:center;color:var(--muted);margin:0 auto 22px;max-width:750px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{
+ background:linear-gradient(145deg,#191714,#111);
+ border:1px solid var(--line);border-radius:15px;padding:18px;
+}
+.card h3{color:var(--gold);margin:0 0 8px}
+.card p{color:#d1c8b9;margin:6px 0}
+.sign-card{text-align:center;transition:.2s}
+.sign-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.sign-symbol{font-size:38px;color:var(--gold)}
+.sign-name{font-size:21px;color:var(--gold2);font-weight:bold}
+.small{font-size:13px;color:var(--muted)}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ padding:22px;border-radius:16px;margin:15px 0
+}
+label{display:block;color:var(--gold2);margin:10px 0 5px}
+input,select{
+ width:100%;padding:12px;border-radius:9px;
+ border:1px solid #51432d;background:#090909;color:white;
+ outline:none
+}
+input:focus,select:focus{border-color:var(--gold)}
+button.primary{
+ background:linear-gradient(110deg,#b58a43,#e5c987);
+ color:#17120a;border:0;border-radius:9px;padding:12px 20px;
+ font-weight:bold;margin-top:14px;width:100%
+}
+button.secondary{
+ background:#211b12;color:var(--gold2);
+ border:1px solid var(--gold);border-radius:9px;padding:9px 14px
+}
+.result{
+ display:none;background:#211b12;border:1px solid var(--gold);
+ border-radius:12px;padding:18px;margin-top:16px
+}
+.result h3{color:var(--gold2);margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0}
+.tab{
+ background:#17130e;color:var(--gold2);border:1px solid #57452b;
+ border-radius:20px;padding:8px 14px
+}
+.tab.active{background:var(--gold);color:#17120a}
+.content-text{white-space:pre-line;color:#e0d8ca;line-height:2.1}
+.reading{display:none}
+.reading.active{display:block}
+footer{
+ text-align:center;padding:30px 15px;color:var(--muted);
+ border-top:1px solid var(--line);margin-top:50px
+}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.badge{color:var(--gold);font-size:13px}
+.notice{color:var(--muted);font-size:12px}
+ul{padding-right:22px}
+li{margin:5px 0}
+@media(max-width:600px){
+ .logo{font-size:26px}.hero h1{font-size:24px}
+ nav{position:relative}
+ main{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ELIAS SPIRIT</div>
+ <div class="logo-sub">ASTROLOGY • SPIRITUALITY • HOROSCOPE</div>
+ <div class="flag">🇱🇧</div>
+ <div class="small">عالم الأبراج والأسرار الفلكية</div>
+</header>
+
+<nav>
+ <a href="#discover">اكتشف برجك</a>
+ <a href="#signs">الأبراج الـ12</a>
+ <a href="#forecast">التوقعات</a>
+ <a href="#love">الحب والتوافق</a>
+ <a href="#birthchart">خريطتك الفلكية</a>
+ <a href="#chinese">البرج الصيني</a>
+</nav>
+
+<main>
+
+<section class="hero">
+ <div class="badge">أهلاً فيك بعالم ELIAS SPIRIT</div>
+ <h1>اكتشف أسرار برجك ومستقبلك الفلكي</h1>
+ <p>
+ كل برج عنده شخصية مختلفة، طريقة حب مختلفة، وطموحات وتحديات خاصة فيه.
+ اكتشف تفاصيل برجك، تعرّف على نقاط قوتك، وشوف شو بتحكي الرموز الفلكية عنك.
+ </p>
+ <a href="#discover"><button class="primary" style="max-width:260px">اكتشف برجي هلّق ✨</button></a>
+</section>
+
+<section class="section" id="discover">
+ <h2 class="section-title">✨ ما بتعرف برجك؟ اكتشف برجك</h2>
+ <p class="section-desc">
+ مش ضروري تكون بتعرف بالأبراج! بس حط تاريخ ميلادك ومنساعدك تعرف برجك الشمسي.
+ </p>
+ <div class="panel">
+  <label for="birthDate">شو تاريخ ميلادك؟</label>
+  <input type="date" id="birthDate">
+  <button class="primary" onclick="discoverSign()">اكتشف برجي</button>
+  <div class="result" id="signResult"></div>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <h3>ما بتعرف ساعة ولادتك؟</h3>
+   <p>ولا يهمّك! فينا نبلّش بتاريخ ميلادك ونشرحلك شو المعلومات اللي فينا نعرفها، وشو المعلومات اللي بتحتاج ساعة ولادة دقيقة.</p>
+  </div>
+  <div class="card">
+   <h3>بدك تعرف طالعك؟</h3>
+   <p>الطالع بيتغيّر خلال اليوم، ولهيك منحتاج تاريخ الولادة وساعتها ومكانها لنحسبه بشكل صحيح.</p>
+  </div>
+  <div class="card">
+   <h3>بدك تعرف برج القمر؟</h3>
+   <p>القمر مرتبط بالقراءة الفلكية للمشاعر والعالم الداخلي. حسابه بيتطلب موقع القمر الفعلي وقت الولادة.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="signs">
+ <h2 class="section-title">الأبراج الفلكية الـ12</h2>
+ <p class="section-desc">اختار برجك واقرأ تحليل مفصّل عن شخصيتك وحبك وشغلك وحياتك.</p>
+ <div class="grid" id="signGrid"></div>
+</section>
+
+<section class="section" id="signDetails">
+ <div class="panel" id="signDetailPanel">
+  <h2 class="section-title">تحليل الأبراج بالتفصيل</h2>
+  <p class="section-desc">اختار أي برج من القائمة فوق لتشوف التحليل الكامل.</p>
+ </div>
+</section>
+
+<section class="section" id="forecast">
+ <h2 class="section-title">🔮 شو حابب تعرف عن توقعاتك؟</h2>
+ <p class="section-desc">اختار نوع القراءة اللي بدك ياها.</p>
+ <div class="panel">
+  <label for="forecastSign">اختار برجك</label>
+  <select id="forecastSign"></select>
+  <div class="tabs" id="forecastTabs">
+   <button class="tab active" data-type="today">اليوم</button>
+   <button class="tab" data-type="tomorrow">بكرا</button>
+   <button class="tab" data-type="week">هالأسبوع</button>
+   <button class="tab" data-type="month">هالشهر</button>
+   <button class="tab" data-type="year">هالسنة</button>
+   <button class="tab" data-type="love">الحب</button>
+   <button class="tab" data-type="work">الشغل والمال</button>
+   <button class="tab" data-type="family">العيلة</button>
+   <button class="tab" data-type="personal">التطور الشخصي</button>
+  </div>
+  <button class="primary" onclick="showForecast()">اعرض توقعاتي</button>
+  <div class="result" id="forecastResult"></div>
+ </div>
+ <p class="notice">القراءات هون محتوى فلكي عام حسب البرج المختار، مش حساب عبور الكواكب الشخصي.</p>
+</section>
+
+<section class="section" id="love">
+ <h2 class="section-title">❤️ التوافق بين الأبراج</h2>
+ <p class="section-desc">بدك تعرف كيف ممكن يكون التفاهم بينك وبين شخص بتحبّه؟ اختار البرجين.</p>
+ <div class="panel">
+  <label for="signOne">برجك إنت</label>
+  <select id="signOne"></select>
+  <label for="signTwo">برج الشخص التاني</label>
+  <select id="signTwo"></select>
+  <button class="primary" onclick="compatibility()">حلّل التوافق بيناتنا</button>
+  <div class="result" id="compatResult"></div>
+ </div>
+</section>
+
+<section class="section" id="birthchart">
+ <h2 class="section-title">🌌 خريطتك الفلكية الشخصية</h2>
+ <p class="section-desc">
+ خريطة الميلاد بتعتمد على تاريخ الولادة وساعتها ومكانها. هالمعلومات بتساعد بتحديد الطالع والبيوت ومواقع الكواكب.
+ </p>
+ <div class="panel">
+  <label for="chartDate">تاريخ الولادة</label>
+  <input type="date" id="chartDate">
+  <label for="chartTime">ساعة الولادة</label>
+  <input type="time" id="chartTime">
+  <label for="chartPlace">مدينة وبلد الولادة</label>
+  <input type="text" id="chartPlace" placeholder="مثلاً: بيروت، لبنان">
+  <button class="primary" onclick="prepareChart()">جهّز بيانات خريطتي</button>
+  <div class="result" id="chartResult"></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>الشمس ☀️</h3><p>بتدلّ بالقراءة الفلكية على الهوية الأساسية وطريقة التعبير عن الذات.</p></div>
+  <div class="card"><h3>القمر 🌙</h3><p>بيرتبط بالمشاعر والاحتياجات الداخلية وطريقة التعامل مع الإحساس بالأمان.</p></div>
+  <div class="card"><h3>الطالع ↗</h3><p>بيرتبط بالانطباع الأول وطريقة التفاعل مع العالم الخارجي.</p></div>
+  <div class="card"><h3>البيوت الفلكية</h3><p>بتقسّم الخريطة لمجالات مثل العلاقات والعمل والمال والعيلة والتغيير.</p></div>
+ </div>
+ <p class="notice">هالنموذج بيجمع معلومات الولادة فقط. ما بيعرض مواقع كواكب أو طالع محسوب قبل ربطه بمحرك حساب فلكي موثوق.</p>
+</section>
+
+<section class="section" id="chinese">
+ <h2 class="section-title">🐉 اكتشف برجك الصيني</h2>
+ <p class="section-desc">البرج الصيني بيعتمد على سنة الولادة، وأحياناً على تاريخ بداية السنة القمرية الصينية.</p>
+ <div class="panel">
+  <label for="chineseYear">سنة ميلادك</label>
+  <input type="number" id="chineseYear" placeholder="مثلاً: 1995" min="1900" max="2100">
+  <button class="primary" onclick="chineseSign()">اكتشف برجي الصيني</button>
+  <div class="result" id="chineseResult"></div>
+  <p class="notice">النتيجة حسب السنة فقط؛ إذا كنت مولود بأول السنة، لازم نتحقق من تاريخ رأس السنة الصينية لتحديد البرج بدقة.</p>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="section-title">✨ شو فيك تكتشف كمان؟</h2>
+ <div class="grid">
+  <div class="card"><h3>💞 الحب والزواج</h3><p>قراءة عن أسلوبك بالعلاقة، شو بتحتاج من الشريك، وكيف بتعبّر عن مشاعرك.</p></div>
+  <div class="card"><h3>💰 المال والنجاح</h3><p>تعرّف على علاقتك بالتخطيط والطموح والفرص المهنية من منظور برجك.</p></div>
+  <div class="card"><h3>🏡 العيلة والبيت</h3><p>قراءة عن الروابط العائلية، الراحة النفسية، والاستقرار.</p></div>
+  <div class="card"><h3>✈️ السفر والتغيير</h3><p>تأملات فلكية عن حب الاستكشاف والتجديد والخروج من الروتين.</p></div>
+  <div class="card"><h3>🌟 نقاط القوة</h3><p>اكتشف الصفات اللي ممكن تساعدك تتقدم وتواجه التحديات.</p></div>
+  <div class="card"><h3>🌙 الجانب الخفي</h3><p>تعرّف على الجوانب اللي يمكن ما بتظهر للناس من شخصيتك.</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="logo">ELIAS SPIRIT</div>
+ <p>كل الحقوق محفوظة لموقع ELIAS SPIRIT</p>
+ <p class="small">المحتوى الفلكي هون للقراءة والترفيه والتأمل الشخصي.</p>
+ <p class="small">🇱🇧 صُنع بحب وباللغة اللبنانية</p>
+</footer>
+
+<script>
+const signs=[
+{
+id:"aries",name:"الحمل",english:"Widder",symbol:"♈",dates:"21 آذار – 19 نيسان",element:"النار",planet:"المريخ",
+personality:`إنت من الأشخاص اللي عندن طاقة قوية وروح مبادرة. بتحب تبدأ الأشياء وما بتستنى حدا يعطيك الإذن لتعمل الخطوة الأولى. عندك حماس واضح، وبتحب تحس إنك عم تتقدم بحياتك وما عم توقف بمحلّك.
+
+بتحب الصراحة وبتفضّل الشخص يحكي معك بشكل مباشر. أوقات ممكن تكون سريع بردّة فعلك، خصوصاً لما تحس إن حدا عم يقيّد حريتك أو يقلّل من قيمتك. بس بنفس الوقت، عندك قدرة ترجع توقف على إجريك حتى بعد الفترات الصعبة.
+
+من نقاط قوتك الشجاعة والمبادرة والحماس. ومن الأمور اللي ممكن تشتغل عليها الصبر، والتفكير قبل اتخاذ القرارات، وإعطاء الآخرين فرصة يشرحوا وجهة نظرهم.`,
+love:`بالحب، بتحب العلاقة اللي فيها حياة وحماس وصدق. ما بتحب البرودة ولا التلاعب بالمشاعر. لما تنجذب لشخص، غالباً بتكون واضح باهتمامك وبتحب تشوف تجاوب من الطرف التاني.
+
+بدك شريك يحترم استقلاليتك، ويكون عنده شخصية وحياة خاصة فيه. العلاقة بالنسبة إلك لازم يكون فيها شغف، بس كمان احترام ومساحة لكل شخص.
+
+إذا صار خلاف، حاول ما تخلي لحظة غضب تحكي بدالك. أوقات كلمة هادية بتعمل فرق أكبر من نقاش طويل.`,
+work:`بالشغل، بتحب المبادرة والتحديات والمشاريع اللي بتعطيك مجال تتحرك وتثبت قدراتك. ممكن تبرع بالمجالات اللي بدها سرعة قرار، قيادة، أو أفكار جديدة.
+
+مالياً، الأفضل توازن بين الحماس والتخطيط. قبل أي قرار كبير، خذ وقتك وقارن الخيارات وحط أولويات واضحة.`,
+family:`مع العيلة، بتحب تحمي الأشخاص القريبين منك وبتوقف حدّهم وقت الحاجة. ممكن تكون مباشر زيادة أوقات، بس نيتك غالباً إنك تحل المشكلة بسرعة.
+
+حاول تسمع للآخرين للآخر، حتى لو كنت مقتنع إنك عرفت الحل من أول دقيقة.`,
+growth:`المرحلة الأهم لإلك هي تتعلم إن القوة مش دايماً بالسرعة. في خطوات بدها صبر، وفي أهداف بتحتاج نفس طويل.
+
+لما تجمع بين شجاعتك والتنظيم، بتقدر تحوّل الأفكار لخطوات عملية وتبني نتائج ثابتة.`
+},
+{
+id:"taurus",name:"الثور",english:"Stier",symbol:"♉",dates:"20 نيسان – 20 أيار",element:"التراب",planet:"الزهرة",
+personality:`إنت بتحب الاستقرار وبتفضّل تبني حياتك خطوة خطوة. ما بتحب التغيير المفاجئ، وبتحتاج وقت لتثق بالناس وتقتنع بالقرارات الكبيرة.
+
+عندك حس عملي، وبتعرف قيمة التعب والجهد. لما تحط هدف براسك، غالباً بتكمل فيه حتى لو الطريق أخد وقت. بتحب الأشياء الجميلة والراحة والأجواء اللي بتحسسك بالأمان.
+
+أوقات ممكن تتمسك برأيك زيادة عن اللزوم، أو ترفض التغيير لأنك متعود على طريقة معينة. المرونة بتساعدك تكتشف فرص ما كنت منتبه إلها.`,
+love:`بالعلاقة، بتدور على الأمان والوفاء والاستمرارية. ما بتنجذب بسهولة للكلام الكبير إذا ما كان وراه تصرّفات. بالنسبة إلك، الاهتمام الحقيقي بيظهر بالتفاصيل الصغيرة وبالوجود وقت الحاجة.
+
+لما تحب، بتحب تبني شي ثابت. بس مهم ما يتحول حب الاستقرار لخوف من التغيير أو لغيرة وتملك.`,
+work:`بتحب الشغل المنظّم والنتائج الملموسة. عندك قدرة على الصبر ومتابعة التفاصيل، وبتناسبك المشاريع اللي بدها استمرارية ومسؤولية.
+
+بالمصاري، بتحب تعرف وين عم تروح ميزانيتك. التخطيط والادخار ممكن يكونوا نقاط قوة عندك، بس اترك مجال كمان للمرونة.`,
+family:`العيلة والبيت ممكن يكونوا مصدر راحة كبير إلك. بتحب الأجواء الدافية واللقاءات اللي فيها محبة وهدوء.
+
+وجودك غالباً بيعطي إحساس بالثبات، بس تذكّر إنك مش مسؤول تحل كل شي لحالك.`,
+growth:`التغيير مش عدوّك. أوقات خطوة صغيرة خارج منطقة الراحة بتفتحلك باب جديد.
+
+جرّب تسمح للأمور تتطور من دون ما تحس إنك خسرت السيطرة.`
+},
+{
+id:"gemini",name:"الجوزاء",english:"Zwillinge",symbol:"♊",dates:"21 أيار – 20 حزيران",element:"الهوا",planet:"عطارد",
+personality:`عندك فضول وبتحب تعرف وتسأل وتكتشف. بتملّ من الروتين بسرعة، وبتستمتع بالحكي وتبادل الأفكار والتعرّف على ناس جدد.
+
+عقلك سريع وبتقدر تشوف الموضوع من أكتر من زاوية. أوقات بتكون عندك أفكار كتيرة بنفس الوقت، وبتحتاج ترتّب أولوياتك حتى ما تتشتت.
+
+التواصل نقطة قوة عندك، بس حاول تعطي حالك وقت تكمّل الشي اللي بلّشت فيه قبل ما تنتقل لفكرة جديدة.`,
+love:`بالحب، الحوار مهم كتير بالنسبة إلك. بدك شخص يحكي معك، يسمعك، يضحك معك ويشاركك أفكاره.
+
+العلاقة اللي فيها فضول وتجديد بتشدّك. بس بنفس الوقت، الاستمرارية والوضوح مهمين حتى ما يصير في سوء فهم.`,
+work:`بتحب المجالات اللي فيها تواصل ومعلومات وتعلّم. ممكن تنجح بأعمال الكتابة والتعليم والتسويق والإعلام أو أي مجال فيه أفكار متجددة.
+
+حاول ما تفتح مشاريع أكتر من قدرتك على المتابعة. ركّز على هدفين أو ثلاثة بدل عشرة أهداف.`,
+family:`بتحب الأجواء الاجتماعية والحكي والضحك. ممكن تكون الشخص اللي بيخفف التوتر وبيفتح المواضيع.
+
+بس انتبه إنك ما تتهرب من الحوارات الجدية بالمزح أو بتغيير الموضوع.`,
+growth:`التحدي إلك هو التركيز. مش كل فكرة لازم تتحول لمشروع، ومش كل فرصة لازم تقول إلها نعم.
+
+لما تختار اتجاه واضح وتعطيه وقت، بتشوف نتيجة أقوى.`
+},
+{
+id:"cancer",name:"السرطان",english:"Krebs",symbol:"♋",dates:"21 حزيران – 22 تموز",element:"المي",planet:"القمر",
+personality:`إنت حساس وبتنتبه للتفاصيل العاطفية اللي غيرك ممكن ما يلاحظها. بتهمك الروابط القريبة وبتحب تحس إنك بمكان آمن ومع ناس بتفهمك.
+
+عندك ذاكرة قوية للمواقف والمشاعر. ممكن تفرح من كلمة بسيطة، وممكن تتأثر من تصرف صغير. هالشي بيعطيك تعاطف، بس أوقات بيخليك تحمل الأمور بقلبك أكتر من اللازم.
+
+من المهم تتعلم تحط حدود صحية وما تعتبر كل مشكلة مسؤوليتك.`,
+love:`بالعاطفة، بدك اهتمام وحنان وإحساس بالأمان. ما بتكتفي بعلاقة سطحية، وبتحب تعرف إن الشخص موجود معك بصدق.
+
+لما تتضايق، حاول تحكي عن اللي جواتك بدل ما تنسحب وتنتظر الطرف التاني يفهم لحاله. الوضوح بيحمي العلاقة.`,
+work:`بتشتغل منيح لما تحس إن البيئة مريحة وفيها احترام. عندك قدرة تفهم احتياجات الناس وتنتبه للتفاصيل.
+
+حاول تفصل بين ضغط الشغل ومشاعرك الشخصية، وخلي قراراتك المالية مبنية على معلومات واضحة.`,
+family:`العيلة والذكريات والبيت إلهم مكانة كبيرة عندك. بتحب تكون موجود للناس اللي بتحبهم، وبتفرح لما تحس إنك عم تعطيهم دعم.
+
+بس كمان إنت بحاجة لوقت خاص فيك وراحة من المسؤوليات.`,
+growth:`مشاعرك مهمة، بس مش لازم تتحكم بكل قرار. تعلّم تميّز بين الإحساس والخوف، وبين الحدس والافتراض.
+
+اهتم براحتك النفسية مثل ما بتهتم براحة غيرك.`
+},
+{
+id:"leo",name:"الأسد",english:"Löwe",symbol:"♌",dates:"23 تموز – 22 آب",element:"النار",planet:"الشمس",
+personality:`عندك حضور وبتحب تترك بصمتك وين ما كنت. بتقدّر الكرامة والاحترام، وبتحب تحس إن تعبك ومجهودك مش عم يروحوا بلا تقدير.
+
+قلبك كبير، وعندك رغبة تساند الناس اللي بتحبهم. ممكن تكون كريم بالوقت والاهتمام، وبتحب تشوف الأشخاص القريبين منك ناجحين ومبسوطين.
+
+أوقات ممكن تتأثر إذا ما أخدت التقدير اللي كنت متوقعه. تذكّر إن قيمتك مش مرتبطة بتصفيق الناس.`,
+love:`بالحب، بتحب الاهتمام الواضح والتقدير المتبادل. ما بتحب العلاقة الباردة أو اللي فيها غموض مستمر.
+
+بدك شريك يفتخر فيك، بس كمان يعطيك مساحة تكون على طبيعتك. حاول تسمع احتياجات الطرف التاني مثل ما بتحب هو يسمع احتياجاتك.`,
+work:`عندك طموح وبتحب الأعمال اللي بتسمحلك تظهر مهاراتك. القيادة والإبداع وتحمل المسؤولية ممكن يكونوا نقاط قوة.
+
+مالياً، انتبه للمصاريف اللي هدفها بس المظاهر. النجاح الحقيقي هو التوازن بين الاستمتاع والتخطيط.`,
+family:`بتحب تجمع الناس وتخلق جو حلو. ممكن تكون سند للعيلة، خصوصاً لما حدا يحتاج تشجيع أو مساعدة.
+
+خلي مساحة للآخرين يعبّروا عن حالهم بطريقتهم، مش ضروري الكل يشوف الأمور متلك.`,
+growth:`الثقة بالنفس قوة، والتواضع كمان قوة. لما تجمع بين الاثنين، بتصير قدرتك على التأثير بالناس أكبر.
+
+ركّز على الإنجاز الحقيقي مش بس على الصورة اللي بتظهر فيها.`
+},
+{
+id:"virgo",name:"العذراء",english:"Jungfrau",symbol:"♍",dates:"23 آب – 22 أيلول",element:"التراب",planet:"عطارد",
+personality:`بتحب النظام وبتنتبه للتفاصيل. عندك قدرة تلاحظ أشياء صغيرة ممكن غيرك يمرق عنها، وبتحب تفهم كيف الأمور شغالة قبل ما تاخد قرار.
+
+بتحاول تعمل شغلك بأفضل طريقة، وبتزعجك الفوضى والوعود اللي ما بتتنفذ. هالاهتمام بالجودة نقطة قوة، بس ممكن يتحول أوقات لنقد قاسي لحالك.
+
+مش مطلوب تكون كامل حتى تكون ناجح. أوقات الإنجاز الجيد أحسن من انتظار الكمال.`,
+love:`بالحب، بتعبّر عن اهتمامك من خلال الأفعال والتفاصيل. ممكن تتذكر أشياء صغيرة وتساعد الشريك بطريقة عملية.
+
+بدك وضوح واحترام وثقة. حاول ما تحلل كل كلمة وكل تصرف زيادة عن اللزوم، وخلي مجال للعفوية.`,
+work:`التنظيم والتحليل والمتابعة من نقاط قوتك. بتناسبك الأعمال اللي بدها دقة ومسؤولية وترتيب.
+
+بالمصاري، التخطيط بيساعدك. بس ما تخلي الخوف من الغلط يمنعك من دراسة فرص جديدة.`,
+family:`بتحب تساعد وتكون مفيد للناس القريبين منك. ممكن تعبّر عن محبتك من خلال الاهتمام بالتفاصيل اليومية.
+
+تذكّر إن مش كل شخص بيحتاج نصيحة؛ أوقات الناس بدها بس حدا يسمعها.`,
+growth:`خفّف الضغط عن حالك. مش كل تفصيل لازم يكون مثالي، ومش كل غلطة معناها فشل.
+
+تعلّم تلاحظ إنجازاتك مثل ما بتلاحظ الأشياء اللي بعدها ناقصة.`
+},
+{
+id:"libra",name:"الميزان",english:"Waage",symbol:"♎",dates:"23 أيلول – 22 تشرين الأول",element:"الهوا",planet:"الزهرة",
+personality:`بتحب التوازن والجمال والعلاقات اللي فيها احترام. غالباً بتحاول تشوف وجهات النظر المختلفة قبل ما تحكم، وبتزعجك الأجواء المشحونة والخلافات المستمرة.
+
+عندك ذوق وقدرة على التواصل بطريقة لطيفة. بس أوقات رغبتك ترضي الجميع ممكن تخليك تأجل قرار لازم تاخده.
+
+تذكّر إن إرضاء الناس كلهم مش ممكن، وإن رأيك إله قيمة حتى لو اختلف مع غيرك.`,
+love:`العلاقة بالنسبة إلك شراكة وتفاهم. بتحب الاهتمام المتبادل، الحوار الهادي، والإحساس إن الطرفين عم يبذلوا جهد.
+
+ما تخبي رأيك بس حتى تحافظ على الهدوء. العلاقة الصحية بتتحمل الاختلاف لما يكون في احترام.`,
+work:`بتبرع بالأعمال اللي فيها تعاون وتفاوض وتواصل أو حس جمالي. عندك قدرة تشوف كيف ممكن تجمع بين وجهات نظر مختلفة.
+
+بالقرارات المالية، حاول توازن بين رغبتك بالأشياء الجميلة وبين ميزانيتك الحقيقية.`,
+family:`بتحب الأجواء الهادية واللقاءات اللي فيها تفاهم. ممكن تلعب دور الوسيط وقت الخلافات.
+
+بس مش لازم تكون دايماً الشخص اللي يصلّح كل شي بين الجميع.`,
+growth:`القرار الواضح أفضل من التردد الطويل. اسأل حالك شو بدك إنت، مش بس شو بيرضي الآخرين.
+
+التوازن الحقيقي بيبدأ لما تحترم احتياجاتك كمان.`
+},
+{
+id:"scorpio",name:"العقرب",english:"Skorpion",symbol:"♏",dates:"23 تشرين الأول – 21 تشرين الثاني",element:"المي",planet:"بلوتو والمريخ",
+personality:`شخصيتك عميقة وبتحب تفهم الأمور من جذورها. ما بترضى دايماً بالأجوبة السطحية، وبتنتبه للتفاصيل والتصرفات اللي ممكن تكشف أكتر من الكلام.
+
+الثقة عندك مهمة، وما بتعطيها بسرعة. لما ترتاح لشخص، ممكن تكون وفيّ ومخلص بشكل كبير.
+
+أوقات ممكن تحتفظ بمشاعرك وما تحكي عنها. التعبير الواضح بيساعدك بدل ما تترك الشكوك تكبر.`,
+love:`بالحب، بتدور على الصدق والعمق والوفاء. ما بتحب العلاقات اللي فيها لعب أو غموض متعمد.
+
+الثقة بتنبنى مع الوقت، ومن المهم ما تخلي تجربة قديمة تحكم على كل علاقة جديدة. الغيرة والخوف ما لازم يصيروا أساس العلاقة.`,
+work:`عندك قدرة تركز وتبحث وتتابع الأمور المعقدة. ممكن تبرع بالمجالات اللي بدها تحليل وصبر وسرية مهنية.
+
+بالمال، خليك واضح مع حالك بالأهداف والمخاطر، وما تعتمد على الانطباع وحده.`,
+family:`بتحمي الأشخاص القريبين منك، وبتفضّل العلاقات القوية على العلاقات السطحية.
+
+حاول تعطي مجال للحوار بدل ما تفترض إنك لازم تعرف كل شي من دون ما حدا يحكي.`,
+growth:`التغيير الداخلي ممكن يكون مصدر قوة. مش ضروري تضل متمسك بكل شي صار بالماضي.
+
+سامح حالك على أخطاء قديمة، وخلي التجارب تعلّمك بدل ما تحبسك.`
+},
+{
+id:"sagittarius",name:"القوس",english:"Schütze",symbol:"♐",dates:"22 تشرين الثاني – 21 كانون الأول",element:"النار",planet:"المشتري",
+personality:`بتحب الحرية والتجربة واكتشاف أشياء جديدة. عندك فضول تجاه العالم، وبتستمتع بالتعلم والسفر والنقاشات اللي بتفتحلك أفكار مختلفة.
+
+غالباً بتفضّل الصراحة، وبتحب تحكي رأيك من دون لف ودوران. بس انتبه إن الصراحة بدها كمان مراعاة لمشاعر الآخرين.
+
+ممكن تتحمس لبداية جديدة بسرعة، والمهم تعطي المشاريع وقت لتكبر.`,
+love:`بالحب، بدك علاقة فيها ثقة ومساحة ومرح. بتحب الشريك اللي بيشاركك الاهتمامات وبيشجعك تكتشف الحياة.
+
+الالتزام مش معناه تخسر حريتك. العلاقة القوية بتعطي الطرفين مساحة وأمان بنفس الوقت.`,
+work:`بتحب المجالات اللي فيها تعلّم وتواصل وسفر أو تنوع. ممكن تملّ من الروتين الطويل إذا ما كان فيه تحدي.
+
+حاول تحوّل أفكارك الكبيرة لخطة عملية بمراحل واضحة.`,
+family:`بتحب الأجواء المرحة واللقاءات اللي فيها قصص وضحك. ممكن تشجع الناس القريبين منك يجرّبوا أشياء جديدة.
+
+انتبه ما توعد بأكتر من الوقت اللي عندك.`,
+growth:`الحرية بتصير أقوى لما يكون معها مسؤولية. اختار هدف مهم والتزم فيه حتى تشوف نتيجته.
+
+مش كل طريق جديد لازم تترك كرماله الطريق اللي بلّشت فيه.`
+},
+{
+id:"capricorn",name:"الجدي",english:"Steinbock",symbol:"♑",dates:"22 كانون الأول – 19 كانون الثاني",element:"التراب",planet:"زحل",
+personality:`عندك حس بالمسؤولية وبتحب تبني شي إله قيمة على المدى الطويل. ما بتقتنع بسهولة بالحلول السريعة، وبتفضّل تشوف نتيجة ملموسة للتعب.
+
+ممكن تبين جدي أو هادي من برا، بس عندك طموحات وأفكار كبيرة. بتحب تعتمد على حالك، وأوقات بتنسى تطلب المساعدة حتى لما تحتاجها.
+
+خلي النجاح يشمل راحتك وحياتك الشخصية، مش بس الإنجازات.`,
+love:`بالعلاقة، بتفضّل الجدية والثقة والاستقرار. ممكن تحتاج وقت قبل ما تفتح قلبك، بس لما ترتاح بتقدّر الوفاء والالتزام.
+
+عبّر عن مشاعرك بالكلام كمان، مش بس بالأفعال. الطرف التاني مش دايماً بيعرف شو عم تفكر.`,
+work:`بتحب الأهداف الواضحة والمسؤوليات اللي بتسمحلك تتقدم. عندك قدرة على التنظيم والصبر وبناء النتائج بالتدريج.
+
+التخطيط المالي مفيد إلك، بس لا تنسى إن الحياة مش كلها شغل وتأجيل للراحة.`,
+family:`بتحس بالمسؤولية تجاه العيلة، وبتحب تكون شخص يعتمدوا عليه.
+
+بس لازم تتذكر إنك مش مضطر تشيل كل الأعباء وحدك. المشاركة بتقوّي الروابط.`,
+growth:`الطموح مهم، بس الراحة مش كسل. اعطي حالك وقت تستمتع باللي حققته.
+
+تعلّم تحتفل بالخطوات الصغيرة قبل ما توصل للهدف الكبير.`
+},
+{
+id:"aquarius",name:"الدلو",english:"Wassermann",symbol:"♒",dates:"20 كانون الثاني – 18 شباط",element:"الهوا",planet:"أورانوس وزحل",
+personality:`بتحب الأفكار الجديدة وبتفضّل تفكر بطريقتك الخاصة. عندك اهتمام بالأشياء المختلفة، وممكن تشوف حلول غير تقليدية لمشاكل الناس.
+
+بتقدّر استقلاليتك وما بتحب حدا يفرض عليك كيف تعيش أو تفكر. أوقات ممكن تبين بعيد عاطفياً، مع إنك بتهمك العلاقات اللي فيها احترام وفهم.
+
+حاول توازن بين حاجتك للمساحة وبين التواصل مع الناس القريبين منك.`,
+love:`بالحب، الصداقة والتفاهم العقلي مهمين عندك. بتحب شخص يحترم أفكارك ويتركلك مجال تكون على طبيعتك.
+
+بس العلاقة بدها كمان حضور واهتمام واضح. مش كل شي بينحل بالمنطق؛ أوقات المشاعر بدها كلمة حلوة.`,
+work:`بتحب الابتكار والأفكار اللي بتغير طريقة العمل. ممكن تناسبك المجالات التقنية والإبداعية والاجتماعية.
+
+حاول تحوّل أفكارك المميزة لخطة قابلة للتنفيذ، وما تترك التفاصيل العملية للآخرين دائماً.`,
+family:`بتحب تحافظ على شخصيتك واستقلاليتك، وبتقدّر العلاقات اللي ما فيها ضغط.
+
+شارك الناس القريبين منك أفكارك ومشاعرك بشكل أوضح حتى يفهموا احتياجاتك.`,
+growth:`اختلافك ممكن يكون نقطة قوة، بس مش ضروري تكون مختلف بكل موقف.
+
+اسمع للآخرين، وخلي أفكارك تتطور لما تتعلم معلومات جديدة.`
+},
+{
+id:"pisces",name:"الحوت",english:"Fische",symbol:"♓",dates:"19 شباط – 20 آذار",element:"المي",planet:"نبتون والمشتري",
+personality:`عندك خيال واسع وحساسية تجاه الأجواء والناس. ممكن تلتقط مشاعر الآخرين بسرعة، وبتحب الفن والموسيقى والأشياء اللي فيها معنى وإحساس.
+
+عندك تعاطف، وبتحب تساعد الناس اللي بتحبهم. بس أوقات ممكن تعطي أكتر من طاقتك أو تتجاهل احتياجاتك حتى ما تزعّل غيرك.
+
+الحدود الواضحة مش قسوة؛ هي طريقة تحافظ فيها على راحتك.`,
+love:`بالحب، بتبحث عن الحنان والتفاهم والارتباط العميق. بتحب الشخص اللي يسمعك ويحترم حساسيتك وما يستهين بمشاعرك.
+
+حاول تفرّق بين الصورة اللي بتتمنى تكون عليها العلاقة وبين الواقع. الحوار الواضح بيحمي قلبك.`,
+work:`الخيال والإبداع والتعاطف ممكن يساعدوك بمجالات فنية أو إنسانية أو فيها تواصل مع الناس.
+
+حتى تحقق أهدافك، حاول تحط جدول بسيط وتحوّل الأفكار لخطوات صغيرة.`,
+family:`بتحب تساعد وتخفف عن الناس القريبين منك. أوقات بتحس بمشاكلهم كأنها مشاكلك.
+
+تعلّم تقول لا لما تكون تعبان، وما تحمل حالك مسؤولية مشاعر الجميع.`,
+growth:`اهتم بأحلامك، بس اربطها بخطوات واقعية. خليك قريب من إحساسك، وتأكد كمان من المعلومات قبل القرارات المهمة.
+
+إنت كمان بتستحق الاهتمام اللي بتعطيه للآخرين.`
+}
+];
+
+const forecastTypes={
+today:"توقعات اليوم",
+tomorrow:"توقعات بكرا",
+week:"توقعات هالأسبوع",
+month:"توقعات هالشهر",
+year:"توقعات هالسنة",
+love:"الحب والعلاقات",
+work:"الشغل والمال",
+family:"العيلة والبيت",
+personal:"التطور الشخصي"
+};
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function populateSelects(){
+ const options=signs.map((s,i)=>`<option value="${i}">${s.symbol} ${s.name}</option>`).join("");
+ ["forecastSign","signOne","signTwo"].forEach(id=>{
+  document.getElementById(id).innerHTML=options;
+ });
+}
+function renderSigns(){
+ document.getElementById("signGrid").innerHTML=signs.map((s,i)=>`
+ <button class="card sign-card" onclick="showSign(${i})" style="color:inherit">
+  <div class="sign-symbol">${s.symbol}</div>
+  <div class="sign-name">${s.name}</div>
+  <div class="small">${s.dates}</div>
+  <div class="small">العنصر: ${s.element}</div>
+ </button>`).join("");
+}
+function showSign(i){
+ const s=signs[i];
+ const panel=document.getElementById("signDetailPanel");
+ panel.innerHTML=`
+ <div style="text-align:center">
+  <div class="sign-symbol" style="font-size:55px">${s.symbol}</div>
+  <h2 class="section-title">${s.name} – ${s.english}</h2>
+  <p class="small">${s.dates} | العنصر: ${s.element} | الكوكب المرتبط: ${s.planet}</p>
+ </div>
+ <hr>
+ <h3 class="gold">🌟 شخصيتك وطبيعتك</h3>
+ <p class="content-text">${s.personality}</p>
+ <hr>
+ <h3 class="gold">❤️ الحب والعلاقات</h3>
+ <p class="content-text">${s.love}</p>
+ <hr>
+ <h3 class="gold">💼 الشغل والمال</h3>
+ <p class="content-text">${s.work}</p>
+ <hr>
+ <h3 class="gold">🏡 العيلة والبيت</h3>
+ <p class="content-text">${s.family}</p>
+ <hr>
+ <h3 class="gold">🌱 التطور الشخصي</h3>
+ <p class="content-text">${s.growth}</p>
+ <button class="secondary" onclick="document.getElementById('forecastSign').value='${i}';document.getElementById('forecast').scrollIntoView()">شوف توقعات هالبرج</button>
+ `;
+ document.getElementById("signDetails").scrollIntoView({behavior:"smooth"});
+}
+function getSignIndex(dateString){
+ if(!dateString)return -1;
+ const d=new Date(dateString+"T12:00:00");
+ if(isNaN(d))return -1;
+ const m=d.getMonth()+1,day=d.getDate();
+ const ranges=[
+  [3,21,4,19],[4,20,5,20],[5,21,6,20],
+  [6,21,7,22],[7,23,8,22],[8,23,9,22],
+  [9,23,10,22],[10,23,11,21],[11,22,12,21],
+  [12,22,1,19],[1,20,2,18],[2,19,3,20]
+ ];
+ return ranges.findIndex(([sm,sd,em,ed])=>{
+  if(sm<=em)return (m===sm&&day>=sd)||(m===em&&day<=ed)||(m>sm&&m<em);
+  return (m===sm&&day>=sd)||(m===em&&day<=ed)||m>sm||m<em;
+ });
+}
+function discoverSign(){
+ const date=document.getElementById("birthDate").value;
+ const result=document.getElementById("signResult");
+ if(!date){alert("حط تاريخ ميلادك أول شي.");return;}
+ const i=getSignIndex(date);
+ if(i<0){alert("ما قدرنا نقرأ التاريخ. جرّب مرة تانية.");return;}
+ const s=signs[i];
+ result.style.display="block";
+ result.innerHTML=`
+ <h3>${s.symbol} برجك هو ${s.name}!</h3>
+ <p>تاريخ ميلادك بيقع ضمن فترة برج ${s.name} (${s.dates}).</p>
+ <p>${s.personality.split("\n\n")[0]}</p>
+ <button class="secondary" onclick="showSign(${i})">اقرأ التحليل الكامل</button>`;
+}
+function showForecast(){
+ const i=Number(document.getElementById("forecastSign").value);
+ const s=signs[i],type=document.querySelector("#forecastTabs .active").dataset.type;
+ const result=document.getElementById("forecastResult");
+ let heading=forecastTypes[type];
+ let text="";
+ const readings={
+ today:`اليوم جرّب تعطي حالك مساحة ترتّب أفكارك وتحدد شو الأهم بالنسبة إلك. ما تستعجل بردّة فعل، وخلي التواصل الواضح يساعدك تتجنب سوء الفهم.`,
+ tomorrow:`بكرا فرصة إنك تبدأ صفحة جديدة بشغلة صغيرة كنت مأجلها. انتبه للتفاصيل، وخلي قراراتك مبنية على معلومات واضحة بدل التوقعات السريعة.`,
+ week:`هالأسبوع مناسب لمراجعة أولوياتك. شوف وين عم تعطي طاقتك، ووين لازم تخفف ضغط. العلاقات بتستفيد من الحوار الهادي، والشغل بيستفيد من التنظيم.`,
+ month:`هالشهر خليه فترة ترتيب وتجديد. حدد هدف واقعي، واشتغل عليه خطوة خطوة. لا تقارن تقدمك بتقدم غيرك؛ كل شخص عنده ظروفه وإيقاعه.`,
+ year:`بهالسنة، ركّز على بناء أساس قوي لأهدافك. فكّر بالتعلم والعلاقات والقرارات المالية بطريقة متوازنة. الإنجاز المستمر أهم من الحماس المؤقت.`,
+ love:`بالحب، الاهتمام والوضوح أهم من التخمين. عبّر عن احتياجاتك، واسمع للطرف التاني. إذا كنت أعزب، خليك منفتح على التعارف من دون ما تستعجل الحكم على أي شخص.`,
+ work:`بالشغل والمال، التنظيم ومراجعة الخيارات بيساعدوك تشوف الصورة بشكل أوضح. قبل أي التزام مالي، ادرس التفاصيل وخلي عندك خطة تناسب إمكانياتك.`,
+ family:`بالعيلة، كلمة طيبة ووقت مشترك ممكن يخففوا كتير من التوتر. حاول تسمع قبل ما تعطي رأيك، وخلي الحدود والاحترام موجودين من الطرفين.`,
+ personal:`على المستوى الشخصي، اسأل حالك شو الشي اللي بدك تطوره وشو العادة اللي بدك تخففها. اختار خطوة صغيرة وداوم عليها بدل ما تحط على حالك ضغط كبير.`
+ };
+ text=readings[type];
+ result.style.display="block";
+ result.innerHTML=`
+ <h3>${s.symbol} ${heading} – برج ${s.name}</h3>
+ <p>${text}</p>
+ <hr>
+ <p><strong class="gold">نصيحة إلك:</strong> ${s.growth.split("\n\n")[0]}</p>
+ <p class="notice">هيدي قراءة عامة للتأمل والترفيه حسب البرج الشمسي، مش توقع شخصي مبني على خريطة ميلادك.</p>`;
+}
+document.querySelectorAll("#forecastTabs .tab").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("#forecastTabs .tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+ });
+});
+function compatibility(){
+ const a=signs[Number(document.getElementById("signOne").value)];
+ const b=signs[Number(document.getElementById("signTwo").value)];
+ const result=document.getElementById("compatResult");
+ const elements={
+ "النار":"النار","التراب":"التراب","الهوا":"الهوا","المي":"المي"
+ };
+ let description="";
+ if(a.name===b.name){
+  description="لما يكون البرجين نفس البرج، ممكن يكون في فهم مشترك لطريقة التفكير والاحتياجات. بنفس الوقت، الصفات المشتركة ممكن تكون مصدر تفاهم أو سبب خلاف إذا الطرفين تمسكوا بنفس الموقف.";
+ }else if(a.element===b.element){
+  description="العنصر الفلكي المشترك ممكن يرمز لتشابه بطريقة التعبير عن الطاقة والاهتمامات. هالتشابه ممكن يخلق إحساس بالتفاهم، بس العلاقة بتحتاج احترام الاختلافات الشخصية كمان.";
+ }else{
+  description="اختلاف العنصرين ممكن يخلق فضول وتكامل، وممكن كمان يسبب اختلاف بطريقة التعبير عن المشاعر واتخاذ القرارات. الحوار والمرونة هنّي الأساس حتى ينجح التفاهم.";
+ }
+ result.style.display="block";
+ result.innerHTML=`
+ <h3>❤️ توافق ${a.name} مع ${b.name}</h3>
+ <p>${description}</p>
+ <p><strong class="gold">نصيحة للعلاقة:</strong> ما تعتمدوا على الأبراج وحدها للحكم على العلاقة. اسألوا بعض، احترموا الحدود، وخلّوا الأفعال اليومية تبني الثقة.</p>
+ <p class="notice">هيدي قراءة عامة حسب العنصر والبرج الشمسي، مش تحليل توافق كامل بين خريطتين فلكيتين.</p>`;
+}
+function prepareChart(){
+ const date=document.getElementById("chartDate").value;
+ const time=document.getElementById("chartTime").value;
+ const place=document.getElementById("chartPlace").value.trim();
+ const result=document.getElementById("chartResult");
+ if(!date||!time||!place){
+  alert("عبّي تاريخ الولادة والساعة والمدينة والبلد.");
+  return;
+ }
+ const i=getSignIndex(date);
+ const s=signs[i];
+ result.style.display="block";
+ result.innerHTML=`
+ <h3>تم تسجيل بيانات الولادة 🌌</h3>
+ <p>تاريخ الولادة: ${escapeHTML(date)}</p>
+ <p>ساعة الولادة: ${escapeHTML(time)}</p>
+ <p>مكان الولادة: ${escapeHTML(place)}</p>
+ <p>البرج الشمسي حسب التاريخ: ${s.name} ${s.symbol}</p>
+ <p>الخطوة التالية هي حساب مواقع الكواكب والطالع والبيوت باستخدام محرك فلكي وبيانات المنطقة الزمنية.</p>
+ <p class="notice">ما رح نعطيك مواقع كواكب أو طالع تخميني من دون حساب فلكي فعلي.</p>`;
+}
+function chineseSign(){
+ const year=Number(document.getElementById("chineseYear").value);
+ const result=document.getElementById("chineseResult");
+ if(!year||year<1900||year>2100){
+  alert("حط سنة ميلاد صحيحة بين 1900 و2100.");
+  return;
+ }
+ const animals=["الفأر","الثور","النمر","الأرنب","التنين","الأفعى","الحصان","العنزة","القرد","الديك","الكلب","الخنزير"];
+ const animal=animals[((year-1900)%12+12)%12];
+ result.style.display="block";
+ result.innerHTML=`
+ <h3>برجك الصيني حسب سنة ${year}: ${animal}</h3>
+ <p>هيدا الحساب أولي حسب السنة الميلادية. إذا كنت مولود بأول السنة، ممكن تكون السنة الصينية الجديدة ما بلشت بعد، وساعتها لازم نستخدم تاريخ ميلادك الكامل للتأكد.</p>`;
+}
+populateSelects();
+renderSigns();
+</script>
+</body>
+</html>
