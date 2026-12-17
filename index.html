@@ -3,538 +3,364 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>ELIAS SPIRIT | Astrologie</title>
-<meta name="description" content="ELIAS SPIRIT – Astrologie, Tageshoroskope, Monatsbotschaften und persönliche Geburtskarten.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ELIAS SPIRIT — Astrologie</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --bg:#080808;--panel:#111;--panel2:#171717;--gold:#d8b45b;
- --gold2:#f2d995;--text:#f4f0e6;--muted:#aaa18d;
- --line:rgba(216,180,91,.25);--red:#a52a2a;
-}
+:root{--bg:#080808;--panel:#111;--panel2:#181818;--gold:#d8b45b;--gold2:#f1d997;--text:#f4efe4;--muted:#aaa18f;--line:#4c3b1c;--green:#9ebc8d;--red:#cf8989}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 Inter,Arial,sans-serif}
 body[dir=rtl]{font-family:Cairo,Arial,sans-serif}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.topbar{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-family:Cinzel,serif;font-size:23px;letter-spacing:3px;color:var(--gold);font-weight:700}
-body[dir=rtl] .brand{font-family:Cairo,serif;letter-spacing:0}
-.brand small{display:block;font:10px Inter,sans-serif;letter-spacing:4px;color:var(--muted);text-align:center}
-.controls{display:flex;align-items:center;gap:8px}
-.lang button,.hamburger,.closebtn{border:1px solid var(--line);background:#151515;color:var(--gold);padding:9px 12px;border-radius:8px}
-.hamburger{font-size:22px;line-height:1;width:44px;height:42px}
-.menu-shade{display:none;position:fixed;inset:0;background:#000a;z-index:29}
-.menu-shade.show{display:block}
-.side-menu{position:fixed;z-index:30;top:0;right:-330px;width:min(310px,85vw);height:100vh;background:#101010;border-left:1px solid var(--line);padding:22px;transition:.3s;overflow:auto}
-body[dir=rtl] .side-menu{right:auto;left:-330px;border-left:0;border-right:1px solid var(--line)}
-.side-menu.open{right:0}
-body[dir=rtl] .side-menu.open{right:auto;left:0}
-.menu-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;color:var(--gold)}
-.menu-links{display:grid;gap:8px}
-.menu-links button{text-align:start;padding:12px;border:1px solid transparent;border-radius:7px;background:#171717;color:var(--text)}
-.menu-links button:hover{border-color:var(--gold);color:var(--gold)}
-main{max-width:1200px;margin:auto;padding:20px}
-.hero{text-align:center;padding:65px 15px 55px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 20%,#49371644,transparent 65%)}
-.flag{font-size:25px}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;text-transform:uppercase}
-h1,h2,h3{line-height:1.3}
-.hero h1{font:700 clamp(34px,6vw,65px) Cinzel,serif;color:var(--gold2);margin:12px 0}
-body[dir=rtl] .hero h1{font-family:Cairo,serif}
-.hero p{max-width:760px;margin:12px auto;color:var(--muted)}
-.goldbtn,.tab,.periodbtn{background:linear-gradient(120deg,#b38a39,#e7cb7f);color:#17120a;border:0;border-radius:7px;padding:11px 17px;font-weight:700}
-.goldbtn:hover,.tab:hover,.periodbtn:hover{filter:brightness(1.12)}
-section{padding:42px 0;border-bottom:1px solid var(--line);scroll-margin-top:85px}
-.section-title{text-align:center;margin:0 0 25px}
-.section-title h2{color:var(--gold);font-size:27px;margin:0 0 8px}
-.section-title p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.card{background:linear-gradient(145deg,#171717,#0f0f0f);border:1px solid var(--line);border-radius:12px;padding:19px}
-.card h3{color:var(--gold2);margin-top:0}
-.card p{color:#d2cbbb}
+header{height:74px;position:sticky;top:0;z-index:20;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.top{max-width:1250px;height:100%;margin:auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font:700 23px Cinzel,serif;letter-spacing:3px;color:var(--gold)}
+.brand small{display:block;font:10px Inter,sans-serif;letter-spacing:5px;text-align:center;color:var(--muted)}
+body[dir=rtl] .brand{font-family:Cairo,sans-serif;letter-spacing:0}
+.actions{display:flex;gap:9px;align-items:center}
+.lang button,.hamb{background:#171717;color:var(--gold);border:1px solid var(--line);border-radius:7px;padding:8px 12px}
+.lang button.active{background:var(--gold);color:#111}
+.hamb{font-size:22px;width:43px;height:42px}
+.shade{display:none;position:fixed;inset:0;background:#000b;z-index:29}
+.shade.open{display:block}
+.menu{position:fixed;z-index:30;top:0;right:-340px;width:min(320px,88vw);height:100vh;overflow:auto;background:#101010;border-left:1px solid var(--line);padding:20px;transition:.25s}
+body[dir=rtl] .menu{right:auto;left:-340px;border-left:0;border-right:1px solid var(--line)}
+.menu.open{right:0}
+body[dir=rtl] .menu.open{right:auto;left:0}
+.menuhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:var(--gold)}
+.menuitems{display:grid;gap:7px}
+.menuitems button{background:#191919;border:1px solid transparent;color:var(--text);padding:12px;text-align:start;border-radius:7px}
+.menuitems button:hover,.menuitems button.selected{border-color:var(--gold);color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:20px}
+.view{display:none;animation:appear .25s ease}
+.view.active{display:block}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:65px 15px 55px;background:radial-gradient(ellipse at 50% 20%,#70501d40,transparent 65%);border:1px solid var(--line);border-radius:15px;margin-top:12px}
+.flag{font-size:26px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold)}
+h1{font:700 clamp(38px,7vw,68px) Cinzel,serif;color:var(--gold2);margin:8px 0}
+body[dir=rtl] h1{font-family:Cairo,sans-serif}
+h2{font-size:27px;color:var(--gold);margin:0 0 8px}
+h3{font-size:18px;color:var(--gold2);margin:0 0 8px}
+p{margin:7px 0 13px}
 .muted{color:var(--muted)}
-.sign-card{text-align:center;transition:.2s}
-.sign-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.sign-symbol{font-size:35px;color:var(--gold)}
-.sign-card button{margin-top:8px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-input,select{width:100%;background:#090909;color:var(--text);border:1px solid #554629;border-radius:7px;padding:12px;margin:5px 0 12px}
+.intro{max-width:760px;margin:12px auto;color:#c9c0ad}
+.sectionhead{text-align:center;margin:15px 0 27px}
+.sectionhead p{color:var(--muted)}
+.card{background:linear-gradient(145deg,#191919,#101010);border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.btn{background:linear-gradient(120deg,#b38a39,#efd28a);color:#17120a;border:0;border-radius:7px;padding:10px 17px;font-weight:700}
+.btn.secondary{background:#191919;color:var(--gold);border:1px solid var(--line)}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+input,select{width:100%;background:#090909;color:var(--text);border:1px solid #69532c;border-radius:7px;padding:11px;margin:5px 0 13px}
 label{display:block;color:var(--gold2);font-size:13px}
-.result{display:none;margin-top:18px;border:1px solid var(--gold);background:#15120c;padding:18px;border-radius:10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.signcard{text-align:center;transition:.2s}
+.signcard:hover{border-color:var(--gold);transform:translateY(-3px)}
+.symbol{font-size:40px;color:var(--gold)}
+.signcard button{margin-top:7px}
+.result{display:none}
 .result.show{display:block}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:15px 0 22px}
-.tab{background:#1b1b1b;color:var(--gold);border:1px solid var(--line)}
-.tab.active{background:var(--gold);color:#17120a}
-.output{min-height:180px}
-.output h3{color:var(--gold2)}
-.output p{white-space:pre-line}
-.date-display{text-align:center;color:var(--gold);font-size:14px;margin:8px}
-.chart-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(250px,1fr);gap:20px;align-items:center}
-.chart-wheel{width:100%;max-width:470px;margin:auto;display:block}
-.planet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.planet-item{padding:9px;background:#171717;border:1px solid var(--line);border-radius:7px;font-size:13px}
-.planet-item b{color:var(--gold)}
-.age{text-align:center}
-.age-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
-.age-unit{background:#171717;border:1px solid var(--line);border-radius:9px;padding:12px 5px}
-.age-unit strong{display:block;font-size:clamp(20px,4vw,32px);color:var(--gold2)}
-.age-unit span{font-size:12px;color:var(--muted)}
-.notice{border-left:3px solid var(--gold);padding:12px 15px;background:#17140e;color:#d4c8ad;margin:15px 0;border-radius:5px}
-body[dir=rtl] .notice{border-left:0;border-right:3px solid var(--gold)}
-footer{text-align:center;padding:35px 15px;color:var(--muted)}
-footer strong{color:var(--gold)}
-.hidden{display:none!important}
-@media(max-width:700px){
- main{padding:14px}.topbar{padding:10px 12px}.brand{font-size:18px}
- .chart-wrap{grid-template-columns:1fr}.age-grid{grid-template-columns:repeat(3,1fr)}
- .hero{padding:45px 10px}.planet-list{grid-template-columns:1fr 1fr}
-}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 11px;color:var(--gold);font-size:12px;margin:3px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tab{background:#191919;border:1px solid var(--line);color:var(--gold);border-radius:7px;padding:9px 13px}
+.tab.active{background:var(--gold);color:#111}
+.luck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.luckbox{text-align:center;background:#191919;border:1px solid var(--line);border-radius:10px;padding:13px}
+.luckbox strong{font-size:26px;color:var(--gold2);display:block}
+.luckbox span{font-size:12px;color:var(--muted)}
+.meter{height:7px;border-radius:20px;background:#292929;overflow:hidden;margin:8px 0}
+.meter i{height:100%;display:block;background:linear-gradient(90deg,#96702e,#efd28a)}
+.article{white-space:pre-line;color:#d9d1c1}
+.notice{padding:12px 15px;background:#19160f;border-inline-start:3px solid var(--gold);border-radius:5px;color:#d9cba9;margin:14px 0}
+footer{text-align:center;color:var(--muted);padding:35px;border-top:1px solid var(--line);margin-top:35px}
+footer b{color:var(--gold)}
+.wheelwrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(250px,1fr);gap:20px;align-items:center}
+.wheel{width:100%;max-width:480px;display:block;margin:auto}
+.planetgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.planet{padding:9px;background:#191919;border:1px solid var(--line);border-radius:7px;font-size:13px}
+.planet b{color:var(--gold)}
+.agegrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:15px 0}
+.ageunit{background:#191919;border:1px solid var(--line);border-radius:8px;text-align:center;padding:12px 4px}
+.ageunit strong{font-size:clamp(20px,4vw,31px);color:var(--gold2);display:block}
+.ageunit span{font-size:11px;color:var(--muted)}
+footer{font-size:13px}
+@media(max-width:650px){main{padding:12px}.top{padding:0 12px}.brand{font-size:17px}.hero{padding:43px 10px}.agegrid{grid-template-columns:repeat(3,1fr)}.wheelwrap{grid-template-columns:1fr}.luck{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body dir="ltr">
-<header>
- <div class="topbar">
-  <div class="brand">ELIAS SPIRIT<small>ASTROLOGY</small></div>
-  <div class="controls">
-   <div class="lang">
-    <button onclick="setLang('de')">Deutsch</button>
-    <button onclick="setLang('ar')">العربية</button>
-   </div>
-   <button class="hamburger" onclick="toggleMenu()" aria-label="Menü öffnen">☰</button>
-  </div>
+<header><div class="top">
+ <div class="brand">ELIAS SPIRIT<small>ASTROLOGY</small></div>
+ <div class="actions">
+  <div class="lang"><button id="deBtn" class="active" onclick="setLanguage('de')">DE</button><button id="arBtn" onclick="setLanguage('ar')">AR</button></div>
+  <button class="hamb" onclick="menuToggle()">☰</button>
  </div>
-</header>
-<div class="menu-shade" id="shade" onclick="toggleMenu(false)"></div>
-<aside class="side-menu" id="menu">
- <div class="menu-head"><strong class="brand">ELIAS SPIRIT</strong><button class="closebtn" onclick="toggleMenu(false)">✕</button></div>
- <nav class="menu-links" id="menuLinks"></nav>
-</aside>
+</div></header>
+<div class="shade" id="shade" onclick="menuToggle(false)"></div>
+<aside class="menu" id="menu"><div class="menuhead"><b class="brand">ELIAS SPIRIT</b><button class="btn secondary" onclick="menuToggle(false)">✕</button></div><nav class="menuitems" id="menuitems"></nav></aside>
 
 <main>
- <div class="hero" id="home">
-  <div class="flag">🇱🇧 ✦</div>
-  <div class="eyebrow" data-i="heroEyebrow">Dein astrologischer Weg</div>
-  <h1>ELIAS SPIRIT</h1>
-  <p data-i="heroText">Entdecke die Sprache der Sterne – dein Sternzeichen, deine täglichen Botschaften und deine persönliche Geburtskarte.</p>
-  <button class="goldbtn" onclick="go('daily')" data-i="explore">Jetzt entdecken</button>
+<div class="view active" id="home">
+ <div class="hero"><div class="flag">✦ 🇱🇧 ✦</div><div class="eyebrow" data-t="heroeyebrow">DEIN WEG ZU DEN STERNEN</div><h1>ELIAS SPIRIT</h1><p class="intro" data-t="herotext">Entdecke dein Sternzeichen, persönliche astrologische Deutungen und die Symbolik deiner Geburtskarte.</p><div class="btnrow" style="justify-content:center"><button class="btn" onclick="showView('daily')" data-t="start">Jetzt entdecken</button><button class="btn secondary" onclick="showView('birthchart')" data-t="chart">Geburtskarte öffnen</button></div></div>
+ <div class="sectionhead"><h2 data-t="discover">Entdecke deine Astrologie</h2><p data-t="discoverSub">Wähle einen Bereich und beginne deine persönliche Reise.</p></div>
+ <div class="grid" id="homeCards"></div>
+</div>
+
+<div class="view" id="daily">
+ <div class="sectionhead"><h2 data-t="dailyTitle">Dein Tageshoroskop</h2><p data-t="dailySub">Jeder Tag bringt einen neuen astrologischen Schwerpunkt.</p></div>
+ <div class="card"><div class="row"><div><label data-t="chooseSign">Sternzeichen</label><select id="dailySign"></select></div><div><label data-t="chooseDay">Zeitraum</label><select id="dailyDay"></select></div></div><div id="dailyDate" class="muted"></div></div>
+ <div class="card" id="dailyResult"></div>
+</div>
+
+<div class="view" id="weekly">
+ <div class="sectionhead"><h2 data-t="weeklyTitle">Dein Wochenhoroskop</h2><p data-t="weeklySub">Sieben Tage mit eigenen Themen und Empfehlungen.</p></div>
+ <div class="card"><div class="row"><div><label data-t="chooseSign">Sternzeichen</label><select id="weekSign"></select></div><div><label data-t="weekStart">Wochenbeginn</label><input id="weekDate" type="date"></div></div></div>
+ <div class="card" id="weekResult"></div>
+</div>
+
+<div class="view" id="monthly">
+ <div class="sectionhead"><h2 data-t="monthlyTitle">Dein Monatshoroskop</h2><p data-t="monthlySub">Liebe, Beruf, Familie, Geld und persönliche Entwicklung.</p></div>
+ <div class="card"><div class="row"><div><label data-t="chooseSign">Sternzeichen</label><select id="monthSign"></select></div><div><label data-t="chooseMonth">Monat</label><select id="monthSelect"></select></div><div><label data-t="year">Jahr</label><select id="monthYear"></select></div></div></div>
+ <div class="card" id="monthResult"></div>
+</div>
+
+<div class="view" id="yearly">
+ <div class="sectionhead"><h2 data-t="yearlyTitle">Deine Jahresprognose</h2><p data-t="yearlySub">Langfristige Themen von jetzt bis 2040.</p></div>
+ <div class="card"><div class="row"><div><label data-t="chooseSign">Sternzeichen</label><select id="yearSign"></select></div><div><label data-t="year">Jahr</label><select id="yearSelect"></select></div></div></div>
+ <div class="card" id="yearResult"></div>
+</div>
+
+<div class="view" id="signs">
+ <div class="sectionhead"><h2 data-t="signsTitle">Die zwölf Sternzeichen</h2><p data-t="signsSub">Wähle ein Sternzeichen für sein ausführliches Profil.</p></div>
+ <div class="grid" id="signGrid"></div>
+</div>
+
+<div class="view" id="profile">
+ <div class="btnrow"><button class="btn secondary" onclick="showView('signs')" data-t="backSigns">Zurück zu den Sternzeichen</button></div>
+ <div id="profileContent"></div>
+</div>
+
+<div class="view" id="birthchart">
+ <div class="sectionhead"><h2 data-t="chartTitle">Deine persönliche Geburtskarte</h2><p data-t="chartSub">Die astrologische Karte mit Planeten, Häusern und wichtigen Lebensbereichen.</p></div>
+ <div class="card"><div class="row">
+  <div><label data-t="yourName">Name (optional)</label><input id="chartName"></div>
+  <div><label data-t="birthDate">Geburtsdatum</label><input type="date" id="chartDate"></div>
+  <div><label data-t="birthTime">Geburtszeit</label><input type="time" id="chartTime" value="12:00"></div>
+ </div><div class="row">
+  <div><label data-t="utc">UTC-Abweichung in Stunden</label><input id="utcOffset" type="number" step=".5" value="1"></div>
+  <div><label data-t="latitude">Breitengrad</label><input id="lat" type="number" step=".0001" placeholder="50.9375"></div>
+  <div><label data-t="longitude">Längengrad</label><input id="lon" type="number" step=".0001" placeholder="6.9603"></div>
+ </div><p class="muted" data-t="coordHelp">Trage die Koordinaten deines Geburtsortes und die korrekte Zeitzone für dein Geburtsdatum ein.</p><button class="btn" onclick="calculateBirthChart()" data-t="calculate">Geburtskarte berechnen</button></div>
+ <div id="chartResult" class="result">
+  <div class="card"><h3 id="chartHeading"></h3><div class="wheelwrap"><svg id="wheel" class="wheel" viewBox="0 0 500 500"></svg><div><h3 data-t="planetPositions">Planetenpositionen</h3><div class="planetgrid" id="planetList"></div></div></div></div>
+  <div class="grid2"><div class="card"><h3 data-t="angles">Aszendent und Achsen</h3><div id="angleList"></div></div><div class="card"><h3 data-t="houses">Die zwölf Häuser</h3><div id="houseList"></div></div><div class="card"><h3 data-t="aspects">Planeten-Aspekte</h3><div id="aspectList"></div></div></div>
+  <div class="sectionhead"><h2 data-t="lifeReading">Deine Lebensbereiche</h2></div><div class="grid2" id="chartReadings"></div>
  </div>
+</div>
 
- <section id="daily">
-  <div class="section-title"><h2 data-i="dailyTitle">Astrologische Tagesbotschaft</h2><p data-i="dailySub">Eine eigene Botschaft für jedes Sternzeichen und jeden Tag.</p></div>
-  <div class="date-display" id="todayDate"></div>
-  <div class="row">
-   <div><label data-i="chooseSign">Sternzeichen auswählen</label><select id="dailySign"></select></div>
-   <div><label data-i="chooseDay">Tag auswählen</label><select id="dailyPeriod"></select></div>
-  </div>
-  <div class="card output" id="dailyOutput" aria-live="polite"></div>
- </section>
+<div class="view" id="love">
+ <div class="sectionhead"><h2 data-t="loveTitle">Liebe und Partnerschaft</h2><p data-t="loveSub">Vergleiche zwei Sternzeichen.</p></div>
+ <div class="card"><div class="row"><div><label data-t="firstSign">Erstes Sternzeichen</label><select id="loveOne"></select></div><div><label data-t="secondSign">Zweites Sternzeichen</label><select id="loveTwo"></select></div></div><button class="btn" onclick="compatibility()" data-t="compare">Verbindung ansehen</button></div><div id="loveResult" class="card result"></div>
+</div>
 
- <section id="monthly">
-  <div class="section-title"><h2 data-i="monthlyTitle">Monatsbotschaft</h2><p data-i="monthlySub">Deine astrologische Monatsübersicht mit Liebe, Beruf, Familie und persönlicher Entwicklung.</p></div>
-  <div class="row">
-   <div><label data-i="chooseSign">Sternzeichen auswählen</label><select id="monthSign"></select></div>
-   <div><label data-i="chooseMonth">Monat auswählen</label><select id="monthSelect"></select></div>
-  </div>
-  <div class="card output" id="monthOutput"></div>
- </section>
+<div class="view" id="age">
+ <div class="sectionhead"><h2 data-t="ageTitle">Dein Lebenszeit-Rechner</h2><p data-t="ageSub">Jahre, Monate, Tage, Stunden, Minuten und Sekunden seit deiner Geburt.</p></div>
+ <div class="card"><label data-t="birthDate">Geburtsdatum</label><input id="ageDate" type="date"><label data-t="birthTime">Geburtszeit</label><input id="ageTime" type="time" value="00:00"><button class="btn" onclick="startAge()" data-t="ageButton">Mein Alter berechnen</button><div class="agegrid">
+ <div class="ageunit"><strong id="ay">0</strong><span data-t="years">Jahre</span></div><div class="ageunit"><strong id="am">0</strong><span data-t="months">Monate</span></div><div class="ageunit"><strong id="ad">0</strong><span data-t="days">Tage</span></div><div class="ageunit"><strong id="ah">0</strong><span data-t="hours">Stunden</span></div><div class="ageunit"><strong id="amin">0</strong><span data-t="minutes">Minuten</span></div><div class="ageunit"><strong id="asec">0</strong><span data-t="seconds">Sekunden</span></div></div><p id="ageTotal" class="muted"></p></div>
+</div>
 
- <section id="weekly">
-  <div class="section-title"><h2 data-i="weeklyTitle">Wochenhoroskop</h2><p data-i="weeklySub">Jede Woche eine eigene astrologische Deutung.</p></div>
-  <div class="row">
-   <div><label data-i="chooseSign">Sternzeichen auswählen</label><select id="weekSign"></select></div>
-   <div><label data-i="chooseWeek">Woche ab</label><input type="date" id="weekDate"></div>
-  </div>
-  <div class="card output" id="weekOutput"></div>
- </section>
+<div class="view" id="chinese">
+ <div class="sectionhead"><h2 data-t="chineseTitle">Chinesisches Tierkreiszeichen</h2><p data-t="chineseSub">Finde dein Zeichen anhand deines Geburtsdatums.</p></div>
+ <div class="card"><label data-t="birthDate">Geburtsdatum</label><input id="chineseDate" type="date"><button class="btn" onclick="chineseSign()" data-t="find">Finden</button><div id="chineseResult" class="result"></div></div>
+</div>
 
- <section id="signs">
-  <div class="section-title"><h2 data-i="signTitle">Die zwölf Sternzeichen</h2><p data-i="signSub">Wähle dein Zeichen und entdecke seine Eigenschaften.</p></div>
-  <div class="grid" id="signGrid"></div>
-  <div class="card output" id="signDetails"></div>
-  <div class="card" style="margin-top:18px">
-   <h3 data-i="finderTitle">Finde dein Sternzeichen</h3>
-   <label data-i="birthDate">Geburtsdatum</label><input type="date" id="finderDate">
-   <button class="goldbtn" onclick="findSign()" data-i="find">Sternzeichen finden</button>
-   <div class="result" id="finderResult"></div>
-  </div>
- </section>
-
- <section id="birthchart">
-  <div class="section-title"><h2 data-i="chartTitle">Deine persönliche Geburtskarte</h2><p data-i="chartSub">خريطة الفلك / الخريطة الفلكية – Entdecke die Positionen deiner Planeten.</p></div>
-  <div class="card">
-   <div class="row">
-    <div><label data-i="name">Name (optional)</label><input id="chartName" type="text"></div>
-    <div><label data-i="birthDate">Geburtsdatum</label><input id="chartDate" type="date"></div>
-   </div>
-   <div class="row">
-    <div><label data-i="birthTime">Geburtszeit (Ortszeit)</label><input id="chartTime" type="time" value="12:00"></div>
-    <div><label data-i="utc">UTC-Abweichung in Stunden</label><input id="utcOffset" type="number" step="0.5" value="1"></div>
-   </div>
-   <div class="row">
-    <div><label data-i="latitude">Breitengrad</label><input id="latitude" type="number" step="0.0001" placeholder="z. B. 50.9375"></div>
-    <div><label data-i="longitude">Längengrad</label><input id="longitude" type="number" step="0.0001" placeholder="z. B. 6.9603"></div>
-   </div>
-   <p class="muted" data-i="coordsHelp">Gib die Koordinaten deines Geburtsortes ein. Die Zeitzone muss für das Geburtsdatum stimmen; Sommerzeit beachten.</p>
-   <button class="goldbtn" onclick="calculateChart()" data-i="calculateChart">Geburtskarte berechnen</button>
-   <div class="notice" data-i="chartNotice">Die Berechnung benötigt eine Internetverbindung. Die Planetenpositionen werden astronomisch berechnet. Die angezeigten Häuser verwenden hier das Gleichhaussystem.</div>
-  </div>
-  <div class="result" id="chartResult">
-   <h3 id="chartHeading"></h3>
-   <div class="chart-wrap">
-    <svg class="chart-wheel" id="wheel" viewBox="0 0 500 500" role="img" aria-label="Astrologisches Horoskop-Rad"></svg>
-    <div>
-     <h3 data-i="planetPositions">Planetenpositionen</h3>
-     <div class="planet-list" id="planetList"></div>
-    </div>
-   </div>
-   <div class="grid" style="margin-top:18px">
-    <div class="card"><h3 data-i="angles">Wichtige Achsen</h3><div id="angleList"></div></div>
-    <div class="card"><h3 data-i="houses">Die zwölf Häuser</h3><div id="houseList"></div></div>
-    <div class="card"><h3 data-i="aspects">Aspekte</h3><div id="aspectList"></div></div>
-   </div>
-  </div>
- </section>
-
- <section id="age">
-  <div class="section-title"><h2 data-i="ageTitle">Dein Lebenszeit-Rechner</h2><p data-i="ageSub">Wie lange bist du schon auf dieser Welt?</p></div>
-  <div class="card age">
-   <label data-i="birthDate">Geburtsdatum</label><input id="ageDate" type="date">
-   <label data-i="birthTime">Geburtszeit</label><input id="ageTime" type="time" value="00:00">
-   <button class="goldbtn" onclick="startAge()" data-i="ageButton">Mein Alter berechnen</button>
-   <div class="age-grid" id="ageGrid">
-    <div class="age-unit"><strong id="ageYears">0</strong><span data-i="years">Jahre</span></div>
-    <div class="age-unit"><strong id="ageMonths">0</strong><span data-i="months">Monate</span></div>
-    <div class="age-unit"><strong id="ageDays">0</strong><span data-i="days">Tage</span></div>
-    <div class="age-unit"><strong id="ageHours">0</strong><span data-i="hours">Stunden</span></div>
-    <div class="age-unit"><strong id="ageMinutes">0</strong><span data-i="minutes">Minuten</span></div>
-    <div class="age-unit"><strong id="ageSeconds">0</strong><span data-i="seconds">Sekunden</span></div>
-   </div>
-   <p class="muted" id="ageTotal"></p>
-  </div>
- </section>
-
- <section id="love">
-  <div class="section-title"><h2 data-i="loveTitle">Liebe und Partnerschaft</h2><p data-i="loveSub">Entdecke astrologische Beziehungsthemen.</p></div>
-  <div class="card">
-   <div class="row">
-    <div><label data-i="firstSign">Dein Sternzeichen</label><select id="loveOne"></select></div>
-    <div><label data-i="secondSign">Das andere Sternzeichen</label><select id="loveTwo"></select></div>
-   </div>
-   <button class="goldbtn" onclick="compatibility()" data-i="compatButton">Kompatibilität ansehen</button>
-   <div class="result" id="compatResult"></div>
-  </div>
- </section>
-
- <section id="chinese">
-  <div class="section-title"><h2 data-i="chineseTitle">Chinesisches Sternzeichen</h2><p data-i="chineseSub">Entdecke dein Tierkreiszeichen im chinesischen Kalender.</p></div>
-  <div class="card">
-   <label data-i="birthDate">Geburtsdatum</label><input type="date" id="chineseDate">
-   <button class="goldbtn" onclick="chineseSign()" data-i="chineseButton">Chinesisches Zeichen finden</button>
-   <div class="result" id="chineseResult"></div>
-  </div>
- </section>
-
- <section id="about">
-  <div class="section-title"><h2 data-i="aboutTitle">Über ELIAS SPIRIT</h2></div>
-  <div class="card"><p data-i="aboutText">ELIAS SPIRIT verbindet astrologische Symbolik mit verständlichen Impulsen für den Alltag. Entdecke die Themen der Sterne und reflektiere deinen eigenen Weg.</p></div>
- </section>
+<div class="view" id="about">
+ <div class="sectionhead"><h2 data-t="aboutTitle">Über ELIAS SPIRIT</h2></div>
+ <div class="card"><p data-t="aboutText">ELIAS SPIRIT ist ein Ort für astrologische Symbolik, Sternzeichenprofile und persönliche Reflexion.</p></div>
+</div>
 </main>
-<footer><strong>ELIAS SPIRIT</strong><p data-i="footer">Astrologie · Sternzeichen · Geburtskarten · Tägliche Botschaften</p>🇱🇧</footer>
+<footer><b>ELIAS SPIRIT</b><p data-t="footer">Astrologie · Sternzeichen · Geburtskarten · Lebenswege</p>🇱🇧</footer>
 
 <script>
-const signs=[
- {id:"aries",s:"♈",de:"Widder",ar:"الحمل",dates:"21. März – 19. April",element:"Feuer",trait:"Mut, Initiative und Leidenschaft",love:"Du brauchst Ehrlichkeit, Lebendigkeit und einen Menschen, der deine Energie respektiert.",work:"Deine Stärke liegt darin, anzufangen und Verantwortung zu übernehmen. Achte darauf, nicht alles gleichzeitig zu wollen.",family:"Offene Worte können Nähe schaffen. Höre auch dann zu, wenn andere langsamer entscheiden.",growth:"Geduld und bewusstes Innehalten helfen dir, deine Kraft gezielter einzusetzen."},
- {id:"taurus",s:"♉",de:"Stier",ar:"الثور",dates:"20. April – 20. Mai",element:"Erde",trait:"Beständigkeit, Sinnlichkeit und Ausdauer",love:"Du suchst Vertrauen, Treue und Zärtlichkeit. Kleine verlässliche Gesten bedeuten dir viel.",work:"Mit Ausdauer kannst du langfristig etwas Wertvolles aufbauen. Prüfe neue Möglichkeiten ohne deine Sicherheit zu vergessen.",family:"Gemeinsame Rituale und praktische Unterstützung stärken deine Beziehungen.",growth:"Flexibilität darf neben deiner Stabilität wachsen. Nicht jede Veränderung ist ein Verlust."},
- {id:"gemini",s:"♊",de:"Zwillinge",ar:"الجوزاء",dates:"21. Mai – 20. Juni",element:"Luft",trait:"Neugier, Kommunikation und Vielseitigkeit",love:"Gespräche, Humor und geistige Nähe halten dein Herz lebendig. Sag deutlich, was du brauchst.",work:"Deine Ideen und Kontakte sind wertvoll. Bündele deine Aufmerksamkeit, damit gute Einfälle Ergebnisse werden.",family:"Ein klärendes Gespräch kann Missverständnisse lösen. Gib anderen Raum, ihre Gedanken zu Ende zu bringen.",growth:"Tiefe entsteht, wenn du einem Thema länger treu bleibst."},
- {id:"cancer",s:"♋",de:"Krebs",ar:"السرطان",dates:"21. Juni – 22. Juli",element:"Wasser",trait:"Einfühlung, Schutz und Intuition",love:"Emotionale Sicherheit und Geborgenheit sind dir wichtig. Sprich Bedürfnisse aus, statt sie nur zu hoffen.",work:"Dein Gespür für Menschen kann Teams stärken. Achte auf klare Grenzen und faire Anerkennung.",family:"Nähe entsteht durch Fürsorge, aber du musst nicht alle Probleme allein tragen.",growth:"Lerne, deine eigene innere Sicherheit genauso ernst zu nehmen wie die Bedürfnisse anderer."},
- {id:"leo",s:"♌",de:"Löwe",ar:"الأسد",dates:"23. Juli – 22. August",element:"Feuer",trait:"Herz, Kreativität und Selbstvertrauen",love:"Du möchtest mit Wärme und Aufrichtigkeit geliebt werden. Gegenseitige Wertschätzung ist entscheidend.",work:"Kreativität und Führungsstärke helfen dir, sichtbar zu werden. Teile Erfolge und höre auf konstruktive Hinweise.",family:"Deine Großzügigkeit tut gut. Achte darauf, auch Unterstützung anzunehmen.",growth:"Selbstvertrauen wird stärker, wenn es nicht von ständigem Applaus abhängt."},
- {id:"virgo",s:"♍",de:"Jungfrau",ar:"العذراء",dates:"23. August – 22. September",element:"Erde",trait:"Sorgfalt, Analyse und Hilfsbereitschaft",love:"Du zeigst Liebe oft durch Aufmerksamkeit und praktische Hilfe. Lass auch spontane Zärtlichkeit zu.",work:"Dein Blick für Details ist eine Stärke. Verliere dich nicht in Perfektion, wenn ein guter Schritt möglich ist.",family:"Klare Absprachen und kleine Hilfen schaffen Vertrauen.",growth:"Du musst nicht alles kontrollieren, damit etwas gut werden kann."},
- {id:"libra",s:"♎",de:"Waage",ar:"الميزان",dates:"23. September – 22. Oktober",element:"Luft",trait:"Ausgleich, Ästhetik und Diplomatie",love:"Du brauchst Fairness, Respekt und ein harmonisches Miteinander. Vermeide es, Konflikte nur um des Friedens willen zu verschweigen.",work:"Du kannst vermitteln und unterschiedliche Sichtweisen verbinden. Triff Entscheidungen rechtzeitig.",family:"Ein ruhiger Austausch kann Spannungen abbauen.",growth:"Deine eigene Meinung zählt genauso wie die Harmonie mit anderen."},
- {id:"scorpio",s:"♏",de:"Skorpion",ar:"العقرب",dates:"23. Oktober – 21. November",element:"Wasser",trait:"Tiefe, Entschlossenheit und Wandlung",love:"Du suchst Echtheit und emotionale Tiefe. Vertrauen wächst durch Offenheit statt durch Tests.",work:"Du erkennst oft, was unter der Oberfläche liegt. Nutze diese Stärke konstruktiv und bleibe flexibel.",family:"Ehrliche Gespräche können alte Spannungen lösen, wenn du nicht jedes Wort als Angriff deutest.",growth:"Loslassen kann ein bewusster Akt der Stärke sein."},
- {id:"sagittarius",s:"♐",de:"Schütze",ar:"القوس",dates:"22. November – 21. Dezember",element:"Feuer",trait:"Freiheit, Entdeckung und Optimismus",love:"Du brauchst Offenheit und gemeinsame Abenteuer. Verlässlichkeit muss deine Freiheit nicht einschränken.",work:"Neue Perspektiven inspirieren dich. Prüfe Details, bevor du dich auf große Pläne festlegst.",family:"Humor und gemeinsame Erlebnisse bringen Leichtigkeit.",growth:"Deine Vision gewinnt Kraft, wenn du ihr konkrete Schritte gibst."},
- {id:"capricorn",s:"♑",de:"Steinbock",ar:"الجدي",dates:"22. Dezember – 19. Januar",element:"Erde",trait:"Disziplin, Verantwortung und Ausdauer",love:"Du zeigst Zuneigung durch Verlässlichkeit. Teile auch deine Gefühle, nicht nur deine Pflichten.",work:"Langfristige Planung liegt dir. Erkenne auch kleine Fortschritte an und gönne dir Pausen.",family:"Deine Unterstützung ist wertvoll. Lass Verantwortung gerecht verteilt sein.",growth:"Erfolg und Lebensfreude dürfen gleichzeitig Platz haben."},
- {id:"aquarius",s:"♒",de:"Wassermann",ar:"الدلو",dates:"20. Januar – 18. Februar",element:"Luft",trait:"Unabhängigkeit, Ideen und Originalität",love:"Du brauchst Freundschaft, Respekt und Freiraum. Zeige Nähe auf eine Weise, die auch dein Gegenüber versteht.",work:"Ungewöhnliche Ideen können neue Wege öffnen. Erkläre sie so, dass andere mitgehen können.",family:"Akzeptiere unterschiedliche Lebensweisen und bleibe zugleich erreichbar.",growth:"Individualität und Verbundenheit schließen sich nicht aus."},
- {id:"pisces",s:"♓",de:"Fische",ar:"الحوت",dates:"19. Februar – 20. März",element:"Wasser",trait:"Mitgefühl, Fantasie und Sensibilität",love:"Du spürst Stimmungen intensiv. Achte auf klare Kommunikation und gegenseitige Grenzen.",work:"Kreativität und Einfühlung sind wertvoll. Verbinde Inspiration mit einem realistischen Plan.",family:"Deine Wärme kann trösten. Denke auch an deine eigenen Bedürfnisse.",growth:"Vertraue deiner Intuition und prüfe zugleich, was dir wirklich guttut."}
+const S=[
+{sym:"♈",de:"Widder",ar:"الحمل",date:"21. März – 19. April",element:"Feuer",ruler:"Mars",trait:"Mut, Initiative, Direktheit und Tatkraft",strength:"Du kannst andere begeistern, Entscheidungen treffen und auch in schwierigen Situationen den ersten Schritt wagen.",weak:"Ungeduld, schnelle Reaktionen und der Wunsch, alles sofort zu lösen, können dich manchmal ausbremsen.",love:"In der Liebe brauchst du Ehrlichkeit, Leidenschaft und Lebendigkeit. Du möchtest spüren, dass dein Gegenüber wirklich Interesse zeigt. Wenn du dich sicher fühlst, bist du großzügig, beschützend und direkt. Achte darauf, nicht jede Meinungsverschiedenheit als Herausforderung zu betrachten.",work:"Du arbeitest am besten, wenn du Verantwortung übernehmen und eigene Ideen verwirklichen kannst. Unternehmertum, Führung, Sport, Technik und dynamische Aufgaben können zu deiner Energie passen. Plane deine Schritte und beende Projekte, bevor du dich zu vielen neuen Dingen verpflichtest.",money:"Dein Umgang mit Geld profitiert von klaren Zielen. Begeisterung kann dich zu spontanen Ausgaben verleiten. Ein fester Sparbetrag und eine kurze Bedenkzeit vor größeren Käufen geben dir mehr Kontrolle.",family:"Du zeigst Zuneigung oft durch Schutz und praktische Hilfe. In Diskussionen darfst du anderen Zeit geben, ihre Sicht zu erklären. Nicht jedes Problem muss sofort gelöst werden.",growth:"Deine Entwicklung liegt darin, Mut mit Geduld zu verbinden. Lerne, bewusst zu warten, nachzufragen und deine Energie auf das Wesentliche zu richten.",travel:"Aktive Reisen, neue Orte und Unternehmungen können dich inspirieren. Lass genug Freiraum für spontane Entdeckungen, aber prüfe Buchungen und Zeitpläne.",well:"Ein ausgeglichener Alltag mit Bewegung und Erholung kann dir helfen, deine Energie sinnvoll einzusetzen. Achte auf Pausen, besonders wenn du dich stark forderst."},
+{sym:"♉",de:"Stier",ar:"الثور",date:"20. April – 20. Mai",element:"Erde",ruler:"Venus",trait:"Beständigkeit, Sinnlichkeit, Geduld und Verlässlichkeit",strength:"Du kannst langfristig aufbauen, Verantwortung tragen und Menschen durch deine ruhige Art Sicherheit geben.",weak:"Festhalten an Gewohntem und Widerstand gegen notwendige Veränderungen können neue Möglichkeiten verzögern.",love:"Du suchst Treue, Vertrauen und eine Liebe, die sich im Alltag zeigt. Kleine Gesten, gemeinsame Zeit und Verlässlichkeit bedeuten dir viel. Sprich über deine Gefühle, statt dich zurückzuziehen, wenn du enttäuscht bist.",work:"Du arbeitest sorgfältig und bevorzugst Ergebnisse, die Bestand haben. Finanzen, Gestaltung, Natur, Verwaltung und praktische Berufe können deinen Talenten entgegenkommen. Erlaube dir, neue Methoden auszuprobieren.",money:"Sicherheit ist dir wichtig. Du kannst gut planen, solltest aber zwischen sinnvoller Qualität und unnötigem Luxus unterscheiden. Ein langfristiger Finanzplan passt zu deiner ausdauernden Art.",family:"Du bist häufig ein ruhender Pol. Gemeinsame Mahlzeiten, Traditionen und verlässliche Unterstützung schaffen Nähe. Achte darauf, nicht aus Pflichtgefühl jede Verantwortung zu übernehmen.",growth:"Dein Wachstum beginnt dort, wo du Sicherheit und Veränderung nicht als Gegensätze behandelst. Kleine neue Schritte können dir zeigen, dass Flexibilität ebenfalls Stabilität schafft.",travel:"Landschaften, gutes Essen, Kultur und erholsame Aufenthalte sprechen dich an. Plane genügend Zeit ein, statt jeden Tag zu überfüllen.",well:"Regelmäßige Bewegung, Schlaf und bewusste Erholung können dein Gleichgewicht unterstützen. Eine angenehme Routine darf trotzdem Raum für Neues lassen."},
+{sym:"♊",de:"Zwillinge",ar:"الجوزاء",date:"21. Mai – 20. Juni",element:"Luft",ruler:"Merkur",trait:"Neugier, Kommunikation, Beweglichkeit und Ideenreichtum",strength:"Du kannst Informationen verbinden, schnell lernen und Menschen mit Worten oder Humor erreichen.",weak:"Zu viele parallele Vorhaben und wechselnde Interessen können es erschweren, Dinge konsequent abzuschließen.",love:"Geistige Nähe, Humor und offene Gespräche sind für dich wichtig. Du möchtest gemeinsam lachen und Neues entdecken. Zeige auch dann Verbindlichkeit, wenn der Alltag weniger aufregend ist.",work:"Kommunikation, Medien, Handel, Bildung, Sprachen und Netzwerke können deinen Fähigkeiten entsprechen. Deine Ideen werden besonders wertvoll, wenn du sie strukturierst und in konkrete Ergebnisse verwandelst.",money:"Informiere dich gründlich und vergleiche Angebote. Kleine spontane Ausgaben können sich summieren. Ein übersichtlicher Monatsplan hilft dir, den Überblick zu behalten.",family:"Du bringst oft Leichtigkeit in Gespräche. Höre aufmerksam zu und gib wichtigen Themen genug Zeit, damit sich andere ernst genommen fühlen.",growth:"Deine Aufgabe ist nicht, weniger neugierig zu sein, sondern deine Neugier gezielt einzusetzen. Wähle ein Vorhaben und bleibe ihm lange genug treu.",travel:"Städtereisen, kurze Ausflüge, Kultur und Begegnungen können dich beleben. Du genießt Abwechslung, solltest aber wichtige Details vorab sichern.",well:"Geistige Pausen sind genauso wichtig wie körperliche Erholung. Ein ruhiger Tagesabschluss kann helfen, Eindrücke zu ordnen."},
+{sym:"♋",de:"Krebs",ar:"السرطان",date:"21. Juni – 22. Juli",element:"Wasser",ruler:"Mond",trait:"Einfühlung, Schutz, Erinnerung und emotionale Tiefe",strength:"Du kannst Stimmungen wahrnehmen, fürsorglich handeln und Menschen ein Gefühl von Zugehörigkeit vermitteln.",weak:"Überempfindlichkeit, Rückzug und das Festhalten an vergangenen Verletzungen können dich belasten.",love:"Du brauchst Geborgenheit, Respekt und emotionale Ehrlichkeit. Du gibst viel, wenn du Vertrauen spürst. Achte darauf, deine Bedürfnisse deutlich auszusprechen, statt zu hoffen, dass andere sie von selbst erkennen.",work:"Du kannst in sozialen, beratenden, kreativen und organisatorischen Aufgaben aufblühen. Deine Menschenkenntnis ist wertvoll, braucht aber klare berufliche Grenzen.",money:"Finanzielle Sicherheit gibt dir Ruhe. Plane Rücklagen und vermeide Entscheidungen aus momentaner Unsicherheit. Ein übersichtliches Budget kann dir Stabilität geben.",family:"Familie und vertraute Menschen haben oft einen hohen Stellenwert. Du darfst unterstützen, ohne die Verantwortung für jedes Gefühl und jedes Problem zu übernehmen.",growth:"Deine Entwicklung besteht darin, Fürsorge auch dir selbst entgegenzubringen. Grenzen zu setzen bedeutet nicht, weniger zu lieben.",travel:"Orte mit Geschichte, Wasser und vertrauter Atmosphäre können dir guttun. Lass Zeit für Erholung und persönliche Begegnungen.",well:"Ein regelmäßiger Rhythmus und bewusste Erholungszeiten können dein Wohlbefinden unterstützen. Nimm deine Bedürfnisse ernst."},
+{sym:"♌",de:"Löwe",ar:"الأسد",date:"23. Juli – 22. August",element:"Feuer",ruler:"Sonne",trait:"Herzlichkeit, Kreativität, Großzügigkeit und Selbstvertrauen",strength:"Du kannst Menschen motivieren, Verantwortung übernehmen und mit deiner Kreativität eine besondere Atmosphäre schaffen.",weak:"Stolz, hohe Erwartungen und das Bedürfnis nach Anerkennung können manchmal unnötigen Druck erzeugen.",love:"Du möchtest mit Wärme und Aufrichtigkeit geliebt werden. Wertschätzung ist dir wichtig, doch echte Nähe entsteht auch durch Zuhören und gegenseitige Rücksicht. Zeige Gefühle nicht nur durch große Gesten, sondern auch im Alltag.",work:"Führung, Kunst, Unterhaltung, Organisation und kreative Projekte können dir liegen. Du brauchst Aufgaben, in denen du gestalten und Verantwortung zeigen kannst.",money:"Großzügigkeit ist eine schöne Eigenschaft, sollte aber deine eigenen Ziele nicht verdrängen. Plane größere Ausgaben und unterscheide zwischen Wunsch und tatsächlichem Bedarf.",family:"Du kannst Freude und Zusammenhalt fördern. Gib anderen ebenfalls die Möglichkeit, Entscheidungen zu treffen und im Mittelpunkt zu stehen.",growth:"Dein Selbstvertrauen darf unabhängig von äußerer Anerkennung wachsen. Erkenne deinen Wert auch dann, wenn niemand applaudiert.",travel:"Kulturelle Veranstaltungen, besondere Orte und lebendige Städte können dich begeistern. Gemeinsame Erlebnisse sind oft wichtiger als Luxus.",well:"Kreativer Ausgleich, Bewegung und echte Ruhezeiten helfen dir, deine Energie zu bewahren."},
+{sym:"♍",de:"Jungfrau",ar:"العذراء",date:"23. August – 22. September",element:"Erde",ruler:"Merkur",trait:"Analyse, Sorgfalt, Ordnung und Hilfsbereitschaft",strength:"Du erkennst Details, findest praktische Lösungen und kannst komplexe Aufgaben systematisch angehen.",weak:"Übermäßige Selbstkritik und Perfektionismus können verhindern, dass du deine Erfolge genießt.",love:"Du zeigst Liebe durch Aufmerksamkeit und Unterstützung. Du brauchst Ehrlichkeit und Verlässlichkeit. Lass auch Unvollkommenheit zu und erlaube dir, Gefühle spontan auszudrücken.",work:"Analyse, Gesundheit, Forschung, Verwaltung, Qualitätssicherung und Organisation können deinen Fähigkeiten entsprechen. Deine Arbeit wird noch wirksamer, wenn du Aufgaben nach Wichtigkeit ordnest.",money:"Du kannst von sorgfältiger Planung profitieren. Prüfe Verträge und Details, aber verliere dich nicht in endlosen Vergleichen. Ein klares Sparziel schafft Orientierung.",family:"Du hilfst gern und bemerkst, was noch erledigt werden muss. Frage gelegentlich, ob Unterstützung erwünscht ist, statt alles selbst zu übernehmen.",growth:"Du musst nicht perfekt sein, um wertvoll zu sein. Übe, Fortschritt anzuerkennen und Fehler als Lernschritte zu betrachten.",travel:"Gut organisierte Reisen mit kulturellen oder praktischen Entdeckungen können dir gefallen. Plane genug Spielraum für unerwartete Situationen ein.",well:"Regelmäßigkeit und ein ausgewogener Tagesablauf können dir guttun. Achte darauf, Erholung nicht als weitere Pflicht zu behandeln."},
+{sym:"♎",de:"Waage",ar:"الميزان",date:"23. September – 22. Oktober",element:"Luft",ruler:"Venus",trait:"Ausgleich, Diplomatie, Schönheit und Gerechtigkeit",strength:"Du kannst vermitteln, unterschiedliche Sichtweisen verstehen und eine angenehme Atmosphäre schaffen.",weak:"Unentschlossenheit und das Vermeiden unangenehmer Gespräche können notwendige Entscheidungen verzögern.",love:"Du suchst Partnerschaft auf Augenhöhe, Respekt und gemeinsame Interessen. Harmonie ist schön, darf aber nicht bedeuten, dass du deine Wünsche verschweigst. Eine ehrliche Beziehung hält auch unterschiedliche Meinungen aus.",work:"Beratung, Gestaltung, Recht, Kommunikation und Zusammenarbeit können zu dir passen. Deine diplomatische Art ist besonders wertvoll, wenn du klare Entscheidungen triffst.",money:"Du schätzt Qualität und Ästhetik. Lege vor größeren Anschaffungen ein Budget fest und achte darauf, dass dein Wunsch nach schönen Dingen nicht deine langfristigen Ziele verdrängt.",family:"Du kannst Spannungen entschärfen und Menschen zusammenbringen. Achte darauf, nicht immer die Rolle der vermittelnden Person übernehmen zu müssen.",growth:"Deine Entwicklung liegt darin, die eigene Stimme genauso ernst zu nehmen wie die Bedürfnisse anderer.",travel:"Kunst, Architektur, Kultur und schöne Umgebungen können dich inspirieren. Gemeinsame Reisen gelingen besonders gut mit klaren Absprachen.",well:"Ein harmonischer Alltag mit Bewegung, Ruhe und sozialen Kontakten kann dein Gleichgewicht unterstützen."},
+{sym:"♏",de:"Skorpion",ar:"العقرب",date:"23. Oktober – 21. November",element:"Wasser",ruler:"Pluto und Mars",trait:"Tiefe, Entschlossenheit, Wahrnehmung und Wandlung",strength:"Du kannst dich intensiv mit Themen beschäftigen, schwierige Phasen durchstehen und verborgene Zusammenhänge erkennen.",weak:"Misstrauen, Kontrollbedürfnis und das Festhalten an alten Konflikten können Beziehungen erschweren.",love:"Du suchst Echtheit, Loyalität und emotionale Tiefe. Vertrauen ist für dich zentral. Sprich Unsicherheiten offen an, statt den anderen zu prüfen oder dich vollständig zurückzuziehen.",work:"Forschung, Analyse, Psychologie, Strategie und Krisenmanagement können deinen Fähigkeiten entgegenkommen. Du arbeitest konzentriert, wenn ein Thema wirklich Bedeutung für dich hat.",money:"Du solltest langfristig planen und finanzielle Abhängigkeiten möglichst vermeiden. Prüfe Risiken sorgfältig und trenne emotionale Impulse von sachlichen Entscheidungen.",family:"Du bist loyal und schützt Menschen, die dir wichtig sind. Alte Themen können sich lösen, wenn du Verletzungen nicht immer wieder neu aufleben lässt.",growth:"Loslassen kann eine bewusste Form von Stärke sein. Du darfst dich verändern, ohne deine Vergangenheit zu verleugnen.",travel:"Orte mit Geschichte, Natur und intensiven kulturellen Eindrücken können dich ansprechen. Reisen mit Tiefgang sind oft besonders bereichernd.",well:"Bewusste Erholung und ein guter Ausgleich zwischen Konzentration und Entspannung sind wichtig für dein allgemeines Wohlbefinden."},
+{sym:"♐",de:"Schütze",ar:"القوس",date:"22. November – 21. Dezember",element:"Feuer",ruler:"Jupiter",trait:"Freiheit, Entdeckung, Optimismus und Weitblick",strength:"Du kannst Menschen inspirieren, große Zusammenhänge erkennen und dich für neue Erfahrungen öffnen.",weak:"Ungeduld mit Grenzen und zu optimistische Einschätzungen können praktische Details in den Hintergrund rücken.",love:"Du brauchst Offenheit, Vertrauen und gemeinsame Erlebnisse. Freiheit und Verbindlichkeit können zusammenpassen, wenn beide ehrlich über Erwartungen sprechen.",work:"Bildung, Reisen, Sprachen, Beratung, Forschung und internationale Themen können dich motivieren. Deine Visionen brauchen konkrete Etappen, damit sie Wirklichkeit werden.",money:"Große Pläne sind inspirierend, sollten aber auf realistischen Zahlen beruhen. Prüfe Kosten, Laufzeiten und Verpflichtungen, bevor du dich entscheidest.",family:"Du bringst Humor und neue Ideen ein. Nimm auch die alltäglichen Sorgen anderer ernst, selbst wenn du lieber nach vorne blickst.",growth:"Dein Wachstum liegt darin, Begeisterung mit Konsequenz zu verbinden. Kleine regelmäßige Schritte machen große Ziele erreichbar.",travel:"Neue Länder, Natur, Bildung und Begegnungen können dich bereichern. Plane wichtige Dokumente und Kosten rechtzeitig.",well:"Bewegung, Abwechslung und ausreichend Ruhe können dir helfen, deine Energie ausgewogen einzusetzen."},
+{sym:"♑",de:"Steinbock",ar:"الجدي",date:"22. Dezember – 19. Januar",element:"Erde",ruler:"Saturn",trait:"Disziplin, Ausdauer, Verantwortung und Weitblick",strength:"Du kannst langfristig denken, Verantwortung übernehmen und auch bei schwierigen Aufgaben konsequent bleiben.",weak:"Zu hohe Ansprüche und die Vorstellung, alles allein schaffen zu müssen, können dich unnötig belasten.",love:"Du zeigst Zuneigung durch Zuverlässigkeit und Taten. Teile auch deine Gefühle und Wünsche. Nähe entsteht nicht nur durch Verantwortung, sondern ebenso durch Leichtigkeit.",work:"Planung, Management, Verwaltung, Technik und langfristige Projekte können deinen Stärken entsprechen. Du solltest deinen Erfolg nicht ausschließlich an Leistung messen.",money:"Du kannst strukturiert sparen und langfristig planen. Achte darauf, dir auch angemessene Freude zu erlauben, statt jeden Wunsch als unnötige Ausgabe zu sehen.",family:"Andere können sich auf dich verlassen. Lass Aufgaben gerecht verteilen und nimm Hilfe an, wenn sie angeboten wird.",growth:"Erfolg und Lebensfreude dürfen gleichzeitig existieren. Erlaube dir Pausen und erkenne deine bisherigen Leistungen an.",travel:"Gut geplante Reisen mit Geschichte, Natur und kulturellem Inhalt können dir gefallen. Ein ausgewogener Zeitplan lässt mehr Raum für echte Erlebnisse.",well:"Regelmäßige Erholung und ein realistischer Umgang mit Verpflichtungen unterstützen dein allgemeines Wohlbefinden."},
+{sym:"♒",de:"Wassermann",ar:"الدلو",date:"20. Januar – 18. Februar",element:"Luft",ruler:"Uranus und Saturn",trait:"Unabhängigkeit, Originalität, Ideen und Gemeinschaftssinn",strength:"Du kannst neue Perspektiven entwickeln, ungewöhnliche Lösungen finden und Menschen für gemeinsame Ziele verbinden.",weak:"Emotionale Distanz und starke Unabhängigkeit können es anderen manchmal schwer machen, deine Bedürfnisse zu verstehen.",love:"Du brauchst Freundschaft, geistige Verbindung und Freiraum. Zeige deinem Gegenüber, dass Unabhängigkeit nicht mit Gleichgültigkeit verwechselt werden sollte.",work:"Technologie, Forschung, soziale Projekte, Innovation und kreative Zusammenarbeit können dich begeistern. Erkläre deine Ideen verständlich und beziehe andere ein.",money:"Neue Ideen können Chancen eröffnen, brauchen aber eine sachliche Prüfung. Vermeide Entscheidungen allein aus Begeisterung für etwas Ungewöhnliches.",family:"Du respektierst individuelle Lebenswege. Gemeinsame Absprachen und regelmäßige Aufmerksamkeit halten Beziehungen lebendig.",growth:"Du kannst eigenständig bleiben und trotzdem Nähe zulassen. Deine Ideen gewinnen Kraft, wenn du sie mit Geduld umsetzt.",travel:"Ungewöhnliche Orte, neue Kulturen und Reisen mit Lerncharakter können dich inspirieren. Bleibe offen für andere Perspektiven.",well:"Ein Wechsel aus Aktivität, sozialen Kontakten und bewusster Ruhe kann dir helfen, dich ausgeglichen zu fühlen."},
+{sym:"♓",de:"Fische",ar:"الحوت",date:"19. Februar – 20. März",element:"Wasser",ruler:"Neptun und Jupiter",trait:"Mitgefühl, Fantasie, Sensibilität und Intuition",strength:"Du kannst feinfühlig reagieren, kreativ denken und Menschen mit Verständnis begegnen.",weak:"Unklare Grenzen und das Ausweichen vor schwierigen Entscheidungen können dich in belastende Situationen bringen.",love:"Du suchst emotionale Nähe und Verständnis. Deine Einfühlung ist eine Stärke, aber du solltest nicht versuchen, andere Menschen zu retten. Eine gesunde Beziehung braucht Gegenseitigkeit.",work:"Kunst, Musik, soziale Aufgaben, Beratung und kreative Berufe können zu deinen Fähigkeiten passen. Klare Strukturen helfen dir, deine Ideen umzusetzen.",money:"Träume brauchen einen realistischen finanziellen Rahmen. Prüfe Ausgaben und Zusagen sorgfältig und hole bei wichtigen Entscheidungen sachlichen Rat ein.",family:"Du kannst trösten und aufmerksam sein. Achte darauf, fremde Sorgen nicht vollständig zu deinen eigenen zu machen.",growth:"Vertraue deiner Wahrnehmung und verbinde sie mit klaren Entscheidungen. Grenzen können deine Sensibilität schützen.",travel:"Künstlerische Orte, Wasserlandschaften, Natur und ruhige Reiseziele können dich inspirieren. Plane ausreichend Erholung ein.",well:"Kreative Pausen, Schlaf und ein klarer Alltag können dein allgemeines Wohlbefinden unterstützen."}
 ];
 
-const words={
- de:{
-  heroEyebrow:"Dein astrologischer Weg",heroText:"Entdecke die Sprache der Sterne – dein Sternzeichen, deine täglichen Botschaften und deine persönliche Geburtskarte.",explore:"Jetzt entdecken",
-  dailyTitle:"Astrologische Tagesbotschaft",dailySub:"Eine eigene Botschaft für jedes Sternzeichen und jeden Tag.",monthlyTitle:"Monatsbotschaft",monthlySub:"Deine astrologische Monatsübersicht mit Liebe, Beruf, Familie und persönlicher Entwicklung.",
-  weeklyTitle:"Wochenhoroskop",weeklySub:"Jede Woche eine eigene astrologische Deutung.",chooseSign:"Sternzeichen auswählen",chooseDay:"Tag auswählen",chooseMonth:"Monat auswählen",chooseWeek:"Woche ab",
-  signTitle:"Die zwölf Sternzeichen",signSub:"Wähle dein Zeichen und entdecke seine Eigenschaften.",finderTitle:"Finde dein Sternzeichen",birthDate:"Geburtsdatum",find:"Sternzeichen finden",
-  chartTitle:"Deine persönliche Geburtskarte",chartSub:"خريطة الفلك / الخريطة الفلكية – Entdecke die Positionen deiner Planeten.",name:"Name (optional)",birthTime:"Geburtszeit (Ortszeit)",utc:"UTC-Abweichung in Stunden",latitude:"Breitengrad",longitude:"Längengrad",coordsHelp:"Gib die Koordinaten deines Geburtsortes ein. Die Zeitzone muss für das Geburtsdatum stimmen; Sommerzeit beachten.",calculateChart:"Geburtskarte berechnen",chartNotice:"Die Berechnung benötigt eine Internetverbindung. Die Planetenpositionen werden astronomisch berechnet. Die angezeigten Häuser verwenden hier das Gleichhaussystem.",
-  planetPositions:"Planetenpositionen",angles:"Wichtige Achsen",houses:"Die zwölf Häuser",aspects:"Aspekte",ageTitle:"Dein Lebenszeit-Rechner",ageSub:"Wie lange bist du schon auf dieser Welt?",ageButton:"Mein Alter berechnen",years:"Jahre",months:"Monate",days:"Tage",hours:"Stunden",minutes:"Minuten",seconds:"Sekunden",
-  loveTitle:"Liebe und Partnerschaft",loveSub:"Entdecke astrologische Beziehungsthemen.",firstSign:"Dein Sternzeichen",secondSign:"Das andere Sternzeichen",compatButton:"Kompatibilität ansehen",chineseTitle:"Chinesisches Sternzeichen",chineseSub:"Entdecke dein Tierkreiszeichen im chinesischen Kalender.",chineseButton:"Chinesisches Zeichen finden",aboutTitle:"Über ELIAS SPIRIT",aboutText:"ELIAS SPIRIT verbindet astrologische Symbolik mit verständlichen Impulsen für den Alltag. Entdecke die Themen der Sterne und reflektiere deinen eigenen Weg.",footer:"Astrologie · Sternzeichen · Geburtskarten · Tägliche Botschaften",
-  daysList:["Heute","Morgen","Übermorgen","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],
-  monthsList:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
-  nav:[["home","Startseite"],["daily","Tagesbotschaft"],["monthly","Monatsbotschaft"],["weekly","Wochenhoroskop"],["signs","Sternzeichen"],["birthchart","Geburtskarte"],["age","Altersrechner"],["love","Liebe & Partnerschaft"],["chinese","Chinesisches Zeichen"],["about","Über uns"]],
-  love:"Liebe",work:"Beruf und Geld",family:"Familie",growth:"Persönliche Entwicklung",energy:"Deine Energie",advice:"Dein astrologischer Impuls",lucky:"Dein Fokus",
-  planetNames:["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn","Uranus","Neptun","Pluto"],
-  angleNames:["Aszendent","Deszendent","Medium Coeli (MC)","Imum Coeli (IC)"],
-  signNames:signs.map(s=>s.de),element:"Element",traits:"Eigenschaften",dateRange:"Zeitraum",
-  house:"Haus",noAspect:"Keine engen Hauptaspekte innerhalb des gewählten Orbis gefunden.",
-  compatibility:"Astrologische Verbindung",pairText:"Diese Verbindung kann wachsen, wenn beide Menschen ihre unterschiedlichen Bedürfnisse respektieren. Das Sonnenzeichen allein beschreibt nicht die gesamte Beziehung; Mond, Venus, Mars und Aszendent ergänzen das Bild.",
-  ageTotal:"Vergangene Gesamtzeit seit deiner Geburt: ",
-  error:"Bitte überprüfe deine Eingaben.",chartError:"Die astronomische Berechnung konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite erneut.",
-  today:"Tagesbotschaft",weekly:"Wochenbotschaft",monthly:"Monatsbotschaft",forecast:"Astrologische Deutung"
- },
- ar:{
-  heroEyebrow:"طريقك الفلكي",heroText:"اكتشف لغة النجوم، برجك، رسائلك اليومية وخريطتك الفلكية الشخصية.",explore:"اكتشف الآن",
-  dailyTitle:"رسالة اليوم الفلكية",dailySub:"رسالة مختلفة لكل برج ولكل يوم.",monthlyTitle:"رسالة الشهر",monthlySub:"نظرة فلكية على الحب والعمل والعائلة والتطور الشخصي.",
-  weeklyTitle:"توقعات الأسبوع",weeklySub:"قراءة فلكية خاصة بكل أسبوع.",chooseSign:"اختار برجك",chooseDay:"اختار اليوم",chooseMonth:"اختار الشهر",chooseWeek:"بداية الأسبوع",
-  signTitle:"الأبراج الاثنا عشر",signSub:"اختار برجك واكتشف صفاته.",finderTitle:"اكتشف برجك",birthDate:"تاريخ الولادة",find:"اعرف برجك",
-  chartTitle:"خريطتك الفلكية الشخصية",chartSub:"خريطة الفلك / الخريطة الفلكية – اكتشف مواقع الكواكب بخريطتك.",name:"الاسم (اختياري)",birthTime:"ساعة الولادة حسب التوقيت المحلي",utc:"فرق التوقيت عن UTC بالساعات",latitude:"خط العرض",longitude:"خط الطول",coordsHelp:"اكتب إحداثيات مدينة الولادة. لازم يكون فرق التوقيت صحيح بتاريخ الولادة، مع الانتباه للتوقيت الصيفي.",calculateChart:"احسب خريطتي الفلكية",chartNotice:"الحساب بحاجة لاتصال بالإنترنت. مواقع الكواكب تُحسب فلكياً، والبيوت المعروضة هنا بنظام البيوت المتساوية.",
-  planetPositions:"مواقع الكواكب",angles:"الزوايا الأساسية",houses:"البيوت الاثنا عشر",aspects:"الاتصالات الفلكية",ageTitle:"حاسبة العمر",ageSub:"قديش صارلك بهالدني؟",ageButton:"احسب عمري",years:"سنين",months:"أشهر",days:"أيام",hours:"ساعات",minutes:"دقايق",seconds:"ثواني",
-  loveTitle:"الحب والعلاقات",loveSub:"اكتشف مواضيع العلاقات حسب الأبراج.",firstSign:"برجك",secondSign:"البرج التاني",compatButton:"شوف التوافق",chineseTitle:"البرج الصيني",chineseSub:"اكتشف برجك حسب التقويم الصيني.",chineseButton:"اعرف برجك الصيني",aboutTitle:"عن ELIAS SPIRIT",aboutText:"ELIAS SPIRIT بيجمع الرموز الفلكية مع أفكار مفهومة للحياة اليومية. اكتشف مواضيع النجوم وفكّر بطريقك الخاص.",footer:"علم الفلك الرمزي · الأبراج · الخرائط الفلكية · رسائل يومية",
-  daysList:["اليوم","بكرا","بعد بكرا","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"],
-  monthsList:["كانون التاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين التاني","كانون الأول"],
-  nav:[["home","الرئيسية"],["daily","رسالة اليوم"],["monthly","رسالة الشهر"],["weekly","توقعات الأسبوع"],["signs","الأبراج"],["birthchart","الخريطة الفلكية"],["age","حاسبة العمر"],["love","الحب والعلاقات"],["chinese","البرج الصيني"],["about","عن الموقع"]],
-  love:"الحب",work:"الشغل والمصاري",family:"العيلة",growth:"التطور الشخصي",energy:"طاقتك",advice:"نصيحتك الفلكية",lucky:"تركيزك",
-  planetNames:["الشمس","القمر","عطارد","الزهرة","المريخ","المشتري","زحل","أورانوس","نبتون","بلوتو"],
-  angleNames:["الطالع","الهابط","وسط السماء","قاع السماء"],
-  signNames:signs.map(s=>s.ar),element:"العنصر",traits:"الصفات",dateRange:"الفترة",
-  house:"البيت",noAspect:"ما ظهر اتصال أساسي قريب ضمن المجال المحدد.",
-  compatibility:"التوافق الفلكي",pairText:"العلاقة ممكن تكبر لما كل شخص يحترم احتياجات التاني. برج الشمس لحاله ما بيشرح كل العلاقة؛ القمر والزهرة والمريخ والطالع بيعطوا صورة أوسع.",
-  ageTotal:"الوقت الإجمالي من وقت الولادة: ",
-  error:"تأكد من المعلومات اللي دخلتها.",chartError:"ما قدرنا نحمل أداة الحساب الفلكي. تأكد من الإنترنت وجرب تفتح الصفحة من جديد.",
-  today:"رسالة اليوم",weekly:"رسالة الأسبوع",monthly:"رسالة الشهر",forecast:"قراءة فلكية"
- }
+const T={
+de:{
+ heroeyebrow:"DEIN WEG ZU DEN STERNEN",herotext:"Entdecke dein Sternzeichen, persönliche astrologische Deutungen und die Symbolik deiner Geburtskarte.",start:"Jetzt entdecken",chart:"Geburtskarte öffnen",discover:"Entdecke deine Astrologie",discoverSub:"Wähle einen Bereich und beginne deine persönliche Reise.",
+ dailyTitle:"Dein Tageshoroskop",dailySub:"Jeder Tag bringt einen neuen astrologischen Schwerpunkt.",weeklyTitle:"Dein Wochenhoroskop",weeklySub:"Sieben Tage mit eigenen Themen und Empfehlungen.",monthlyTitle:"Dein Monatshoroskop",monthlySub:"Liebe, Beruf, Familie, Geld und persönliche Entwicklung.",yearlyTitle:"Deine Jahresprognose",yearlySub:"Langfristige Themen von jetzt bis 2040.",
+ chooseSign:"Sternzeichen",chooseDay:"Zeitraum",weekStart:"Wochenbeginn",chooseMonth:"Monat",year:"Jahr",signsTitle:"Die zwölf Sternzeichen",signsSub:"Wähle ein Sternzeichen für sein ausführliches Profil.",backSigns:"Zurück zu den Sternzeichen",
+ chartTitle:"Deine persönliche Geburtskarte",chartSub:"Die astrologische Karte mit Planeten, Häusern und wichtigen Lebensbereichen.",yourName:"Name (optional)",birthDate:"Geburtsdatum",birthTime:"Geburtszeit",utc:"UTC-Abweichung in Stunden",latitude:"Breitengrad",longitude:"Längengrad",coordHelp:"Trage die Koordinaten deines Geburtsortes und die korrekte Zeitzone für dein Geburtsdatum ein.",calculate:"Geburtskarte berechnen",planetPositions:"Planetenpositionen",angles:"Aszendent und Achsen",houses:"Die zwölf Häuser",aspects:"Planeten-Aspekte",lifeReading:"Deine Lebensbereiche",
+ loveTitle:"Liebe und Partnerschaft",loveSub:"Vergleiche zwei Sternzeichen.",firstSign:"Erstes Sternzeichen",secondSign:"Zweites Sternzeichen",compare:"Verbindung ansehen",ageTitle:"Dein Lebenszeit-Rechner",ageSub:"Jahre, Monate, Tage, Stunden, Minuten und Sekunden seit deiner Geburt.",ageButton:"Mein Alter berechnen",years:"Jahre",months:"Monate",days:"Tage",hours:"Stunden",minutes:"Minuten",seconds:"Sekunden",chineseTitle:"Chinesisches Tierkreiszeichen",chineseSub:"Finde dein Zeichen anhand deines Geburtsdatums.",find:"Finden",aboutTitle:"Über ELIAS SPIRIT",aboutText:"ELIAS SPIRIT ist ein Ort für astrologische Symbolik, Sternzeichenprofile und persönliche Reflexion.",footer:"Astrologie · Sternzeichen · Geburtskarten · Lebenswege",
+ nav:[["home","Startseite"],["daily","Tageshoroskop"],["weekly","Wochenhoroskop"],["monthly","Monatshoroskop"],["yearly","Jahresprognose bis 2040"],["signs","Sternzeichen"],["birthchart","Geburtskarte"],["love","Liebe und Partnerschaft"],["age","Altersrechner"],["chinese","Chinesisches Tierkreiszeichen"],["about","Über uns"]],
+ cards:[["daily","Tageshoroskop","Deine Botschaft für heute und die kommenden Tage."],["weekly","Wochenhoroskop","Eine eigene Deutung für jeden Wochentag."],["monthly","Monatshoroskop","Die Themen deines ausgewählten Monats."],["yearly","Jahresprognose","Deine astrologischen Jahresthemen bis 2040."],["signs","Sternzeichen","Ausführliche Profile aller zwölf Zeichen."],["birthchart","Geburtskarte","Planeten, Häuser, Achsen und Lebensbereiche."],["love","Liebe und Partnerschaft","Vergleiche zwei Sternzeichen."],["age","Altersrechner","Deine Lebenszeit bis zur aktuellen Sekunde."]],
+ sections:["Persönlichkeit","Stärken","Herausforderungen","Liebe und Partnerschaft","Beruf und Berufung","Geld und Sicherheit","Familie und Zuhause","Persönliche Entwicklung","Reisen und Entdeckungen","Allgemeines Wohlbefinden"],
+ element:"Element",ruler:"Herrscherplanet",dates:"Zeitraum",lucky:"Dein Glück",number:"Glückszahl",color:"Glücksfarbe",percent:"Glückspotenzial",love:"Liebe",work:"Beruf",money:"Geld",family:"Familie",growth:"Entwicklung",travel:"Reisen",well:"Wohlbefinden",tip:"Dein persönlicher Tipp",focus:"Dein Schwerpunkt",opening:"Die astrologische Tagesstimmung",
+ dayNames:["Heute","Morgen","Übermorgen","In drei Tagen","In vier Tagen","In fünf Tagen","In sechs Tagen"],
+ monthNames:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+ life:["Selbstbild und Auftreten","Geld und persönliche Werte","Kommunikation und Lernen","Zuhause und Familie","Kreativität und Freude","Alltag und Gewohnheiten","Partnerschaft und Begegnungen","Gemeinsame Ressourcen und Wandel","Reisen und Weltanschauung","Beruf und öffentliche Rolle","Freundschaften und Zukunftspläne","Rückzug und innere Entwicklung"],
+ advice:"Dein astrologischer Rat",weeklyDays:["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"],
+ chartError:"Die astronomische Berechnung konnte nicht geladen werden. Prüfe deine Internetverbindung.",badInput:"Bitte überprüfe deine Angaben.",
+ chineseNote:"Bei Geburten im Januar oder Februar muss der Beginn des chinesischen Neujahrs für das Geburtsjahr berücksichtigt werden."
+},
+ar:{
+ heroeyebrow:"طريقك بين النجوم",herotext:"اكتشف برجك، قراءاتك الفلكية وخريطتك الفلكية الشخصية.",start:"اكتشف الآن",chart:"افتح خريطتك الفلكية",discover:"اكتشف عالم الأبراج",discoverSub:"اختار القسم اللي بدك تبلّش فيه.",
+ dailyTitle:"توقعاتك اليومية",dailySub:"كل يوم إلو رسالة وموضوع مختلف حسب برجك.",weeklyTitle:"توقعات الأسبوع",weeklySub:"قراءة مختلفة لكل يوم من أيام الأسبوع.",monthlyTitle:"توقعات الشهر",monthlySub:"الحب والشغل والعيلة والمصاري والتطور الشخصي.",yearlyTitle:"توقعات السنة",yearlySub:"مواضيع فلكية طويلة المدى لحد سنة 2040.",
+ chooseSign:"اختار برجك",chooseDay:"الفترة",weekStart:"بداية الأسبوع",chooseMonth:"الشهر",year:"السنة",signsTitle:"الأبراج الاثنا عشر",signsSub:"اختار برج لتقرأ ملفه بالتفصيل.",backSigns:"ارجع للأبراج",
+ chartTitle:"خريطتك الفلكية الشخصية",chartSub:"خريطة فيها الكواكب والبيوت والزوايا ومجالات حياتك.",yourName:"الاسم (اختياري)",birthDate:"تاريخ الولادة",birthTime:"ساعة الولادة",utc:"فرق التوقيت عن UTC بالساعات",latitude:"خط العرض",longitude:"خط الطول",coordHelp:"دخل إحداثيات مدينة الولادة وفرق التوقيت الصحيح بتاريخ ولادتك.",calculate:"احسب الخريطة الفلكية",planetPositions:"مواقع الكواكب",angles:"الطالع والمحاور",houses:"البيوت الاثنا عشر",aspects:"اتصالات الكواكب",lifeReading:"مجالات حياتك",
+ loveTitle:"الحب والعلاقات",loveSub:"قارن بين برجين.",firstSign:"البرج الأول",secondSign:"البرج التاني",compare:"شوف التوافق",ageTitle:"حاسبة العمر",ageSub:"سنين وأشهر وأيام وساعات ودقايق وثواني من وقت الولادة.",ageButton:"احسب عمري",years:"سنين",months:"أشهر",days:"أيام",hours:"ساعات",minutes:"دقايق",seconds:"ثواني",chineseTitle:"البرج الصيني",chineseSub:"اكتشف برجك حسب تاريخ الولادة.",find:"اعرف النتيجة",aboutTitle:"عن ELIAS SPIRIT",aboutText:"ELIAS SPIRIT مساحة لاكتشاف رموز الأبراج وقراءة الصفات والتأمل بمسارك الشخصي.",footer:"الأبراج · الخريطة الفلكية · قراءات يومية · مسارات الحياة",
+ nav:[["home","الرئيسية"],["daily","التوقعات اليومية"],["weekly","توقعات الأسبوع"],["monthly","توقعات الشهر"],["yearly","توقعات لحد 2040"],["signs","الأبراج"],["birthchart","الخريطة الفلكية"],["love","الحب والعلاقات"],["age","حاسبة العمر"],["chinese","البرج الصيني"],["about","عن الموقع"]],
+ cards:[["daily","التوقعات اليومية","رسالتك لليوم والأيام الجاية."],["weekly","توقعات الأسبوع","قراءة خاصة لكل يوم بالأسبوع."],["monthly","توقعات الشهر","مواضيع الشهر اللي بتختاره."],["yearly","توقعات السنوات","قراءات سنوية لحد سنة 2040."],["signs","الأبراج","ملفات مفصلة للأبراج الاثنا عشر."],["birthchart","الخريطة الفلكية","الكواكب والبيوت والطالع ومجالات الحياة."],["love","الحب والعلاقات","قارن بين برجين."],["age","حاسبة العمر","احسب وقت حياتك لحد هالثانية."]],
+ sections:["الشخصية","نقاط القوة","التحديات","الحب والعلاقات","الشغل والمهنة","المصاري والأمان","العيلة والبيت","التطور الشخصي","السفر والاكتشاف","العافية العامة"],
+ element:"العنصر",ruler:"الكوكب الحاكم",dates:"الفترة",lucky:"حظك",number:"رقم الحظ",color:"لون الحظ",percent:"نسبة الحظ",love:"الحب",work:"الشغل",money:"المصاري",family:"العيلة",growth:"التطور",travel:"السفر",well:"العافية",tip:"نصيحتك",focus:"تركيزك",opening:"جو اليوم الفلكي",
+ dayNames:["اليوم","بكرا","بعد بكرا","بعد ٣ أيام","بعد ٤ أيام","بعد ٥ أيام","بعد ٦ أيام"],
+ monthNames:["كانون التاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين التاني","كانون الأول"],
+ life:["صورتك عن نفسك وطريقة ظهورك","المصاري والقيم الشخصية","التواصل والتعلّم","البيت والعيلة","الإبداع والفرح","الروتين والعادات","الشراكات والعلاقات","الموارد المشتركة والتغيير","السفر والنظرة للحياة","المهنة والصورة العامة","الأصدقاء والمشاريع المستقبلية","العزلة والتطور الداخلي"],
+ advice:"نصيحتك الفلكية",weeklyDays:["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"],
+ chartError:"ما قدرنا نحمل أداة الحساب الفلكي. تأكد من الإنترنت وجرب من جديد.",badInput:"راجع المعلومات اللي دخلتها.",
+ chineseNote:"إذا ولادتك بشهر كانون التاني أو شباط، لازم نراعي تاريخ بداية السنة الصينية بهديك السنة."
+}
 };
 
-let lang="de",ageTimer=null;
-const t=k=>words[lang][k]??k;
-const signName=i=>lang==="de"?signs[i].de:signs[i].ar;
-function setLang(l){
- lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;
- document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(words[l][k])el.textContent=words[l][k]});
- buildMenu();buildSelectors();buildSigns();renderDaily();renderMonth();renderWeek();document.getElementById("signDetails").classList.remove("show");
-}
-function toggleMenu(force){const m=document.getElementById("menu"),s=document.getElementById("shade");let open=force===undefined?!m.classList.contains("open"):force;m.classList.toggle("open",open);s.classList.toggle("show",open)}
-function go(id){toggleMenu(false);document.getElementById(id).scrollIntoView({behavior:"smooth"})}
-function buildMenu(){document.getElementById("menuLinks").innerHTML=t("nav").map(([id,label])=>`<button onclick="go('${id}')">${label}</button>`).join("")}
+let L="de",ageInterval=null;
+const tr=k=>T[L][k]??k;
+const signName=i=>S[i][L];
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const choose=(arr,n)=>arr[Math.abs(n)%arr.length];
+function menuToggle(force){let m=document.getElementById("menu"),sh=document.getElementById("shade"),v=force===undefined?!m.classList.contains("open"):force;m.classList.toggle("open",v);sh.classList.toggle("open",v)}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".menuitems button").forEach(b=>b.classList.toggle("selected",b.dataset.view===id));menuToggle(false);window.scrollTo({top:0,behavior:"smooth"});if(id==="daily")daily();if(id==="weekly")weekly();if(id==="monthly")monthly();if(id==="yearly")yearly()}
+function setLanguage(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.body.dir=document.documentElement.dir;document.getElementById("deBtn").classList.toggle("active",l==="de");document.getElementById("arBtn").classList.toggle("active",l==="ar");document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));buildMenu();buildHome();buildSelectors();buildSigns();const active=document.querySelector(".view.active");if(active){if(active.id==="daily")daily();if(active.id==="weekly")weekly();if(active.id==="monthly")monthly();if(active.id==="yearly")yearly();if(active.id==="profile"&&currentProfile!==null)profile(currentProfile)}}
+function buildMenu(){document.getElementById("menuitems").innerHTML=tr("nav").map(([id,name])=>`<button data-view="${id}" onclick="showView('${id}')">${name}</button>`).join("")}
+function buildHome(){document.getElementById("homeCards").innerHTML=tr("cards").map(([id,title,desc])=>`<button class="card" style="text-align:start;color:inherit" onclick="showView('${id}')"><h3>${title}</h3><p class="muted">${desc}</p><span class="pill">✦ ELIAS SPIRIT</span></button>`).join("")}
 function buildSelectors(){
- const opts=signs.map((s,i)=>`<option value="${i}">${s.s} ${signName(i)}</option>`).join("");
- ["dailySign","monthSign","weekSign","loveOne","loveTwo"].forEach(id=>document.getElementById(id).innerHTML=opts);
- const day=document.getElementById("dailyPeriod");day.innerHTML="";
- for(let i=0;i<10;i++)day.add(new Option(t("daysList")[i],i));
- const m=document.getElementById("monthSelect");m.innerHTML="";
- t("monthsList").forEach((x,i)=>m.add(new Option(x,i)));
- const now=new Date();m.value=now.getMonth();document.getElementById("weekDate").value=localDate(now);
+ const opts=S.map((s,i)=>`<option value="${i}">${s.sym} ${signName(i)}</option>`).join("");
+ ["dailySign","weekSign","monthSign","yearSign","loveOne","loveTwo"].forEach(id=>document.getElementById(id).innerHTML=opts);
+ document.getElementById("dailyDay").innerHTML=tr("dayNames").map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+ document.getElementById("monthSelect").innerHTML=tr("monthNames").map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+ const years=Array.from({length:15},(_,i)=>new Date().getFullYear()+i);
+ document.getElementById("monthYear").innerHTML=years.map(y=>`<option>${y}</option>`).join("");
+ document.getElementById("yearSelect").innerHTML=Array.from({length:2040-2026+1},(_,i)=>2026+i).map(y=>`<option>${y}</option>`).join("");
+ const now=new Date();document.getElementById("monthSelect").value=now.getMonth();document.getElementById("monthYear").value=now.getFullYear();document.getElementById("weekDate").value=iso(now);
 }
-function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function buildSigns(){
- document.getElementById("signGrid").innerHTML=signs.map((s,i)=>`<div class="card sign-card"><div class="sign-symbol">${s.s}</div><h3>${signName(i)}</h3><p class="muted">${s.dates}</p><button class="goldbtn" onclick="showSign(${i})">${lang==="de"?"Mehr erfahren":"اكتشف أكتر"}</button></div>`).join("");
-}
-function showSign(i){
- const s=signs[i],el=document.getElementById("signDetails");el.classList.add("show");
- const headings=lang==="de"?["Persönlichkeit","Liebe","Beruf und Geld","Familie","Persönliche Entwicklung"]:["الشخصية","الحب","الشغل والمصاري","العيلة","التطور الشخصي"];
- const vals=[s.trait,s.love,s.work,s.family,s.growth];
- el.innerHTML=`<h3>${s.s} ${signName(i)}</h3><p class="muted">${s.dates}</p><div class="grid">${vals.map((v,j)=>`<div class="card"><h3>${headings[j]}</h3><p>${v}</p></div>`).join("")}</div>`;
-}
-function findSign(){
- const v=document.getElementById("finderDate").value;if(!v)return;
- const d=new Date(v+"T12:00:00"),m=d.getMonth()+1,day=d.getDate();
- let i;
- if((m===3&&day>=21)||(m===4&&day<=19))i=0;
- else if((m===4&&day>=20)||(m===5&&day<=20))i=1;
- else if((m===5&&day>=21)||(m===6&&day<=20))i=2;
- else if((m===6&&day>=21)||(m===7&&day<=22))i=3;
- else if((m===7&&day>=23)||(m===8&&day<=22))i=4;
- else if((m===8&&day>=23)||(m===9&&day<=22))i=5;
- else if((m===9&&day>=23)||(m===10&&day<=22))i=6;
- else if((m===10&&day>=23)||(m===11&&day<=21))i=7;
- else if((m===11&&day>=22)||(m===12&&day<=21))i=8;
- else if((m===12&&day>=22)||(m===1&&day<=19))i=9;
- else if((m===1&&day>=20)||(m===2&&day<=18))i=10;else i=11;
- const r=document.getElementById("finderResult");r.classList.add("show");r.innerHTML=`<h3>${signs[i].s} ${signName(i)}</h3><p>${lang==="de"?"Dein Geburtsdatum fällt in den Zeitraum dieses Sternzeichens.":"تاريخ ولادتك بيقع ضمن فترة هالبرج."}</p>`;
-}
-function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function pick(arr,seed){return arr[seed%arr.length]}
-const copy={
- de:{
-  openings:["Heute richtet sich dein Blick auf das, was wirklich wichtig ist.","Ein neues Bewusstsein für deine Bedürfnisse kann heute entstehen.","Der Tag lädt dich ein, eine Sache mit mehr Ruhe und Klarheit zu betrachten.","Heute kann ein kleines Zeichen eine größere Bedeutung für dich bekommen.","Deine Aufmerksamkeit ist heute besonders wertvoll: Wähle bewusst, worauf du sie richtest.","Ein Thema, das zuletzt offen geblieben ist, verdient heute einen ehrlichen Blick.","Du kannst heute einen neuen Umgang mit einer vertrauten Situation entdecken."],
-  loves:["In der Liebe hilft eine klare, freundliche Aussage mehr als stilles Erwarten.","Ein gemeinsamer Moment kann Nähe schaffen. Bleibe offen für die Perspektive des anderen.","Wenn du allein bist, achte darauf, welche Art von Verbindung dir wirklich guttut.","Alte Erwartungen dürfen überprüft werden. Nähe braucht Ehrlichkeit und gegenseitigen Respekt."],
-  works:["Im Beruf lohnt es sich, Prioritäten zu setzen und einen konkreten Schritt abzuschließen.","Ein Gespräch kann eine neue Perspektive auf eine Aufgabe oder Zusammenarbeit eröffnen.","Bei Geldfragen ist heute ein nüchterner Blick auf Details hilfreicher als ein spontaner Entschluss.","Deine Fähigkeiten zeigen sich besonders dann, wenn du konzentriert und verlässlich handelst."],
-  families:["Im Familienleben kann Zuhören heute mehr bewirken als eine schnelle Lösung.","Eine kleine Geste der Aufmerksamkeit stärkt das Gefühl von Zusammenhalt.","Gib dir und anderen Raum, unterschiedliche Meinungen ohne Druck auszusprechen."],
-  growth:["Dein persönlicher Impuls: Entscheide, was du heute bewusst nicht weiter mit dir tragen möchtest.","Nimm dir einen Augenblick, um deinen Fortschritt wahrzunehmen, statt nur das nächste Ziel zu sehen.","Eine klare Grenze kann heute ein Zeichen von Selbstachtung sein.","Deine Entwicklung beginnt mit einer kleinen Handlung, die du wirklich umsetzt."]
- },
- ar:{
-  openings:["اليوم فيك تنتبه أكتر للشي اللي عنجد مهم بحياتك.","هالنهار بيعطيك فرصة تفهم احتياجاتك بطريقة أوضح.","اليوم حاول تشوف موضوع قديم من زاوية أهدى.","تفصيل صغير اليوم ممكن يلفت انتباهك لمعنى أكبر.","طاقتك بتستفيد لما تختار وين تحط تركيزك.","في موضوع بعده مفتوح، ويمكن اليوم مناسب ترجع تفكر فيه بهدوء.","اليوم فيك تكتشف طريقة جديدة للتعامل مع موقف بتعرفه."],
-  loves:["بالحب، كلمة واضحة ولطيفة أحسن من انتظار الطرف التاني يفهم لحاله.","لحظة بسيطة مع شخص بتحبه ممكن تقرّب المسافة بيناتكن.","إذا مش مرتبط، انتبه لنوع العلاقة اللي بتريح قلبك عنجد.","راجع توقعاتك وخلي الصراحة والاحترام أساس العلاقة."],
-  works:["بالشغل، ترتيب الأولويات وإنهاء خطوة وحدة ممكن يعمل فرق.","حوار مع زميل أو شخص مسؤول ممكن يفتحلك وجهة نظر جديدة.","بالمصاري، راجع التفاصيل قبل أي قرار سريع.","قدراتك بتبين أكتر لما تشتغل بتركيز وبطريقة ثابتة."],
-  families:["بالعيلة، الإصغاء اليوم ممكن يكون أهم من إعطاء الحلول.","لفتة اهتمام صغيرة بتقوّي الإحساس بالمحبة.","اترك مجال لكل شخص يعبّر عن رأيه من دون ضغط."],
-  growth:["رسالتك الشخصية: قرر شو الشي اللي ما بدك تضل شايله معك.","وقف لحظة وشوف قديش تقدّمت بدل ما تفكر بس بالخطوة الجاية.","وضع الحدود أوقات بيكون دليل احترام للذات.","تطورك بيبلّش بخطوة صغيرة بتلتزم فيها."]
- }
-};
-function getSeed(sign,period){return hash(`${sign}|${period}|ELIAS-SPIRIT`)}
-function renderDaily(){
- const i=+document.getElementById("dailySign").value||0,p=+document.getElementById("dailyPeriod").value||0;
- const base=new Date();base.setDate(base.getDate()+p);
- const date=base.toLocaleDateString(lang==="de"?"de-DE":"ar-LB",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- document.getElementById("todayDate").textContent=date;
- const seed=getSeed(i,localDate(base)),c=copy[lang],s=signs[i];
- const parts=[pick(c.openings,seed),pick(c.loves,seed>>2),pick(c.works,seed>>4),pick(c.families,seed>>6),pick(c.growth,seed>>8)];
- const labels=lang==="de"?["Liebe","Beruf und Geld","Familie","Persönliche Entwicklung"]:["الحب","الشغل والمصاري","العيلة","التطور الشخصي"];
- document.getElementById("dailyOutput").innerHTML=`<h3>${s.s} ${signName(i)} – ${t("today")}</h3><p>${parts[0]}</p>${parts.slice(1).map((x,j)=>`<h3>${labels[j]}</h3><p>${x}</p>`).join("")}<p><b>${lang==="de"?"Astrologischer Hinweis:":"الإشارة الفلكية:"}</b> ${s.trait}.</p>`;
-}
-function renderMonth(){
- const i=+document.getElementById("monthSign").value||0,m=+document.getElementById("monthSelect").value||0,y=new Date().getFullYear(),seed=getSeed(i,`${y}-${m}`);
- const c=copy[lang],s=signs[i],labels=lang==="de"?["Liebe","Beruf und Geld","Familie","Persönliche Entwicklung"]:["الحب","الشغل والمصاري","العيلة","التطور الشخصي"];
- const arr=[pick(c.loves,seed),pick(c.works,seed>>3),pick(c.families,seed>>6),pick(c.growth,seed>>9)];
- const month=t("monthsList")[m];
- document.getElementById("monthOutput").innerHTML=`<h3>${s.s} ${signName(i)} – ${month} ${y}</h3><p>${pick(c.openings,seed>>1)}</p>${arr.map((x,j)=>`<h3>${labels[j]}</h3><p>${x}</p>`).join("")}<p><b>${lang==="de"?"Monatsfokus:":"تركيز الشهر:"}</b> ${s.trait}. ${lang==="de"?"Nutze den Monat, um eine Absicht in konkrete Schritte zu verwandeln.":"استفيد من هالشهر لتحوّل نيتك لخطوات عملية."}</p>`;
-}
-function renderWeek(){
- const i=+document.getElementById("weekSign").value||0,date=document.getElementById("weekDate").value||localDate(new Date()),seed=getSeed(i,date),c=copy[lang],s=signs[i];
- const labels=lang==="de"?["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"]:["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
- const sections=labels.map((day,j)=>{const h=hash(`${seed}|${j}`);return `<p><b>${day}:</b> ${pick(c.openings,h)} ${pick(c.growth,h>>3)}</p>`}).join("");
- document.getElementById("weekOutput").innerHTML=`<h3>${s.s} ${signName(i)} – ${t("weekly")}</h3><p>${pick(c.openings,seed)}</p>${sections}<h3>${t("advice")}</h3><p>${s.growth}</p>`;
-}
-function compatibility(){
- const a=+document.getElementById("loveOne").value,b=+document.getElementById("loveTwo").value;
- const s1=signs[a],s2=signs[b],el=document.getElementById("compatResult");el.classList.add("show");
- el.innerHTML=`<h3>${s1.s} ${signName(a)} + ${s2.s} ${signName(b)}</h3><p>${t("pairText")}</p><h3>${lang==="de"?"Gemeinsamer Impuls":"نصيحة للعلاقة"}</h3><p>${s1.growth} ${s2.growth}</p>`;
-}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function buildSigns(){document.getElementById("signGrid").innerHTML=S.map((s,i)=>`<button class="card signcard" onclick="profile(${i})"><div class="symbol">${s.sym}</div><h3>${signName(i)}</h3><p class="muted">${s.date}</p><span class="pill">${s.element}</span><p>${L==="de"?"Ausführliches Profil öffnen":"افتح الملف الكامل"}</p></button>`).join("")}
+let currentProfile=null;
+function profile(i){currentProfile=i;const s=S[i],sections=["trait","strength","weak","love","work","money","family","growth","travel","well"];const labels=tr("sections");document.getElementById("profileContent").innerHTML=`<div class="sectionhead"><div class="symbol">${s.sym}</div><h2>${signName(i)}</h2><p>${s.date}</p><span class="pill">${tr("element")}: ${s.element}</span><span class="pill">${tr("ruler")}: ${s.ruler}</span></div><div class="grid2">${sections.map((key,j)=>`<article class="card"><h3>${labels[j]}</h3><p class="article">${s[key]}</p></article>`).join("")}</div><div class="card"><h3>${tr("lucky")}</h3>${luckHTML(i,`profile-${new Date().getFullYear()}`)}</div><div class="card"><h3>${tr("tip")}</h3><p>${s.growth}</p></div>`;showView("profile")}
+function luckData(i,key){let h=hash(i+"|"+key+"|ELIAS");return {pct:45+h%51,num:1+(h>>4)%99,color:choose(L==="de"?["Gold","Dunkelblau","Grün","Silber","Violett","Bordeaux"]:["ذهبي","أزرق غامق","أخضر","فضي","بنفسجي","خمري"],h>>9)}}
+function luckHTML(i,key){let x=luckData(i,key);return `<div class="luck"><div class="luckbox"><strong>${x.pct}%</strong><span>${tr("percent")}</span><div class="meter"><i style="width:${x.pct}%"></i></div></div><div class="luckbox"><strong>${x.num}</strong><span>${tr("number")}</span></div><div class="luckbox"><strong>${x.color}</strong><span>${tr("color")}</span></div></div>`}
+const dayText={
+de:{
+open:["Heute kannst du besonders gut erkennen, welche Aufgabe deine Aufmerksamkeit verdient. Gehe nicht jedem Impuls sofort nach, sondern wähle bewusst einen Schwerpunkt.","Der Tag lädt dich ein, eine Angelegenheit mit frischem Blick zu betrachten. Ein ruhiger Schritt kann mehr bewirken als eine überstürzte Entscheidung.","Heute ist es hilfreich, zwischen dem zu unterscheiden, was du beeinflussen kannst, und dem, was Zeit braucht.","Ein Gespräch oder eine kleine Beobachtung kann dir heute eine neue Perspektive geben. Bleibe offen, ohne deine eigenen Grenzen zu vergessen.","Deine Energie kann heute besonders wirksam werden, wenn du sie auf ein konkretes Ziel richtest."],
+love:["In der Liebe zählt heute die Qualität deiner Aufmerksamkeit. Zeige ehrlich, was du empfindest, und höre zu, bevor du Schlüsse ziehst.","Ein vertrautes Thema kann heute ein offenes Gespräch brauchen. Vermeide Erwartungen, die du nicht ausgesprochen hast.","Wenn du Single bist, achte weniger auf den perfekten Eindruck und mehr darauf, ob du dich in einer Begegnung wohlfühlst.","Nähe entsteht heute durch kleine verlässliche Handlungen. Gib Beziehungen Raum, sich natürlich zu entwickeln."],
+work:["Im Beruf ist heute eine klare Priorität wertvoll. Schließe eine wichtige Aufgabe ab, bevor du neue Verpflichtungen annimmst.","Ein sachliches Gespräch kann Missverständnisse vermeiden. Formuliere deine Ideen deutlich und bleibe offen für Rückfragen.","Bei finanziellen Themen lohnt sich ein zweiter Blick auf Zahlen, Bedingungen und langfristige Folgen.","Deine Fähigkeiten werden sichtbar, wenn du konzentriert und verlässlich handelst. Vermeide unnötige Vergleiche."],
+family:["Im Familienleben kann eine kleine Geste viel bedeuten. Frage nach, statt anzunehmen, dass du bereits alles weißt.","Unterschiedliche Meinungen müssen keine Distanz schaffen. Ein respektvoller Ton hilft, Gemeinsamkeiten zu erkennen.","Du darfst Unterstützung anbieten, ohne alle Verantwortung zu übernehmen."],
+growth:["Dein persönlicher Schritt heute: Ersetze eine harte Selbstkritik durch eine konkrete Frage, die dir beim Weiterkommen hilft.","Eine bewusste Grenze kann dir Zeit und innere Ruhe zurückgeben.","Nimm deinen Fortschritt wahr, auch wenn noch nicht alles abgeschlossen ist.","Wähle eine kleine Handlung, die deine langfristige Absicht heute sichtbar macht."]
+},
+ar:{
+open:["اليوم فيك تميّز بشكل أوضح شو الموضوع اللي بيستاهل تركيزك. ما تركض ورا كل فكرة، اختار أولوية وحدة.","هالنهار بيدعيك تشوف موضوع قديم من زاوية جديدة. خطوة هادية ممكن تعمل فرق أكبر من قرار مستعجل.","اليوم حاول تفرّق بين الشي اللي بإيدك تغيّره والشي اللي بدّه وقت وصبر.","حديث أو تفصيل صغير ممكن يفتحلك نظرة جديدة. خليك منفتح، بس ما تنسى حدودك وراحتك.","طاقتك بتكون أقوى لما توجّهها لهدف واضح بدل ما تتوزع على كذا موضوع."],
+love:["بالحب، الاهتمام الحقيقي اليوم أهم من الكلام الكبير. عبّر عن إحساسك واسمع الطرف التاني قبل ما تحكم.","موضوع قديم بالعلاقة ممكن يحتاج حوار صريح. ما تتوقع من الشخص التاني يفهم شي إنت ما قلته.","إذا مش مرتبط، ركّز على الراحة والانسجام الحقيقي بدل محاولة ترك انطباع مثالي.","القرب بين شخصين بيكبر من خلال التصرفات الصغيرة والثابتة. أعطي العلاقة وقتها."],
+work:["بالشغل، ترتيب الأولويات اليوم بيساعدك. خلّص مهمة مهمة قبل ما تفتح على حالك التزامات جديدة.","حوار واضح ممكن يمنع سوء تفاهم. اشرح فكرتك بهدوء وخليك مستعد تسمع أسئلة.","بالمصاري، راجع الأرقام والشروط والنتائج البعيدة قبل ما تقرر.","قدراتك بتظهر لما تشتغل بتركيز وثبات. ما تضيع طاقتك بالمقارنة مع غيرك."],
+family:["بالعيلة، لفتة صغيرة ممكن يكون إلها معنى كبير. اسأل قبل ما تفترض إنك عارف كل شي.","اختلاف الآراء مش ضروري يعمل بُعد. الاحترام بالحكي بيساعد تلاقوا نقاط مشتركة.","فيك تساعد غيرك من دون ما تشيل كل المسؤولية لحالك."],
+growth:["خطوتك الشخصية اليوم: بدّل الانتقاد القاسي لنفسك بسؤال عملي بيساعدك تتقدم.","حدود واضحة ممكن ترجعلك وقتك وراحتك الداخلية.","انتبه للتقدم اللي عملته، حتى لو بعد في أمور ما خلصت.","اختار خطوة صغيرة اليوم تترجم هدفك الكبير لشي عملي."]
+}};
+function dayDate(i){let d=new Date();d.setDate(d.getDate()+i);return d}
+function dayLuckKey(i,date){return iso(date)+"|"+i}
+function daily(){let i=+document.getElementById("dailySign").value||0,p=+document.getElementById("dailyDay").value||0,d=dayDate(p),seed=hash(i+"|"+iso(d)),c=dayText[L],s=S[i],date=d.toLocaleDateString(L==="de"?"de-DE":"ar-LB",{dateStyle:"full"});let labels=L==="de"?["Liebe","Beruf und Geld","Familie","Persönliche Entwicklung"]:["الحب","الشغل والمصاري","العيلة","التطور الشخصي"];let texts=[choose(c.open,seed),choose(c.love,seed>>3),choose(c.work,seed>>6),choose(c.family,seed>>9),choose(c.growth,seed>>12)];document.getElementById("dailyDate").textContent=date;document.getElementById("dailyResult").innerHTML=`<h3>${s.sym} ${signName(i)} — ${date}</h3><p class="article">${texts[0]}</p>${texts.slice(1).map((x,j)=>`<h3>${labels[j]}</h3><p class="article">${x}</p>`).join("")}<h3>${tr("lucky")}</h3>${luckHTML(i,dayLuckKey(i,d))}<h3>${tr("advice")}</h3><p>${s.growth}</p>`}
+function weekly(){let i=+document.getElementById("weekSign").value||0,v=document.getElementById("weekDate").value||iso(new Date()),start=new Date(v+"T12:00:00"),s=S[i],c=dayText[L],days=tr("weeklyDays");let html=`<h3>${s.sym} ${signName(i)} — ${L==="de"?"Deine Woche":"أسبوعك"}</h3><p>${s.trait}. ${choose(c.open,hash(i+v))}</p>`;for(let n=0;n<7;n++){let d=new Date(start);d.setDate(d.getDate()+n);let h=hash(i+"|"+iso(d));html+=`<div class="card"><h3>${days[n]} · ${d.toLocaleDateString(L==="de"?"de-DE":"ar-LB")}</h3><p>${choose(c.open,h)}</p><p><b>${tr("love")}:</b> ${choose(c.love,h>>2)}</p><p><b>${tr("work")}:</b> ${choose(c.work,h>>4)}</p><p><b>${tr("family")}:</b> ${choose(c.family,h>>6)}</p><p><b>${tr("tip")}:</b> ${choose(c.growth,h>>8)}</p>${luckHTML(i,iso(d)+"|week")}</div>`}document.getElementById("weekResult").innerHTML=html}
+function monthly(){let i=+document.getElementById("monthSign").value||0,m=+document.getElementById("monthSelect").value,y=+document.getElementById("monthYear").value,s=S[i],c=dayText[L],seed=hash(i+"|"+y+"|"+m);let heads=L==="de"?["Die Grundstimmung","Liebe und Partnerschaft","Beruf und Geld","Familie und Zuhause","Persönliche Entwicklung","Dein Monatsrat"]:["جو الشهر العام","الحب والعلاقات","الشغل والمصاري","العيلة والبيت","التطور الشخصي","نصيحة الشهر"];let keys=["open","love","work","family","growth","growth"];let html=`<h3>${s.sym} ${signName(i)} — ${tr("monthNames")[m]} ${y}</h3><p>${s.trait}. ${choose(c.open,seed)}</p>`;heads.forEach((h,j)=>html+=`<h3>${h}</h3><p>${choose(c[keys[j]],seed>>(j*2))} ${j===1?s.love:j===2?s.work:j===3?s.family:j===4?s.growth:""}</p>`);html+=`<h3>${tr("lucky")}</h3>${luckHTML(i,y+"-"+m)}<h3>${tr("focus")}</h3><p>${s.growth}</p>`;document.getElementById("monthResult").innerHTML=html}
+function yearly(){let i=+document.getElementById("yearSign").value||0,y=+document.getElementById("yearSelect").value||2026,s=S[i],seed=hash(i+"|"+y+"|annual");let heads=L==="de"?["Jahresüberblick","Liebe und Beziehungen","Beruf und Berufung","Geld und Planung","Familie und Zuhause","Persönliche Entwicklung","Chancen und Herausforderungen","Dein Jahresrat"]:["نظرة عامة على السنة","الحب والعلاقات","الشغل والمهنة","المصاري والتخطيط","العيلة والبيت","التطور الشخصي","الفرص والتحديات","نصيحة السنة"];let c=dayText[L],keys=["open","love","work","work","family","growth","open","growth"];let html=`<h3>${s.sym} ${signName(i)} — ${y}</h3><p>${s.trait}. ${choose(c.open,seed)}</p>`;heads.forEach((h,j)=>html+=`<h3>${h}</h3><p>${choose(c[keys[j]],seed>>(j*3))} ${j===1?s.love:j===2?s.work:j===4?s.family:j===5?s.growth:""}</p>`);html+=`<h3>${tr("lucky")}</h3>${luckHTML(i,"year-"+y)}<div class="notice">${L==="de"?"Diese Jahresdeutung ist eine astrologische Reflexionshilfe und keine Berechnung persönlicher Planetentransite.":"هالقراءة السنوية للتأمل بالرموز الفلكية، ومش حساب لعبور الكواكب الشخصية."}</div>`;document.getElementById("yearResult").innerHTML=html}
+function compatibility(){let a=+document.getElementById("loveOne").value,b=+document.getElementById("loveTwo").value,A=S[a],B=S[b],score=45+hash(a+"-"+b)%51;document.getElementById("loveResult").classList.add("show");document.getElementById("loveResult").innerHTML=`<h3>${A.sym} ${signName(a)} + ${B.sym} ${signName(b)}</h3><div class="luckbox"><strong>${score}%</strong><span>${L==="de"?"Symbolischer Sonnenzeichen-Vergleich":"توافق رمزي حسب برج الشمس"}</span><div class="meter"><i style="width:${score}%"></i></div></div><h3>${tr("love")}</h3><p>${A.love}</p><p>${B.love}</p><h3>${tr("tip")}</h3><p>${L==="de"?"Die Verbindung wird stärker, wenn beide offen über Bedürfnisse sprechen und Unterschiede nicht als Wettbewerb behandeln.":"العلاقة بتقوى لما كل شخص يحكي عن احتياجاته بصراحة وما يحوّل الاختلاف لمنافسة."}</p><p class="muted">${L==="de"?"Für einen umfassenderen Vergleich werden zusätzlich Mond, Venus, Mars und Aszendent beider Geburtskarten benötigt.":"لتحليل أوسع، لازم كمان نعرف القمر والزهرة والمريخ والطالع بخريطة كل شخص."}</p>`}
+let ageBirth=null;
+function startAge(){let v=document.getElementById("ageDate").value,t=document.getElementById("ageTime").value||"00:00";if(!v)return alert(tr("badInput"));ageBirth=new Date(v+"T"+t+":00");if(isNaN(ageBirth)||ageBirth>Date.now())return alert(tr("badInput"));if(ageInterval)clearInterval(ageInterval);function update(){let now=new Date(),y=now.getFullYear()-ageBirth.getFullYear(),m=now.getMonth()-ageBirth.getMonth();if(now.getDate()<ageBirth.getDate())m--;if(m<0){y--;m+=12}let anchor=new Date(ageBirth);anchor.setFullYear(ageBirth.getFullYear()+y);anchor.setMonth(ageBirth.getMonth()+m);if(anchor>now){m--;anchor.setMonth(anchor.getMonth()-1)}let diff=now-anchor,total=Math.floor((now-ageBirth)/1000);document.getElementById("ay").textContent=y;document.getElementById("am").textContent=m;document.getElementById("ad").textContent=Math.floor(diff/86400000);document.getElementById("ah").textContent=Math.floor(diff/3600000)%24;document.getElementById("amin").textContent=Math.floor(diff/60000)%60;document.getElementById("asec").textContent=total%60;document.getElementById("ageTotal").textContent=(L==="de"?"Seit deiner Geburt vergangen: ":"من وقت ولادتك مرق: ")+Math.floor(total/86400).toLocaleString()+" "+tr("days")+" · "+Math.floor(total/3600).toLocaleString()+" "+tr("hours")+" · "+Math.floor(total/60).toLocaleString()+" "+tr("minutes")+" · "+total.toLocaleString()+" "+tr("seconds")}update();ageInterval=setInterval(update,1000)}
 const animals=[["Ratte","الفأر"],["Büffel","الثور"],["Tiger","النمر"],["Hase","الأرنب"],["Drache","التنين"],["Schlange","الأفعى"],["Pferd","الحصان"],["Ziege","الماعز"],["Affe","القرد"],["Hahn","الديك"],["Hund","الكلب"],["Schwein","الخنزير"]];
-function chineseSign(){
- const v=document.getElementById("chineseDate").value;if(!v)return;
- const d=new Date(v+"T12:00:00"),y=d.getFullYear();
- // Näherung: Das chinesische Neujahr liegt zwischen Januar und Februar.
- const idx=((y-2020)%12+12)%12;
- const el=document.getElementById("chineseResult");el.classList.add("show");
- el.innerHTML=`<h3>${lang==="de"?"Dein chinesisches Tierkreiszeichen:":"برجك الصيني:"} ${animals[idx][lang==="de"?0:1]}</h3><p>${lang==="de"?"Hinweis: Bei Geburten im Januar oder Februar muss das genaue Datum des chinesischen Neujahrs des Geburtsjahres geprüft werden.":"ملاحظة: إذا ولادتك بشهر كانون التاني أو شباط، لازم نتأكد من تاريخ رأس السنة الصينية بهديك السنة."}</p>`;
-}
-function startAge(){
- const date=document.getElementById("ageDate").value,time=document.getElementById("ageTime").value||"00:00";
- if(!date)return alert(t("error"));
- const birth=new Date(`${date}T${time}:00`);if(isNaN(birth)||birth>Date.now())return alert(t("error"));
- if(ageTimer)clearInterval(ageTimer);
- function update(){
-  const now=new Date();let y=now.getFullYear()-birth.getFullYear(),m=now.getMonth()-birth.getMonth();
-  if(now.getDate()<birth.getDate())m--;
-  if(m<0){y--;m+=12}
-  const anchor=new Date(birth);anchor.setFullYear(birth.getFullYear()+y);anchor.setMonth(birth.getMonth()+m);
-  if(anchor>now){m--;anchor.setMonth(anchor.getMonth()-1)}
-  const diff=Math.max(0,now-anchor),total=Math.floor((now-birth)/1000);
-  document.getElementById("ageYears").textContent=y;
-  document.getElementById("ageMonths").textContent=m;
-  document.getElementById("ageDays").textContent=Math.floor(diff/86400000);
-  document.getElementById("ageHours").textContent=Math.floor(diff/3600000)%24;
-  document.getElementById("ageMinutes").textContent=Math.floor(diff/60000)%60;
-  document.getElementById("ageSeconds").textContent=total%60;
-  const totalDays=Math.floor(total/86400),totalHours=Math.floor(total/3600),totalMinutes=Math.floor(total/60);
-  document.getElementById("ageTotal").textContent=t("ageTotal")+totalDays.toLocaleString()+" "+t("days")+" · "+totalHours.toLocaleString()+" "+t("hours")+" · "+totalMinutes.toLocaleString()+" "+t("minutes")+" · "+total.toLocaleString()+" "+t("seconds");
- }
- update();ageTimer=setInterval(update,1000);
-}
+function chineseSign(){let v=document.getElementById("chineseDate").value;if(!v)return;let y=+v.slice(0,4),i=((y-2020)%12+12)%12;let el=document.getElementById("chineseResult");el.classList.add("show");el.innerHTML=`<h3>${L==="de"?"Dein chinesisches Zeichen: ":"برجك الصيني: "}${animals[i][L==="de"?0:1]}</h3><p>${tr("chineseNote")}</p>`}
 
-// Astronomy Engine: geozentrische Planetenpositionen und ekliptikale Längen.
+// Planet positions: Astronomy Engine library.
 const astronomyURL="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js";
-let astronomyLoaded=false;
-function loadAstronomy(){
- return new Promise((resolve,reject)=>{
-  if(window.Astronomy){astronomyLoaded=true;resolve();return}
-  const script=document.createElement("script");script.src=astronomyURL;
-  script.onload=()=>{astronomyLoaded=!!window.Astronomy;astronomyLoaded?resolve():reject()};
-  script.onerror=reject;document.head.appendChild(script);
- });
-}
-const zodiacSymbols=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
-const zodiacDE=["Widder","Stier","Zwillinge","Krebs","Löwe","Jungfrau","Waage","Skorpion","Schütze","Steinbock","Wassermann","Fische"];
-const zodiacAR=["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"];
-const planetKeys=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto"];
-const planetLabelsDE=["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn","Uranus","Neptun","Pluto"];
-const planetLabelsAR=["الشمس","القمر","عطارد","الزهرة","المريخ","المشتري","زحل","أورانوس","نبتون","بلوتو"];
-function norm(x){return (x%360+360)%360}
-function zodiacIndex(lon){return Math.floor(norm(lon)/30)}
-function zodiacLabel(lon){const i=zodiacIndex(lon);return `${zodiacSymbols[i]} ${lang==="de"?zodiacDE[i]:zodiacAR[i]} ${Math.floor(norm(lon)%30)}°`}
-function toJulian(date){return date.getTime()/86400000+2440587.5}
-function ascendant(jd,lat,lon){
- const T=(jd-2451545)/36525;
- const eps=23.439291-0.0130042*T;
- const gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000);
- const lst=norm(gmst+lon),theta=lst*Math.PI/180,phi=lat*Math.PI/180,e=eps*Math.PI/180;
- const y=-Math.cos(theta),x=Math.sin(theta)*Math.cos(e)+Math.tan(phi)*Math.sin(e);
- return norm(Math.atan2(y,x)*180/Math.PI+180);
-}
-function midheaven(jd,lon){
- const T=(jd-2451545)/36525;
- const gmst=norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000);
- const lst=(gmst+lon)*Math.PI/180,eps=(23.439291-0.0130042*T)*Math.PI/180;
- return norm(Math.atan2(Math.sin(lst),Math.cos(lst)*Math.cos(eps))*180/Math.PI);
-}
-function angleDiff(a,b){return Math.abs(((a-b+540)%360)-180)}
-async function calculateChart(){
- const date=document.getElementById("chartDate").value,time=document.getElementById("chartTime").value;
- const lat=+document.getElementById("latitude").value,lon=+document.getElementById("longitude").value,offset=+document.getElementById("utcOffset").value;
- if(!date||!time||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||!Number.isFinite(offset))return alert(t("error"));
- const [yy,mm,dd]=date.split("-").map(Number),[hh,min]=time.split(":").map(Number);
- const utc=new Date(Date.UTC(yy,mm-1,dd,hh,min)-offset*3600000);
+function loadAstro(){return new Promise((ok,no)=>{if(window.Astronomy)return ok();let x=document.createElement("script");x.src=astronomyURL;x.onload=()=>window.Astronomy?ok():no();x.onerror=no;document.head.appendChild(x)})}
+const bodies=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn","Uranus","Neptune","Pluto"];
+const pde=["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn","Uranus","Neptun","Pluto"];
+const par=["الشمس","القمر","عطارد","الزهرة","المريخ","المشتري","زحل","أورانوس","نبتون","بلوتو"];
+const zsym=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+const zde=["Widder","Stier","Zwillinge","Krebs","Löwe","Jungfrau","Waage","Skorpion","Schütze","Steinbock","Wassermann","Fische"];
+const zar=["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"];
+const norm=x=>(x%360+360)%360,zi=x=>Math.floor(norm(x)/30);
+const zname=x=>`${zsym[zi(x)]} ${L==="de"?zde[zi(x)]:zar[zi(x)]} ${Math.floor(norm(x)%30)}°`;
+function jd(d){return d.getTime()/86400000+2440587.5}
+function ascendant(j,lat,lon){let T=(j-2451545)/36525,e=(23.439291-.0130042*T)*Math.PI/180,gm=norm(280.46061837+360.98564736629*(j-2451545)+.000387933*T*T-T*T*T/38710000),theta=norm(gm+lon)*Math.PI/180,phi=lat*Math.PI/180;return norm(Math.atan2(-Math.cos(theta),Math.sin(theta)*Math.cos(e)+Math.tan(phi)*Math.sin(e))*180/Math.PI+180)}
+function mcCalc(j,lon){let T=(j-2451545)/36525,gm=norm(280.46061837+360.98564736629*(j-2451545)+.000387933*T*T-T*T*T/38710000),lst=(gm+lon)*Math.PI/180,e=(23.439291-.0130042*T)*Math.PI/180;return norm(Math.atan2(Math.sin(lst),Math.cos(lst)*Math.cos(e))*180/Math.PI)}
+function diff(a,b){return Math.abs(((a-b+540)%360)-180)}
+async function calculateBirthChart(){
+ let date=document.getElementById("chartDate").value,time=document.getElementById("chartTime").value,lat=+document.getElementById("lat").value,lon=+document.getElementById("lon").value,off=+document.getElementById("utcOffset").value;
+ if(!date||!time||!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||!Number.isFinite(off))return alert(tr("badInput"));
+ let [y,m,d]=date.split("-").map(Number),[h,mi]=time.split(":").map(Number),utc=new Date(Date.UTC(y,m-1,d,h,mi)-off*3600000);
  try{
-  await loadAstronomy();
-  const A=window.Astronomy,jd=toJulian(utc),positions=[];
-  for(let i=0;i<planetKeys.length;i++){
-   let body=planetKeys[i];
-   let vec=A.GeoVector(body,utc,true);
-   let ecl=A.Ecliptic(vec);
-   positions.push({name:lang==="de"?planetLabelsDE[i]:planetLabelsAR[i],key:body,lon:norm(ecl.elon)});
-  }
-  const asc=ascendant(jd,lat,lon),mc=midheaven(jd,lon),desc=norm(asc+180),ic=norm(mc+180);
-  drawChart(positions,asc);
-  document.getElementById("chartHeading").textContent=(document.getElementById("chartName").value||"ELIAS SPIRIT")+" – "+date+" "+time;
-  document.getElementById("planetList").innerHTML=positions.map(p=>`<div class="planet-item"><b>${p.name}</b><br>${zodiacLabel(p.lon)}</div>`).join("");
-  const angles=[asc,desc,mc,ic],names=t("angleNames");
-  document.getElementById("angleList").innerHTML=angles.map((v,i)=>`<p><b>${names[i]}:</b> ${zodiacLabel(v)}</p>`).join("");
-  document.getElementById("houseList").innerHTML=Array.from({length:12},(_,i)=>`<p>${t("house")} ${i+1}: ${zodiacLabel(norm(asc+i*30))}</p>`).join("");
-  const aspectTypes=[{a:0,n:lang==="de"?"Konjunktion":"اقتران",orb:8},{a:60,n:lang==="de"?"Sextil":"تسديس",orb:5},{a:90,n:lang==="de"?"Quadrat":"تربيع",orb:6},{a:120,n:lang==="de"?"Trigon":"تثليث",orb:7},{a:180,n:lang==="de"?"Opposition":"مقابلة",orb:8}];
-  let aspects=[];
-  for(let i=0;i<positions.length;i++)for(let j=i+1;j<positions.length;j++){
-   const d=angleDiff(positions[i].lon,positions[j].lon);
-   for(const a of aspectTypes){const orb=Math.abs(d-a.a);if(orb<=a.orb)aspects.push(`<p>${positions[i].name} – ${positions[j].name}: <b>${a.n}</b> (${orb.toFixed(1)}°)</p>`)}
-  }
-  document.getElementById("aspectList").innerHTML=aspects.length?aspects.join(""):`<p>${t("noAspect")}</p>`;
-  document.getElementById("chartResult").classList.add("show");
- }catch(e){console.error(e);alert(t("chartError"))}
+ await loadAstro();let A=window.Astronomy,positions=[];
+ for(let b of bodies){let v=A.GeoVector(b,utc,true),e=A.Ecliptic(v);positions.push({body:b,lon:norm(e.elon)})}
+ let a=ascendant(jd(utc),lat,lon),mc=mcCalc(jd(utc),lon),desc=norm(a+180),ic=norm(mc+180);
+ let names=L==="de"?pde:par;
+ document.getElementById("chartHeading").textContent=(document.getElementById("chartName").value||"ELIAS SPIRIT")+" · "+date+" "+time;
+ document.getElementById("planetList").innerHTML=positions.map((p,i)=>`<div class="planet"><b>${names[i]}</b><br>${zname(p.lon)}</div>`).join("");
+ let axis=L==="de"?["Aszendent","Deszendent","Medium Coeli","Imum Coeli"]:["الطالع","الهابط","وسط السماء","قاع السماء"];
+ document.getElementById("angleList").innerHTML=[a,desc,mc,ic].map((x,i)=>`<p><b>${axis[i]}:</b> ${zname(x)}</p>`).join("");
+ document.getElementById("houseList").innerHTML=Array.from({length:12},(_,i)=>`<p><b>${L==="de"?"Haus":"البيت"} ${i+1}:</b> ${zname(norm(a+i*30))}</p>`).join("");
+ let asp=[],types=[{d:0,n:L==="de"?"Konjunktion":"اقتران",o:8},{d:60,n:L==="de"?"Sextil":"تسديس",o:5},{d:90,n:L==="de"?"Quadrat":"تربيع",o:6},{d:120,n:L==="de"?"Trigon":"تثليث",o:7},{d:180,n:L==="de"?"Opposition":"مقابلة",o:8}];
+ for(let i=0;i<positions.length;i++)for(let j=i+1;j<positions.length;j++)for(let t of types){let o=Math.abs(diff(positions[i].lon,positions[j].lon)-t.d);if(o<=t.o)asp.push(`<p>${names[i]} – ${names[j]}: <b>${t.n}</b> · ${o.toFixed(1)}°</p>`)}
+ document.getElementById("aspectList").innerHTML=asp.length?asp.join(""):`<p>${L==="de"?"Keine engen Hauptaspekte gefunden.":"ما ظهر اتصالات أساسية قريبة."}</p>`;
+ drawWheel(positions,a);
+ let read=L==="de"?[
+ ["Persönlichkeit","Dein Aszendent beschreibt astrologisch, wie du auf neue Situationen zugehst. Die Sonne steht symbolisch für Identität und bewusste Ziele; der Mond für emotionale Bedürfnisse."],
+ ["Partnerschaft","Das siebte Haus wird traditionell mit Partnerschaften und Begegnungen verbunden. Venus ergänzt die Betrachtung von Zuneigung und Beziehungsmustern."],
+ ["Beruf und Berufung","Das zehnte Haus und der Medium Coeli werden traditionell mit öffentlicher Rolle, Verantwortung und beruflicher Ausrichtung verbunden."],
+ ["Geld und Werte","Das zweite Haus steht symbolisch für persönliche Werte, Besitz und den Umgang mit eigenen Ressourcen."],
+ ["Familie und Zuhause","Das vierte Haus wird mit Herkunft, Zuhause, familiären Wurzeln und innerer Sicherheit verbunden."],
+ ["Freundschaften und Zukunft","Das elfte Haus wird mit Freundschaften, Gruppen und langfristigen Hoffnungen verbunden."],
+ ["Persönliche Entwicklung","Der Mond, Saturn und die Häuserpositionen können als Symbole für Bedürfnisse, Grenzen und Reifungsprozesse betrachtet werden."]
+ ]:[
+ ["الشخصية","الطالع بيرمز للطريقة اللي بتواجه فيها المواقف الجديدة. الشمس بترمز للهوية والأهداف، والقمر للاحتياجات والمشاعر الداخلية."],
+ ["العلاقات","البيت السابع بيرتبط رمزياً بالشراكات والارتباطات، والزهرة بتضيف معنى لطريقة التعبير عن المحبة."],
+ ["الشغل والمهنة","البيت العاشر ووسط السماء بيرتبطوا بالدور المهني والمسؤولية والصورة العامة."],
+ ["المصاري والقيم","البيت التاني بيرمز للقيم الشخصية والممتلكات وطريقة التعامل مع الموارد."],
+ ["العيلة والبيت","البيت الرابع بيرتبط بالجذور والعيلة والبيت والإحساس بالأمان."],
+ ["الأصدقاء والمستقبل","البيت الحداش بيرتبط بالصداقات والمجموعات والطموحات البعيدة."],
+ ["التطور الشخصي","القمر وزحل ومواقع البيوت ممكن ينفهموا كرموز للاحتياجات والحدود والنضج."]
+ ];
+ document.getElementById("chartReadings").innerHTML=read.map(x=>`<article class="card"><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join("");
+ document.getElementById("chartResult").classList.add("show");
+ }catch(e){console.error(e);alert(tr("chartError"))}
 }
-function drawChart(positions,asc){
- const svg=document.getElementById("wheel"),cx=250,cy=250,r=215,inner=155;
- let out=`<circle cx="250" cy="250" r="230" fill="#0b0b0b" stroke="#d8b45b" stroke-width="2"/><circle cx="250" cy="250" r="${r}" fill="none" stroke="#d8b45b"/><circle cx="250" cy="250" r="${inner}" fill="none" stroke="#8c7139"/>`;
- function xy(angle,rad){const a=(angle-90)*Math.PI/180;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)]}
- for(let i=0;i<12;i++){
-  const a=asc+i*30-asc%30;
-  const p1=xy(a,r),p2=xy(a,inner);
-  out+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#8c7139"/>`;
-  const mid=a+15,p=xy(mid,185),zi=zodiacIndex(norm(asc+i*30));
-  out+=`<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" fill="#e7cb7f" font-size="18">${zodiacSymbols[zi]}</text>`;
- }
- positions.forEach((p,i)=>{
-  const pt=xy(p.lon-asc,140);
-  out+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="#e7cb7f"/><text x="${pt[0]}" y="${pt[1]-8}" text-anchor="middle" fill="#fff" font-size="10">${["☉","☽","☿","♀","♂","♃","♄","♅","♆","♇"][i]}</text>`;
- });
- out+=`<circle cx="250" cy="250" r="3" fill="#d8b45b"/>`;
- svg.innerHTML=out;
+function drawWheel(pos,asc){
+ let svg=document.getElementById("wheel"),cx=250,cy=250,r=220,inner=155,out=`<circle cx="250" cy="250" r="235" fill="#0b0b0b" stroke="#d8b45b" stroke-width="2"/><circle cx="250" cy="250" r="${r}" fill="none" stroke="#d8b45b"/><circle cx="250" cy="250" r="${inner}" fill="none" stroke="#8c7139"/>`;
+ function xy(a,rr){let q=(a-90)*Math.PI/180;return [cx+rr*Math.cos(q),cy+rr*Math.sin(q)]}
+ for(let i=0;i<12;i++){let ang=i*30,p=xy(ang,r),q=xy(ang,inner),mid=xy(ang+15,185),sign=zi(norm(asc+i*30));out+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#8c7139"/><text x="${mid[0]}" y="${mid[1]+6}" text-anchor="middle" fill="#e7cb7f" font-size="19">${zsym[sign]}</text>`}
+ pos.forEach((p,i)=>{let pt=xy(p.lon-asc,135),sym=["☉","☽","☿","♀","♂","♃","♄","♅","♆","♇"][i];out+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="#e7cb7f"/><text x="${pt[0]}" y="${pt[1]-8}" text-anchor="middle" fill="#fff" font-size="11">${sym}</text>`});
+ out+=`<circle cx="250" cy="250" r="3" fill="#d8b45b"/>`;svg.innerHTML=out;
 }
 function init(){
- buildMenu();buildSelectors();buildSigns();
- const today=new Date();document.getElementById("todayDate").textContent=today.toLocaleDateString(lang==="de"?"de-DE":"ar-LB",{dateStyle:"full"});
- document.getElementById("dailySign").addEventListener("change",renderDaily);
- document.getElementById("dailyPeriod").addEventListener("change",renderDaily);
- document.getElementById("monthSign").addEventListener("change",renderMonth);
- document.getElementById("monthSelect").addEventListener("change",renderMonth);
- document.getElementById("weekSign").addEventListener("change",renderWeek);
- document.getElementById("weekDate").addEventListener("change",renderWeek);
- document.getElementById("dailySign").value=0;document.getElementById("monthSign").value=0;document.getElementById("weekSign").value=0;
- renderDaily();renderMonth();renderWeek();
+ buildMenu();buildHome();buildSelectors();buildSigns();
+ ["dailySign","dailyDay"].forEach(id=>document.getElementById(id).addEventListener("change",daily));
+ ["weekSign","weekDate"].forEach(id=>document.getElementById(id).addEventListener("change",weekly));
+ ["monthSign","monthSelect","monthYear"].forEach(id=>document.getElementById(id).addEventListener("change",monthly));
+ ["yearSign","yearSelect"].forEach(id=>document.getElementById(id).addEventListener("change",yearly));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")menuToggle(false)});
+ daily();weekly();monthly();yearly();
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleMenu(false)});
 init();
 </script>
 </body>
