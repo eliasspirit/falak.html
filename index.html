@@ -70,7 +70,8 @@ button{cursor:pointer}
 .sg .sn{display:block;font-size:10.5px;margin-top:3px;color:#CFC6B4;letter-spacing:.2px}
 
 /* tabs */
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none;flex-wrap:wrap;row-gap:8px}
+@media(max-width:560px){.tabs{overflow:visible}.tb{padding:9px 12px;font-size:12px}}
 .tabs::-webkit-scrollbar{display:none}
 .tb{flex:0 0 auto;background:transparent;border:1px solid rgba(215,183,124,.22);color:#CFC6B4;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:600;letter-spacing:.3px;transition:.18s;white-space:nowrap}
 .tb:hover{border-color:var(--gold);color:var(--cream)}
@@ -213,7 +214,7 @@ chartAdvice:"نصيحة السنة",
 chartHonest:"ملاحظة صادقة: التحليل يلي فوق مبني على برجك الشمسي من تاريخ ميلادك، وهو دقيق بهذا الجزء. القراءة الكاملة للخريطة (البيت، الطالع، القمر) بتحتاج ساعة الميلاد ومكانه بالضبط، وما بنعطي أرقام ما منقدر نتحقق منها.",
 elems:{fire:"النار",earth:"التراب",air:"الهواء",water:"الماء"},
 mods:{cardinal:"قيادي",fixed:"ثابت",mutable:"متغيّر"},
-foot:"كل النصوص على هذه الصفحة مكتوبة خصيصاً لـ Elias Spirit، أصلية وغير منقولة من أي مصدر. الصفحة مجانية بالكامل وما فيها اشتراك ولا دفع. المحتوى للتسلية والتأمل الشخصي.",
+foot:"صفحة الأبراج من Elias Spirit: قراءة سنة كاملة بلغة واضحة، بلا تعقيد وبلا وعود فارغة. حساب الأبراج مبني على التواريخ المعتمدة، والنصوص من إعدادنا. المحتوى للتأمل والترفيه، والقرار يضل قرارك إنت.",
 wa:"اسألني على واتساب",
 symTitle:"رموز الأبراج وتواريخها",
 symNote:"التواريخ الميلادية لكل برج، مع رمزه.",
@@ -222,99 +223,159 @@ elLabel:"العنصر",modLabel:"الطبع",datesLabel:"التواريخ"
 signs:{
 aries:{n:"الحمل",dates:"٢١ مارس – ١٩ أبريل",el:"fire",mod:"cardinal",
 annual:"سنة ٢٠٢٧ بتفتح باباً كنت خايف تدقّو. أشهرها الأولى مليانة طاقة وحركة، وبيندفع فيها شغل مؤجّل من السنة الماضية. بالشغل، فرصة تاخد مسؤولية أكبر بتجي من شخص ما كنت متوقعه، وبتفرق كتير إذا جاوبت بسرعة. بالمال، انتبه من قرارات سريعة بنهاية الربيع، لأنو الحماس بيكون أسرع من الحساب. بالحب، العلاقة القائمة بتدخل مرحلة أوضح، والوحيد بيلتقي حدا بيشبهو بالجرأة. صحياً، جسمك بيطلب نوم أكثر ما بتعطيه. أهم نصيحة: اختر معركتين بالسنة، مو عشر.",
+annual2:"الشغل بياخد منك أكتر من الوقت يلي خططتلو، فخلّي عندك هامش. بالصيف بتهدأ الأمور وبتصير الفرص أوضح، وبآخر السنة قرار مالي بيحسّن وضعك إذا ما استعجلت.",
 core:[
-"طاقتك العالية بتفتح أبواب بالشغل، بس التركيز هو اللي بيخلّي الباب مفتوح.",
-"مصروف مفاجئ ممكن يزعجك، فخصّص مبلغ جانبي من أول الشهر.",
-"بالحب، الصراحة المباشرة بتنفعك هالفترة أكثر من اللف والدوران.",
-"جسمك بيتحسّن لما تنام بكير، ولو يومين بالأسبوع."
+"بالشغل، مسؤولية جديدة بتوصلك من حدا ما كنت متوقعو، وقرارك السريع بيفرق كتير بالنتيجة.",
+"بالمال، مصروف مفاجئ بيزعجك بنص الشهر، فخصّص مبلغ جانبي من أول يوم.",
+"بالحب، الصراحة المباشرة بتنفعك أكتر من اللف والدوران، وشخص بيقدّر جرأتك بيلفت نظرك.",
+"بصحتك، نومك المبكر ولو مرتين بالأسبوع بيرفع طاقتك أكتر من أي مكمّل.",
+"بالعيلة، حدا بيحتاج وقفتك، ووقتك معو بيسوى أكتر من أي حل مادي.",
+"بينك وبين حالك، طاقتك كبيرة بس مو موزّعة، فحدّد أولوية وحدة وخلّيها الأولى.",
+"فرصة بتبيّن عالخفيف، وإذا ما جاوبت بسرعة بتضيع بلا ما ترجع.",
+"انتبه من قرار كبير بتحمّس، وخلّي ليلة تفكير قبل ما توقّع أو توعد."
 ]},
 taurus:{n:"الثور",dates:"٢٠ أبريل – ٢٠ مايو",el:"earth",mod:"fixed",
 annual:"٢٠٢٧ سنة بناء بطيء ومضمون. أنت ما بتحب التغيير السريع، والسنة هادي بتعطيك وقت كافي ترتّب أمورك ع راحتك. بالشغل، استقرار مالي بيجي من مشروع قديم بترجع تصلّحو، وربح صغير متكرر أفضل من ربح كبير مرة واحدة. بالمال، وقّف أي التزام ما إلك فيه مصلحة واضحة. بالحب، الحنية بتفتح قلب حدا قريب منك، وما لازم تستعجل الجواب. صحياً، انتبه من الرقبة والكتف، وحرّك جسمك كل ساعة. أهم نصيحة: لا تحمل مسؤولية غيرك بزيادة.",
+annual2:"علاقاتك بتترتب على مهل، وحدا قديم بيرجع للتواصل. الخريف بيجيب نتيجة تعب سابق، والشتاء وقت مناسب تحطّ أساس لمشروع بيستمر سنين.",
 core:[
-"ثباتك هالفترة بيشتغل لمصلحتك، بس ما ترفض فكرة جديدة قبل ما تجرّبها.",
-"مبلغ صغير بتوفّرو اليوم بيكبر أكثر مما تتوقع.",
-"قربك من الناس بيظهر بالأفعال مو بالكلام، وهاد بيفرق كتير.",
-"الراحة الجسدية بتيجي من الروتين، فخلّي نومك ثابت."
+"بالشغل، مشروع قديم بترجع تصلّحو بيجيب لك استقرار أكبر من أي بداية جديدة.",
+"بالمال، ربح صغير متكرر أفضل من ربح كبير بيجي مرة وحدة، فرتّب دخلك على هالأساس.",
+"بالحب، الحنية بتفتح قلب حدا قريب منك، وما لازم تستعجل الجواب.",
+"بصحتك، رقبتك وكتفك بيتعبوا من الجلسة الطويلة، فقوم وتحرّك كل ساعة.",
+"بالعيلة، البيت بيحتاج ترتيب جديد، ولو تغيير صغير بالمكان بيريّح الكل.",
+"بينك وبين حالك، راحتك بتيجي من الروتين، والتغيير السريع بيتعبك أكثر ما بيفيدك.",
+"فرصة بتجيك من شخص بيثق فيك، وردّك الهادئ بيقنعو أكتر من الحماس.",
+"انتبه من تحمّل مسؤولية غيرك بزيادة، لأن حدك الطبيعي أهم من رضا الناس."
 ]},
 gemini:{n:"الجوزاء",dates:"٢١ مايو – ٢٠ يونيو",el:"air",mod:"mutable",
 annual:"سنة ٢٠٢٧ مليانة كلام وحركة وتواصل. عندك فرصة تثبت نفسك بمجال الإعلام أو التعليم أو البيع، لأن كلامك هالسنة بيوصل أسرع. بالشغل، مشروع جانبي بيصير جدّي أكثر مما كنت متوقع، فخصّصلو وقت حقيقي. بالمال، دخل إضافي بيجي من مهارة عندك وما بتستغلها. بالحب، شخص بيفهم نكتتك بيدخل حياتك، والمهم إنك ما تهرب من الجديّة أول ما تصير. صحياً، ريّح راسك من كتر التفكير، والمشي بيفيدك أكتر من أي شي. أهم نصيحة: خلّص شغلة وحدة قبل ما تبلش التانية.",
+annual2:"تنقّل وكلام كتير بين الشغل والناس. بعد منتصف السنة بتوضح صورة مشروع جانبي، وبآخر السنة قرار بيرسم طريقك للسنة الجاي.",
 core:[
-"كلامك هالفترة بيأثر أكثر من أي وقت، فاختار كلماتك بعناية.",
-"فرصة دخل إضافي بتبيّن من مهارة بتحبها.",
-"شخص بيضحك معك بنفس الطريقة بيقرّب كتير.",
-"راسك بيتعب من كتر التفكير، فخفّف الشاشات بالليل."
+"بالشغل، كلامك هالفترة بيوصل أسرع، فاستعملو بمفاوضة أو عرض كنت خايف منو.",
+"بالمال، دخل إضافي بيجي من مهارة عندك وما بتستغلها، فخصّصلها وقت حقيقي.",
+"بالحب، شخص بيفهم نكتتك بيدخل حياتك، والمهم ما تهرب أول ما تصير الجدية.",
+"بصحتك، راسك بيتعب من كتر التفكير، والمشي بينفعك أكتر من أي شي تاني.",
+"بالعيلة، حدا قريب بيسأل عنك وعن أخبارك، واتصال بسيط بيرمّم كتير.",
+"بينك وبين حالك، عندك أفكار كتير بس بدك تختار وحدة تكملها للآخر.",
+"فرصة بتجيلك من كلام عابر أو لقاء غير مخطط، فخلّي عينك مفتوحة.",
+"انتبه من الوعود يلي بتعطيها بحماس، لأن وقتك بيضيع بين كذا التزام."
 ]},
 cancer:{n:"السرطان",dates:"٢١ يونيو – ٢٢ يوليو",el:"water",mod:"cardinal",
 annual:"٢٠٢٧ سنة دفء عائلي وقرارات قلبية. البيت بيرجع مركز الأحداث، ويمكن تغيير بالسكن أو ترتيب جديد بين أهلك. بالشغل، حدا بيثق فيك بيوكلك مهمة حساسة، والثقة هادي بترفع مكانتك. بالمال، انتبه من مساعدة الناس على حساب أمانك. بالحب، العلاقة بتتعمّق إذا حكيت عن خوفك بدل ما تخبّيه، والقلب الحسّاس بيجذب حدا صادق. صحياً، معدتك بتترجم القلق، فاهتم بالأكل والهدوء. أهم نصيحة: حدودك مو قسوة، حدودك راحة.",
+annual2:"البيت والعيلة بياخدوا مساحة كبيرة من تفكيرك. بمنتصف السنة ارتياح مالي بسيط، وبآخرها علاقة بتثبت أو بتتغيّر بشكل نهائي.",
 core:[
-"حدودك الواضحة بتحمي طاقتك، وما لازم تعتذر عنها.",
-"مصروف العيلة بيكبر، فحطّ سقف واضح من هلأ.",
-"الحب بيكبر بالحكي الصادق، مو بالتخمين.",
-"معدتك بتتأثر بالمشاعر، فاختار أكلك بهدوء."
+"بالشغل، حدا بيثق فيك بيوكلك مهمة حساسة، والثقة هادي بترفع مكانتك.",
+"بالمال، انتبه من مساعدة الناس على حساب أمانك، وحطّ سقف واضح.",
+"بالحب، العلاقة بتتعمّق إذا حكيت عن خوفك بدل ما تخبّيه.",
+"بصحتك، معدتك بتترجم القلق، فاهتم بالأكل والهدوء أكثر من أي شي.",
+"بالعيلة، البيت بيرجع مركز الأحداث، ويمكن ترتيب جديد أو تغيير بالمكان.",
+"بينك وبين حالك، ذاكرتك بتحفظ كتير، ومسامحة نفسك بتخفف الحمل.",
+"فرصة بتيجي من حدا من الماضي، وردّك الهادئ بيفتح باب مسكّر.",
+"انتبه من الانسحاب لما تتضايق، لأن السكوت بيأذي العلاقة أكتر من الحكي."
 ]},
 leo:{n:"الأسد",dates:"٢٣ يوليو – ٢٢ أغسطس",el:"fire",mod:"fixed",
 annual:"سنة ٢٠٢٧ بتعطيك ضوء أكثر من أي سنة. الحضور القوي تبعك بيفتح لك منصب أو ظهور علني، فما تخبّي موهبتك. بالشغل، قيادة فريق أو مشروع بتبيّن قدرتك، والاعتراف بيجي متأخر شوي بس بيجي. بالمال، لا تصرف على المظاهر أكتر من قدرتك، لأن الكرم الزايد بيتعب جيبك. بالحب، شخص بيعجب بشخصيتك القوية، بس بدو يشوف الجانب الهادئ كمان. صحياً، انتبه من القلب والضغط، وخد راحة حقيقية. أهم نصيحة: القائد يلي بيسمع أقوى من يلي بيصرخ.",
+annual2:"ظهورك بيزيد ومسؤولياتك بتكبر معو. الخريف بيجيب اعتراف متأخر، وبآخر السنة خيار بين مكانين أو بين دورين.",
 core:[
-"حضورك القوي بيفتح لك باب، بس التواضع بيخلّيه يضل مفتوح.",
-"الكرم حلو، بس خلّي عندك سقف للمصروف.",
-"حدا معجب بشخصيتك، وبدو يشوف الجانب الهادئ منك.",
-"قلبك بيطلب راحة، فخفّف السرعة شوي."
+"بالشغل، حضورك القوي بيفتح لك منصب أو ظهور علني، فما تخبّي موهبتك.",
+"بالمال، الكرم حلو بس بدو سقف، لأن المظاهر بتاكل من جيبك بسرعة.",
+"بالحب، حدا معجب بشخصيتك القوية، بس بدو يشوف الجانب الهادئ كمان.",
+"بصحتك، قلبك وضغطك بيتأثروا من السرعة، فخد راحة حقيقية بلا شاشة.",
+"بالعيلة، حدا بيفتخر فيك وبيحكي عنك، وهاد بيعطيك دعم معنوي كبير.",
+"بينك وبين حالك، كرامتك مهمة بس لا تخلّيها تحرمك من اعتذار بسيط.",
+"فرصة بتظهر على مسرح أو شاشة أو اجتماع، وخدها بثقة.",
+"انتبه من الصراخ لما تنغلب، لأن هدوءك أقوى من صوتك."
 ]},
 virgo:{n:"العذراء",dates:"٢٣ أغسطس – ٢٢ سبتمبر",el:"earth",mod:"mutable",
 annual:"٢٠٢٧ سنة ترتيب وتنظيف، بكل معنى الكلمة. بتتخلّص من أشياء وعلاقات وأعمال ما بتشبهك، وهاد بيفرّغ لك مساحة كبيرة. بالشغل، دقة شغلك بيلاحظها حدا مسؤول، وترقية أو عقد أحسن بيجي بعد تدقيق. بالمال، ميزانية واضحة بتحلّلك مشكلة قديمة. بالحب، النقد الزايد بيبرّد العلاقة، فجامل شوي. صحياً، جهازك الهضمي بيهدأ لما تاكل ع وقت. أهم نصيحة: الكمال مو شرط، الإنجاز هو المطلوب.",
+annual2:"تنظيمك بيفتح لك أبواب، بس لازم تسامح حالك على تفاصيل ما ضبطت. نهاية السنة بتجيب نتيجة مراجعة أو عقد جديد.",
 core:[
-"تنظيمك هالفترة بيلاحظو الناس المسؤولين، فورّيهم التفاصيل.",
-"ميزانية بسيطة بتحلّلك ضغط قديم.",
-"خفّف النقد مع الناس القريبين، الحنية بتبلّغ أكتر.",
-"أكلك ع وقت بيهدّي جسمك أكثر من أي دواء."
+"بالشغل، دقة شغلك بيلاحظها حدا مسؤول، وترقية أو عقد أحسن بيجي بعد تدقيق.",
+"بالمال، ميزانية واضحة بتحلّلك مشكلة قديمة كنت بتأجّلها.",
+"بالحب، النقد الزايد بيبرّد العلاقة، فجامل شوي وخلّي الملاحظة لمحلها.",
+"بصحتك، جهازك الهضمي بيهدأ لما تاكل ع وقت وتخفف السهر.",
+"بالعيلة، حدا بيطلب رأيك بموضوع حسّاس، وقولك الصادق بيساعدو.",
+"بينك وبين حالك، الترتيب بيريّحك، بس لا تخلي الترتيب يشغلك عن العيش.",
+"فرصة بتجيلك من تفصيل صغير لاحظتو حدا غيرك، فاستعملها.",
+"انتبه من المبالغة بالتحضير، لأن الكمال بيأخّر كل خطة."
 ]},
 libra:{n:"الميزان",dates:"٢٣ سبتمبر – ٢٢ أكتوبر",el:"air",mod:"cardinal",
 annual:"سنة ٢٠٢٧ بتخصّ العلاقات والشراكات. حدا بيقترب منك بنية واضحة، سواء شراكة عمل أو علاقة قلبية. بالشغل، تفاوض هالسنة بمصلحتك، لأن كلمتك مسموعة أكثر من قبل. بالمال، عقد أو اتفاق بيغيّر دخلك، وقراءتو منيح قبل التوقيع ضرورية. بالحب، لازم تختار بين راحة البال والتأجيل، والتأجيل صار مكلّف. صحياً، انتبه من ظهرك ومن الجلوس الطويل. أهم نصيحة: قول رأيك حتى لو خالف الجو العام.",
+annual2:"علاقاتك بتحدد سنة كاملة. قرار بخصوص شريك أو شغل مشترك بياخد وقت، وبآخر السنة بتشوف نتيجة اختيارك.",
 core:[
-"كلمتك مسموعة هالفترة، فاستعملها بملف كنت ساكت عنو.",
-"قبل التوقيع، اقرأ التفاصيل الصغيرة.",
-"التردد بيتعبك أكثر من القرار نفسو.",
-"ظهرك بيتعب من الجلسة الطويلة، فقوم وتحرّك."
+"بالشغل، تفاوض هالسنة بمصلحتك، لأن كلمتك مسموعة أكثر من قبل.",
+"بالمال، عقد أو اتفاق بيغيّر دخلك، وقراءتو منيح قبل التوقيع ضرورية.",
+"بالحب، لازم تختار بين راحة البال والتأجيل، والتأجيل صار مكلّف.",
+"بصحتك، ظهرك بيتعب من الجلوس الطويل، فقوم وتحرّك كل نص ساعة.",
+"بالعيلة، دورك كوسيط بيفيد، بس لا تحمل خلاف مو إلك.",
+"بينك وبين حالك، التردد بيتعبك أكتر من القرار نفسو.",
+"فرصة بتيجي من علاقة أو شراكة، والمهم تحدد شروطك من الأول.",
+"انتبه من المجاملة الزايدة، لأنها بتخليك توافق على شي ما بدك ياه."
 ]},
 scorpio:{n:"العقرب",dates:"٢٣ أكتوبر – ٢١ نوفمبر",el:"water",mod:"fixed",
 annual:"٢٠٢٧ سنة تحوّل عميق وهادئ. أشياء كانت مخبّية بتطلع عالسطح، وهاد بيريّحك أكتر ما بيخوّفك. بالشغل، تقصير أو سر بيرجع يزعجك، فحلّو من أول مرة بصراحة. بالمال، دَين أو مبلغ معلّق بينحلّ هالسنة، وارتياحك بيفرق. بالحب، علاقة قوية بتدخل مرحلة جدية، والخيانة ما إلها مكان بهاد البرج. صحياً، انتبه من الطاقة السلبية يلي بتحملها عن غيرك. أهم نصيحة: الغفران لنفسك أولاً.",
+annual2:"تحوّل هادي وعميق. أشياء كانت معلّقة بتنحل، وبآخر السنة بتحسّ إنك خفيت من حمل قديم.",
 core:[
-"حسم ملف قديم بيريّح راسك أكثر مما تتوقع.",
-"مبلغ معلّق بيرجع لك، بس بدو متابعة منك.",
-"قربك العميق حلو، بس لا تحمل أسرار غيرك.",
-"طاقتك بتتعب من الجدل، فاختار معاركك."
+"بالشغل، ملف قديم بيرجع يزعجك، فحلّو بصراحة من أول مرة.",
+"بالمال، دَين أو مبلغ معلّق بينحلّ هالسنة، وارتياحك بيفرق.",
+"بالحب، علاقة قوية بتدخل مرحلة جدية، والصدق هو الشرط الوحيد.",
+"بصحتك، طاقتك بتتعب من الجدل والحمل النفسي، فخفّف عن حالك.",
+"بالعيلة، سر أو موضوع مخبّي بيطلع عالسطح، ومواجهتو بترتاح منها.",
+"بينك وبين حالك، عندك قدرة كبيرة على النهوض، بس بدك تسامح حالك أول.",
+"فرصة بتجي من معلومة بتوصلك، واستعمالها الصح بيفرق كتير.",
+"انتبه من الشك الزايد، لأنو بيخرب يقين كنت بتحتاجو."
 ]},
 sagittarius:{n:"القوس",dates:"٢٢ نوفمبر – ٢١ ديسمبر",el:"fire",mod:"mutable",
 annual:"سنة ٢٠٢٧ بتفتح لك خريطة أوسع: سفر، دراسة، أو مشروع بعيد عن مكانك. الحماس عندك عالي، والمهم إنك تخلّص يلي بلّشتو. بالشغل، فرصة خارج محيطك المعتاد بتجيك، ويمكن تغيير مجال. بالمال، صرف على السفر والتعليم ممكن يكون استثمار، بس حطّلو حدود. بالحب، شخص من ثقافة أو بيئة مختلفة بيلفتك، والصدق بينجح معك. صحياً، كبودك ورياضتك بيفيدوك، بس لا تهمل النوم. أهم نصيحة: التزام واحد قوي أفضل من عشر بدايات.",
+annual2:"حركتك بتزيد وحدودك بتوسع. بمنتصف السنة رحلة أو دراسة بتغيّر نظرتك، وبآخرها قرار بخصوص استقرارك.",
 core:[
-"خطوة بعيدة عن مكانك المعتاد بتفتح لك باب.",
-"استثمر بمعرفة جديدة، بس حدّد المصروف.",
-"حدا من بيئة مختلفة بيلفت نظرك، والصدق مفتاحك.",
-"جسمك بيحب الحركة، بس النوم مو رفاهية."
+"بالشغل، فرصة خارج محيطك المعتاد بتجيك، ويمكن تغيير مجال أو مكان.",
+"بالمال، صرف على السفر أو التعليم ممكن يكون استثمار، بس حطّلو حدود.",
+"بالحب، شخص من ثقافة أو بيئة مختلفة بيلفتك، والصدق بينجح معك.",
+"بصحتك، كبودك ورياضتك بيفيدوك، بس لا تهمل النوم على حساب الحماس.",
+"بالعيلة، حدا بيرافقك بمشروع أو رحلة، ورفقتو بتخفف عنك.",
+"بينك وبين حالك، حماسك عالي بس بدك تخلّص يلي بلّشتو.",
+"فرصة بتبيّن من سفر أو دراسة أو اتصال بعيد، وخدها بجدية.",
+"انتبه من الوعود الكبيرة، لأن التزام واحد قوي أفضل من عشر بدايات."
 ]},
 capricorn:{n:"الجدي",dates:"٢٢ ديسمبر – ١٩ يناير",el:"earth",mod:"cardinal",
 annual:"٢٠٢٧ سنة حصاد لتعّب قديم. تعبك بالسنين الماضية بيبلّش يعطي نتيجة ملموسة، وهاد بيعطيك ثقة كبيرة. بالشغل، مسؤولية أكبر وراتب أحسن بيجوا بعد صبر، والاعتراف بيجي من جهة رسمية. بالمال، استقرار تدريجي، والأفضل تحطّ خطة خمس سنين. بالحب، شخص جدي بيفهم طموحك، بس لازم تعطي وقت للعلاقة مو بس للشغل. صحياً، انتبه من الركب والعظام، والرياضة الخفيفة بتفيد. أهم نصيحة: خد استراحة قبل ما جسمك يفرضها عليك.",
+annual2:"تعبك بيبلّش يعطي نتيجة ملموسة. الصيف بيثبّت وضعك، وبآخر السنة خطوة رسمية بترفع مكانك.",
 core:[
-"صبرك بيبلّش يعطي نتيجة، وحدا رسمي بيلاحظ تعبك.",
-"خطة مالية طويلة بتبني أمانك الحقيقي.",
-"العلاقة بتحتاج وقت، مو بس ترتيب.",
-"ركبك وعظامك بيتعبوا من الوقوف الطويل، فخفّف."
+"بالشغل، مسؤولية أكبر وراتب أحسن بيجوا بعد صبر، والاعتراف بيجي من جهة رسمية.",
+"بالمال، استقرار تدريجي، والأفضل تحطّ خطة خمس سنين بدل قرار سريع.",
+"بالحب، شخص جدي بيفهم طموحك، بس لازم تعطي وقت للعلاقة مو بس للشغل.",
+"بصحتك، ركبك وعظامك بيتعبوا من الوقوف الطويل، فخفّف وحرّك جسمك.",
+"بالعيلة، حدا كبير بالعيلة بيحتاج وجودك، ووقتك معو ما بينعوّض.",
+"بينك وبين حالك، تعبك القديم بيبلّش يعطي نتيجة، وهاد بيعطيك ثقة.",
+"فرصة بتيجي من جهة رسمية أو مؤسسة، وتوقيعك عليها بيفتح طريق طويل.",
+"انتبه من الشغل الزايد بلا راحة، لأن جسمك بيفرضها عليك بعدين."
 ]},
 aquarius:{n:"الدلو",dates:"٢٠ يناير – ١٨ فبراير",el:"air",mod:"fixed",
 annual:"سنة ٢٠٢٧ بتخصّ الأفكار الجديدة والأصدقاء. مشروع أو فكرة كانت غريبة صارت مقبولة، والناس بتبلّش تفهمك. بالشغل، تعاون مع فريق أو مجتمع بيوصلك لجمهور أوسع. بالمال، دخل من مصدر غير تقليدي بيظهر، بس ما تبني عليه كل شي. بالحب، شخص بيفهم حريتك وما بيحاصرك. صحياً، جهازك العصبي بيحتاج هدوء، والتأمل بيساعدك. أهم نصيحة: لا تعاند لمجرد العناد.",
+annual2:"أفكارك بتلاقي آذان تسمعها. الخريف بيجيب تعاون مفيد، وبآخر السنة قرار بيقرّبك من مشروعك الخاص.",
 core:[
-"فكرة كنت تشوفها غريبة صارت مفهومة، فطبّقها.",
-"دخل من طريق غير معتاد بيظهر، بس ما تعتمد عليه كلياً.",
-"حدا بيحترم حريتك بيقرب منك.",
-"أعصابك بتحتاج هدوء، فخد دقايق صمت."
+"بالشغل، تعاون مع فريق أو مجتمع بيوصلك لجمهور أوسع، فما تشتغل لحالك.",
+"بالمال، دخل من مصدر غير تقليدي بيظهر، بس ما تبني عليه كل شي.",
+"بالحب، شخص بيفهم حريتك وما بيحاصرك، وهاد نادر فحافظ عليه.",
+"بصحتك، جهازك العصبي بيحتاج هدوء، ودقايق الصمت بتفرق معك.",
+"بالعيلة، فكرة عندك بتبلّش تنقبل من الناس القريبين، وشرحها ببساطة بيفيد.",
+"بينك وبين حالك، بتشوف الأشياء غير الناس، وهاد قوة بس بدها تنفيذ.",
+"فرصة بتيجي من صدفة أو معرفة جديدة، وخدها بجدية أكتر من شكلها.",
+"انتبه من العناد، لأن رفضك لمجرد الرفض بيضيع عليك فرصة."
 ]},
 pisces:{n:"الحوت",dates:"١٩ فبراير – ٢٠ مارس",el:"water",mod:"mutable",
 annual:"٢٠٢٧ سنة حدس قوي وإبداع. إحساسك بالناس بيصير أدق، وهاد بيساعدك بمجال الفن أو العلاج أو الإرشاد. بالشغل، خيالك بيجيب حلول ما حدا شافها، بس لازم حدا عملي يساعدك بالتنفيذ. بالمال، انتبه من الوعود الحلوة بلا ضمان. بالحب، قلبك رحب، والمهم ما تنسى حالك. صحياً، نومك وحدودك مع الناس بيفرقوا كتير. أهم نصيحة: حلمك بيحتاج خطة، مو بس إحساس.",
+annual2:"حدسك بيقودك صح. بمنتصف السنة فرصة إبداعية، وبآخرها بتختار بين طريقين، والقلب بيعرف الجواب.",
 core:[
-"حدسك دقيق هالفترة، فسمّع إحساسك قبل القرار.",
-"وعد حلو بلا ضمان ما بيكفي.",
-"قلبك كبير، بس خلّي نصيب لحالك كمان.",
-"نومك المنتظم بيغيّر مزاجك كلو."
+"بالشغل، خيالك بيجيب حلول ما حدا شافها، بس لازم حدا عملي يساعدك بالتنفيذ.",
+"بالمال، انتبه من الوعود الحلوة بلا ضمان، وخلّي حسابك تحت نظرك.",
+"بالحب، قلبك رحب، والمهم ما تنسى حالك وسط اهتمامك بالناس.",
+"بصحتك، نومك المنتظم بيغيّر مزاجك كلو، وحدودك مع الناس بتحميك.",
+"بالعيلة، حدا بيحتاج حنيتك، وعطاؤك بيفرق كتير معو.",
+"بينك وبين حالك، حدسك دقيق، فسمّع إحساسك قبل ما تقرر.",
+"فرصة بتيجي من مجال فني أو إنساني، وموهبتك فيها بتستاهل تظهر.",
+"انتبه من الهروب من المواجهة، لأن التأجيل بيضاعف التعب بعدين."
 ]}
 },
 openers:[
@@ -388,7 +449,7 @@ chartAdvice:"Advice for the year",
 chartHonest:"An honest note: the reading above is based on your sun sign from your birth date, and that part is accurate. A complete chart reading (houses, rising sign, moon) needs your exact birth time and place, and we will not invent numbers we cannot verify.",
 elems:{fire:"Fire",earth:"Earth",air:"Air",water:"Water"},
 mods:{cardinal:"Cardinal",fixed:"Fixed",mutable:"Mutable"},
-foot:"Every text on this page was written for Elias Spirit. Original content, not copied from any source. The page is completely free, with no subscription and no payment. Content is for entertainment and personal reflection.",
+foot:"The horoscope pages at Elias Spirit read a whole year in plain language, without complicated terms or empty promises. Sign dates follow the standard calendar, and every text here is our own work. Content is for reflection and entertainment, and the decision stays yours.",
 wa:"Message me on WhatsApp",
 symTitle:"Sign symbols and dates",
 symNote:"Calendar dates for each sign, with its symbol.",
@@ -397,99 +458,159 @@ elLabel:"Element",modLabel:"Mode",datesLabel:"Dates"
 signs:{
 aries:{n:"Aries",dates:"21 March – 19 April",el:"fire",mod:"cardinal",
 annual:"2027 opens a door you had been avoiding. The first months carry momentum, and work that was postponed starts moving again. At work, a bigger responsibility arrives from someone you did not expect, and answering quickly changes the outcome. With money, avoid fast decisions in late spring, because enthusiasm runs ahead of the numbers. In love, an existing bond becomes clearer, and single Aries meets someone with the same courage. Your body asks for more sleep than you give it. Main advice: pick two battles this year, not ten.",
+annual2:"Work takes more time than you planned, so keep a margin. Summer slows the pace and makes opportunities clearer, and a financial decision late in the year improves your position if you do not rush it.",
 core:[
-"Your drive opens doors at work, but focus is what keeps them open.",
-"An unexpected expense may sting, so set a small reserve aside early.",
-"In love, direct honesty works better for you now than circling around.",
-"Your body improves when you sleep early, even two nights a week."
+"At work, a new responsibility reaches you from someone unexpected, and a quick answer changes the result.",
+"With money, an unexpected expense lands mid-month, so set a small reserve aside at the start.",
+"In love, direct honesty serves you better than circling, and someone drawn to your courage catches your eye.",
+"For your body, early sleep twice a week lifts your energy more than any supplement.",
+"With family, someone needs you to stand beside them, and your time matters more than any material help.",
+"Inwardly, your energy is large but scattered, so choose one priority and make it first.",
+"An opportunity shows up quietly, and if you do not answer quickly it closes.",
+"Be careful with a decision you feel enthusiastic about, and give it one night before you sign."
 ]},
 taurus:{n:"Taurus",dates:"20 April – 20 May",el:"earth",mod:"fixed",
 annual:"2027 is a year of slow, solid building. You dislike fast change, and this year gives you enough time to arrange things your way. At work, financial stability comes from fixing an older project, and a small repeatable gain beats one large win. With money, drop any commitment that has no clear benefit for you. In love, gentleness opens a heart close to you, and you need not rush the answer. Physically, watch your neck and shoulders, and move once every hour. Main advice: stop carrying other people's responsibilities.",
+annual2:"Your relationships settle slowly, and someone from the past returns to talk. Autumn brings the result of earlier effort, and winter is the right time to lay a foundation that lasts years.",
 core:[
-"Your steadiness works for you now, but do not refuse a new idea before testing it.",
-"A small amount saved today grows larger than you expect.",
-"Your closeness shows through actions rather than words, and it matters.",
-"Physical ease comes from routine, so keep your sleep steady."
+"At work, fixing an older project brings you more stability than any fresh start.",
+"With money, a small repeatable gain beats one large win, so arrange your income that way.",
+"In love, gentleness opens a heart close to you, and you need not rush the answer.",
+"For your body, your neck and shoulders suffer from long sitting, so stand and move every hour.",
+"With family, the house needs a new order, and even a small change of place eases everyone.",
+"Inwardly, your calm comes from routine, and fast change tires you more than it helps.",
+"An opportunity arrives through someone who trusts you, and your calm reply convinces more than enthusiasm.",
+"Be careful not to carry other people's responsibilities, because your own limit matters more than approval."
 ]},
 gemini:{n:"Gemini",dates:"21 May – 20 June",el:"air",mod:"mutable",
 annual:"2027 is full of words, movement and contact. You can prove yourself in media, teaching or sales, because your voice travels further this year. At work, a side project becomes more serious than expected, so give it real hours. With money, extra income arrives from a skill you have not been using. In love, someone who understands your humour enters your life, and the key is not running away once things get serious. For your head, cut down on overthinking, and walking helps more than anything. Main advice: finish one thing before starting the next.",
+annual2:"Movement and conversation run between work and people. After mid-year a side project becomes clear, and a decision at the end of the year shapes your next path.",
 core:[
-"Your words carry more weight now, so choose them carefully.",
-"An extra income path appears from a skill you enjoy.",
-"Someone who laughs at the same things moves closer.",
-"Your head tires from constant thinking, so cut screens at night."
+"At work, your words travel faster now, so use them in a negotiation or a pitch you were avoiding.",
+"With money, extra income comes from a skill you have but do not use, so give it real hours.",
+"In love, someone who understands your humour enters your life, and the key is not running once it turns serious.",
+"For your head, walking helps more than anything else when thinking becomes heavy.",
+"With family, someone close is asking about you, and one short call repairs a lot.",
+"Inwardly, you have many ideas but need to finish one of them fully.",
+"An opportunity comes from an offhand conversation or an unplanned meeting, so keep your eyes open.",
+"Be careful with promises made out of enthusiasm, because your time splits between too many commitments."
 ]},
 cancer:{n:"Cancer",dates:"21 June – 22 July",el:"water",mod:"cardinal",
 annual:"2027 centres on home and heart decisions. The house becomes the centre of events, possibly a move or a new arrangement with family. At work, someone who trusts you hands you a sensitive task, and that trust raises your standing. With money, be careful not to help others at the cost of your own safety. In love, a bond deepens when you speak about fear instead of hiding it. Your stomach translates anxiety, so watch food and calm. Main advice: your boundaries are not harshness, they are rest.",
+annual2:"Home and family take much of your attention. A modest financial relief arrives mid-year, and by the end a relationship either settles or changes for good.",
 core:[
-"Clear boundaries protect your energy, and you owe no apology for them.",
-"Family costs rise, so set a firm limit now.",
-"Love grows through honest talk, not through guessing.",
-"Your stomach reacts to feelings, so eat calmly."
+"At work, someone who trusts you hands you a sensitive task, and that trust raises your standing.",
+"With money, do not help others at the cost of your own safety, and set a clear ceiling.",
+"In love, a bond deepens when you speak about fear instead of hiding it.",
+"For your body, your stomach translates anxiety, so give food and calm more attention.",
+"With family, the house becomes the centre of events, possibly a new arrangement or a move.",
+"Inwardly, your memory keeps a lot, and forgiving yourself lightens the load.",
+"An opportunity arrives through someone from your past, and a calm reply opens a door that was closed.",
+"Be careful of withdrawing when you are hurt, because silence damages a bond more than talking."
 ]},
 leo:{n:"Leo",dates:"23 July – 22 August",el:"fire",mod:"fixed",
 annual:"2027 gives you more spotlight than any recent year. Your presence opens a role or a public moment, so do not hide your talent. At work, leading a team or a project shows what you can do, and recognition arrives a little late but it arrives. With money, do not spend for appearances beyond your means, because generosity without limits drains you. In love, someone is drawn to your strength but wants to see the quiet side too. Watch your heart and blood pressure, and take real rest. Main advice: a leader who listens is stronger than one who shouts.",
+annual2:"Your visibility grows and responsibility grows with it. Autumn brings delayed recognition, and the end of the year asks you to choose between two places or two roles.",
 core:[
-"Your presence opens a door, but humility keeps it open.",
-"Generosity is fine, as long as you set a spending ceiling.",
-"Someone admires your strength and wants to see your calmer side.",
-"Your heart asks for rest, so slow down a little."
+"At work, your presence opens a role or a public moment, so do not hide your talent.",
+"With money, generosity is fine but needs a ceiling, because appearances drain your pocket fast.",
+"In love, someone admires your strength but wants to see your quiet side too.",
+"For your body, your heart and pressure react to speed, so take real rest without a screen.",
+"With family, someone is proud of you and speaks about you, and that gives you real support.",
+"Inwardly, your dignity matters, but do not let it cost you a simple apology.",
+"An opportunity appears on a stage, a screen or in a meeting, so take it with confidence.",
+"Be careful of raising your voice when you feel cornered, because your calm is stronger."
 ]},
 virgo:{n:"Virgo",dates:"23 August – 22 September",el:"earth",mod:"mutable",
 annual:"2027 is about order and clearing out, in every sense. You release objects, relationships and tasks that no longer fit, and that frees real space. At work, the precision of your output gets noticed by someone senior, and a promotion or better contract follows a review. With money, a clear budget solves an old problem. In love, too much criticism cools a bond, so soften your wording. Your digestion settles when you eat at regular hours. Main advice: perfection is not required, completion is.",
+annual2:"Your organisation opens doors, but you must forgive yourself for details that slipped. The end of the year brings the result of a review or a new contract.",
 core:[
-"Your organisation gets noticed by senior people, so show the details.",
-"A simple budget releases old pressure.",
-"Soften criticism with the people closest to you.",
-"Eating at regular hours calms your body more than anything."
+"At work, the precision of your output gets noticed by someone senior, and a promotion follows a review.",
+"With money, a clear budget solves an old problem you kept postponing.",
+"In love, too much criticism cools a bond, so soften your wording and keep notes for the right moment.",
+"For your body, your digestion settles when you eat at regular hours and sleep earlier.",
+"With family, someone asks your opinion on a sensitive matter, and your honest view helps them.",
+"Inwardly, order calms you, but do not let organising replace living.",
+"An opportunity comes from a small detail only you noticed, so use it.",
+"Be careful of over-preparing, because perfection delays every plan."
 ]},
 libra:{n:"Libra",dates:"23 September – 22 October",el:"air",mod:"cardinal",
 annual:"2027 is about relationships and partnerships. Someone approaches you with clear intent, whether a work partnership or a romantic one. At work, negotiate for yourself this year, because your voice is heard more than before. With money, a contract or agreement changes your income, and reading it carefully before signing matters. In love, you must choose between peace of mind and delay, and delay has become expensive. Watch your back and long sitting hours. Main advice: state your opinion even when it goes against the room.",
+annual2:"Relationships define the year. A decision about a partner or a shared project takes time, and by the end you see the result of that choice.",
 core:[
-"Your voice carries weight now, so use it on a file you kept quiet about.",
-"Before signing, read the small details.",
-"Indecision tires you more than the decision itself.",
-"Your back suffers from long sitting, so stand and move."
+"At work, negotiate for yourself this year, because your voice is heard more than before.",
+"With money, a contract changes your income, and reading it carefully before signing matters.",
+"In love, you must choose between peace of mind and delay, and delay has become expensive.",
+"For your back, long sitting takes a toll, so stand and move every half hour.",
+"With family, your role as mediator helps, but do not carry a conflict that is not yours.",
+"Inwardly, indecision tires you more than the decision itself.",
+"An opportunity comes through a relationship or a partnership, and the key is stating your terms first.",
+"Be careful of excessive politeness, because it makes you agree to what you do not want."
 ]},
 scorpio:{n:"Scorpio",dates:"23 October – 21 November",el:"water",mod:"fixed",
 annual:"2027 is a quiet, deep transformation. Things that were hidden surface, and that relieves you more than it frightens you. At work, an unfinished matter or a secret comes back to bother you, so resolve it honestly the first time. With money, a debt or a pending sum gets settled, and the relief matters. In love, a strong bond moves into a serious phase. Watch the negative energy you carry for other people. Main advice: forgive yourself first.",
+annual2:"A quiet, deep transformation. Things left hanging get resolved, and by the end of the year you feel lighter than you have in a while.",
 core:[
-"Closing an old file clears your mind more than you expect.",
-"A pending sum returns to you, but it needs follow-up.",
-"Your depth is a gift, as long as you do not carry other people's secrets.",
-"Arguments drain you, so choose your fights."
+"At work, an old file comes back to bother you, so resolve it honestly the first time.",
+"With money, a debt or a pending sum gets settled this year, and the relief matters.",
+"In love, a strong bond moves into a serious phase, and honesty is the only condition.",
+"For your body, arguments and emotional load drain you, so ease the weight you carry.",
+"With family, a hidden matter surfaces, and facing it brings relief.",
+"Inwardly, you recover faster than most, but you must forgive yourself first.",
+"An opportunity comes through information that reaches you, and using it well changes things.",
+"Be careful of excess suspicion, because it can break a certainty you needed."
 ]},
 sagittarius:{n:"Sagittarius",dates:"22 November – 21 December",el:"fire",mod:"mutable",
 annual:"2027 opens a wider map: travel, study, or a project far from where you are. Your enthusiasm is high, and the key is finishing what you start. At work, an opportunity outside your usual circle arrives, possibly a change of field. With money, spending on travel and learning can be an investment, but give it a ceiling. In love, someone from a different culture or background catches your eye, and honesty wins with you. Your liver and your exercise routine benefit you, but do not skip sleep. Main advice: one strong commitment beats ten beginnings.",
+annual2:"Your movement increases and your limits widen. A trip or a course mid-year changes your view, and the end of the year brings a decision about stability.",
 core:[
-"A step outside your usual place opens a door.",
-"Invest in new knowledge, but set the spending limit.",
-"Someone from a different background catches your attention.",
-"Your body loves movement, but sleep is not a luxury."
+"At work, an opportunity outside your usual circle arrives, possibly a change of field or place.",
+"With money, spending on travel or learning can be an investment, but set a limit.",
+"In love, someone from a different culture or background catches your eye, and honesty wins with you.",
+"For your body, your liver and your exercise routine help you, but do not trade sleep for enthusiasm.",
+"With family, someone joins you in a project or a trip, and their company lightens it.",
+"Inwardly, your enthusiasm is high but you must finish what you began.",
+"An opportunity comes from travel, study or a distant call, so take it seriously.",
+"Be careful of big promises, because one strong commitment beats ten beginnings."
 ]},
 capricorn:{n:"Capricorn",dates:"22 December – 19 January",el:"earth",mod:"cardinal",
 annual:"2027 is the harvest of old effort. Work from previous years starts producing visible results, and that gives you real confidence. At work, more responsibility and better pay follow patience, and recognition comes from an official direction. With money, gradual stability, and a five-year plan serves you best. In love, a serious person understands your ambition, but the relationship needs time, not only scheduling. Watch your knees and bones, and light exercise helps. Main advice: rest before your body demands it.",
+annual2:"Your effort starts producing visible results. Summer stabilises your position, and an official step at the end of the year raises your standing.",
 core:[
-"Your patience starts paying, and someone official notices your effort.",
-"A long financial plan builds your real security.",
-"A relationship needs time, not just scheduling.",
-"Your knees and bones tire from standing long, so ease off."
+"At work, more responsibility and better pay follow patience, and recognition comes from an official direction.",
+"With money, stability grows gradually, and a five-year plan serves you better than a quick decision.",
+"In love, a serious person understands your ambition, but the relationship needs time, not only scheduling.",
+"For your body, your knees and bones tire from long standing, so ease off and keep moving.",
+"With family, an older relative needs your presence, and that time cannot be replaced.",
+"Inwardly, old effort starts producing results, and that gives you confidence.",
+"An opportunity comes from an institution or official channel, and signing opens a long road.",
+"Be careful of overwork without rest, because your body will demand it later."
 ]},
 aquarius:{n:"Aquarius",dates:"20 January – 18 February",el:"air",mod:"fixed",
 annual:"2027 is about new ideas and friendship. A concept that once seemed strange becomes acceptable, and people begin to understand you. At work, collaboration with a team or community brings you a wider audience. With money, income from an unusual source appears, but do not build everything on it. In love, someone respects your freedom and does not corner you. Your nervous system needs calm, and quiet minutes help. Main advice: do not resist just to resist.",
+annual2:"Your ideas find people willing to listen. Autumn brings useful collaboration, and a decision at the end of the year moves you closer to your own project.",
 core:[
-"An idea you thought was strange now makes sense, so apply it.",
-"Income from an unusual route appears, but do not rely on it fully.",
-"Someone who respects your freedom comes closer.",
-"Your nerves need quiet, so take minutes of silence."
+"At work, collaboration with a team or community brings you a wider audience, so do not work alone.",
+"With money, income from an unusual source appears, but do not build everything on it.",
+"In love, someone respects your freedom and does not corner you, which is rare, so protect it.",
+"For your nerves, quiet matters, and minutes of silence change your day.",
+"With family, an idea of yours starts being accepted by those close to you, and simple explaining helps.",
+"Inwardly, you see things differently, and that is strength, but it needs execution.",
+"An opportunity comes from coincidence or a new acquaintance, so take it more seriously than it looks.",
+"Be careful of stubbornness, because refusing just to refuse costs you a chance."
 ]},
 pisces:{n:"Pisces",dates:"19 February – 20 March",el:"water",mod:"mutable",
 annual:"2027 brings strong intuition and creativity. Your read on people sharpens, which helps in art, healing or guidance work. At work, your imagination produces solutions nobody else saw, but you need a practical partner to execute. With money, be wary of sweet promises with no guarantee. In love, your heart is generous, and the key is not forgetting yourself. Sleep and boundaries change a great deal for you. Main advice: your dream needs a plan, not only a feeling.",
+annual2:"Your intuition guides you well. A creative opportunity arrives mid-year, and by the end you choose between two paths, and your heart knows the answer.",
 core:[
-"Your intuition is sharp now, so listen to it before deciding.",
-"A lovely promise without a guarantee is not enough.",
-"Your heart is wide, but keep a share for yourself.",
-"Regular sleep changes your whole mood."
+"At work, your imagination produces solutions nobody saw, but you need a practical partner to execute.",
+"With money, be wary of sweet promises with no guarantee, and keep an eye on your account.",
+"In love, your heart is generous, and the key is not forgetting yourself.",
+"For your body, regular sleep changes your mood completely, and boundaries protect you.",
+"With family, someone needs your tenderness, and your care makes a real difference.",
+"Inwardly, your intuition is accurate, so listen to it before deciding.",
+"An opportunity comes from an artistic or human field, and your talent deserves to show.",
+"Be careful of avoiding confrontation, because delaying doubles the effort later."
 ]}
 },
 openers:[
@@ -563,7 +684,7 @@ chartAdvice:"Rat für das Jahr",
 chartHonest:"Ein ehrlicher Hinweis: Die Deutung oben beruht auf deinem Sonnenzeichen aus dem Geburtsdatum, und dieser Teil ist korrekt. Eine vollständige Horoskopdeutung (Häuser, Aszendent, Mond) braucht die genaue Geburtszeit und den Geburtsort, und wir erfinden keine Zahlen, die wir nicht prüfen können.",
 elems:{fire:"Feuer",earth:"Erde",air:"Luft",water:"Wasser"},
 mods:{cardinal:"Kardinal",fixed:"Fix",mutable:"Veränderlich"},
-foot:"Alle Texte auf dieser Seite wurden für Elias Spirit geschrieben. Eigene Inhalte, nicht aus fremden Quellen kopiert. Die Seite ist vollständig kostenlos, ohne Abo und ohne Zahlung. Die Inhalte dienen der Unterhaltung und der persönlichen Reflexion.",
+foot:"Die Horoskopseiten von Elias Spirit lesen ein ganzes Jahr in klarer Sprache, ohne komplizierte Begriffe und ohne leere Versprechen. Die Zeichendaten folgen dem gängigen Kalender, und jeder Text hier ist unsere eigene Arbeit. Die Inhalte dienen der Reflexion und Unterhaltung, und die Entscheidung bleibt deine.",
 wa:"Schreib mir auf WhatsApp",
 symTitle:"Symbole und Daten der Zeichen",
 symNote:"Die Kalenderdaten jedes Zeichens mit seinem Symbol.",
@@ -572,99 +693,159 @@ elLabel:"Element",modLabel:"Modus",datesLabel:"Daten"
 signs:{
 aries:{n:"Widder",dates:"21. März – 19. April",el:"fire",mod:"cardinal",
 annual:"2027 öffnet eine Tür, die du lange gemieden hast. Die ersten Monate tragen Tempo, und aufgeschobene Arbeit kommt wieder in Bewegung. Im Beruf kommt eine größere Verantwortung von jemandem, mit dem du nicht gerechnet hast, und eine schnelle Antwort verändert das Ergebnis. Beim Geld meide schnelle Entscheidungen im späten Frühling, weil die Begeisterung den Zahlen vorausläuft. In der Liebe wird eine bestehende Bindung klarer, und alleinstehende Widder treffen jemanden mit demselben Mut. Dein Körper verlangt mehr Schlaf, als du ihm gibst. Wichtigster Rat: wähle dieses Jahr zwei Kämpfe, nicht zehn.",
+annual2:"Die Arbeit nimmt mehr Zeit als geplant, also halte einen Puffer. Der Sommer verlangsamt das Tempo und macht Chancen klarer, und eine finanzielle Entscheidung am Jahresende verbessert deine Lage, wenn du sie nicht überstürzt.",
 core:[
-"Dein Antrieb öffnet Türen im Beruf, doch Konzentration hält sie offen.",
-"Eine unerwartete Ausgabe tut weh, also lege früh eine kleine Reserve zurück.",
-"In der Liebe hilft dir jetzt direkte Ehrlichkeit mehr als Umwege.",
-"Dein Körper wird besser, wenn du früh schläfst, auch zwei Nächte pro Woche."
+"Im Beruf kommt eine neue Verantwortung von jemandem, mit dem du nicht gerechnet hast, und eine schnelle Antwort verändert das Ergebnis.",
+"Beim Geld trifft dich mitten im Monat eine unerwartete Ausgabe, also lege früh eine kleine Reserve zurück.",
+"In der Liebe hilft dir direkte Ehrlichkeit mehr als Umwege, und jemand, der deinen Mut schätzt, fällt dir auf.",
+"Für deinen Körper hebt früher Schlaf, zweimal pro Woche, deine Energie mehr als jedes Mittel.",
+"In der Familie braucht jemand deine Nähe, und deine Zeit zählt mehr als jede materielle Hilfe.",
+"In dir ist viel Energie, aber sie ist verteilt, also wähle eine Priorität und setze sie zuerst.",
+"Eine Gelegenheit zeigt sich leise, und wenn du nicht schnell antwortest, schließt sie sich.",
+"Sei vorsichtig mit einer Entscheidung, die dich begeistert, und gönn ihr eine Nacht, bevor du unterschreibst."
 ]},
 taurus:{n:"Stier",dates:"20. April – 20. Mai",el:"earth",mod:"fixed",
 annual:"2027 ist ein Jahr des langsamen, soliden Aufbaus. Du magst keine schnellen Wechsel, und dieses Jahr gibt dir genug Zeit, alles nach deinem Rhythmus zu ordnen. Im Beruf kommt finanzielle Stabilität, wenn du ein älteres Projekt reparierst, und ein kleiner wiederkehrender Gewinn ist besser als ein großer einmaliger. Beim Geld lässt du Verpflichtungen los, die dir keinen klaren Nutzen bringen. In der Liebe öffnet Sanftheit ein Herz in deiner Nähe, und du musst die Antwort nicht überstürzen. Achte auf Nacken und Schultern und bewege dich jede Stunde. Wichtigster Rat: trage nicht die Verantwortung anderer mit.",
+annual2:"Deine Beziehungen ordnen sich langsam, und jemand aus der Vergangenheit meldet sich. Der Herbst bringt das Ergebnis früherer Arbeit, und der Winter ist der richtige Zeitpunkt für ein Fundament, das Jahre hält.",
 core:[
-"Deine Beständigkeit arbeitet für dich, aber prüfe neue Ideen, bevor du sie ablehnst.",
-"Ein kleiner Betrag, heute gespart, wächst stärker als du denkst.",
-"Deine Nähe zeigt sich in Taten statt in Worten, und das zählt.",
-"Körperliche Ruhe kommt aus Routine, also halte deinen Schlaf stabil."
+"Im Beruf bringt dir die Reparatur eines älteren Projekts mehr Stabilität als jeder Neuanfang.",
+"Beim Geld schlägt ein kleiner wiederkehrender Gewinn einen großen einmaligen, also ordne dein Einkommen so.",
+"In der Liebe öffnet Sanftheit ein Herz in deiner Nähe, und du musst die Antwort nicht überstürzen.",
+"Für deinen Körper leiden Nacken und Schultern unter langem Sitzen, also steh jede Stunde auf.",
+"In der Familie braucht das Haus eine neue Ordnung, und schon eine kleine Veränderung entlastet alle.",
+"In dir kommt deine Ruhe aus Routine, und schneller Wandel ermüdet dich mehr, als er hilft.",
+"Eine Gelegenheit kommt über jemanden, der dir vertraut, und deine ruhige Antwort überzeugt mehr als Begeisterung.",
+"Sei vorsichtig, nicht die Verantwortung anderer zu tragen, denn deine eigene Grenze zählt mehr als Beifall."
 ]},
 gemini:{n:"Zwillinge",dates:"21. Mai – 20. Juni",el:"air",mod:"mutable",
 annual:"2027 ist voller Worte, Bewegung und Kontakt. Du kannst dich in Medien, Lehre oder Verkauf beweisen, weil deine Stimme dieses Jahr weiter trägt. Im Beruf wird ein Nebenprojekt ernster als erwartet, also gib ihm echte Stunden. Beim Geld kommt zusätzliches Einkommen aus einer Fähigkeit, die du bisher nicht nutzt. In der Liebe tritt jemand in dein Leben, der deinen Humor versteht, und der Schlüssel ist, nicht wegzulaufen, sobald es ernst wird. Für deinen Kopf reduziere das Grübeln, und Gehen hilft mehr als alles andere. Wichtigster Rat: beende eines, bevor du das nächste beginnst.",
+annual2:"Bewegung und Gespräche pendeln zwischen Beruf und Menschen. Nach Jahresmitte wird ein Nebenprojekt klar, und eine Entscheidung am Jahresende formt deinen nächsten Weg.",
 core:[
-"Deine Worte wiegen jetzt mehr, also wähle sie sorgfältig.",
-"Ein zusätzlicher Einkommensweg zeigt sich über eine Fähigkeit, die dir Freude macht.",
-"Jemand, der über dieselben Dinge lacht, kommt näher.",
-"Dein Kopf ermüdet vom vielen Denken, also reduziere Bildschirme am Abend."
+"Im Beruf tragen deine Worte jetzt weiter, also nutze sie in einer Verhandlung, die du gemieden hast.",
+"Beim Geld kommt zusätzliches Einkommen aus einer Fähigkeit, die du hast und nicht nutzt, also gib ihr echte Stunden.",
+"In der Liebe tritt jemand in dein Leben, der deinen Humor versteht, und der Schlüssel ist, nicht wegzulaufen, wenn es ernst wird.",
+"Für deinen Kopf hilft Gehen mehr als alles andere, wenn das Denken schwer wird.",
+"In der Familie fragt jemand nach dir, und ein kurzer Anruf repariert viel.",
+"In dir hast du viele Ideen, musst aber eine davon ganz zu Ende bringen.",
+"Eine Gelegenheit entsteht aus einem beiläufigen Gespräch oder einer ungeplanten Begegnung, also halte die Augen offen.",
+"Sei vorsichtig mit Versprechen aus Begeisterung, denn deine Zeit verteilt sich auf zu viele Verpflichtungen."
 ]},
 cancer:{n:"Krebs",dates:"21. Juni – 22. Juli",el:"water",mod:"cardinal",
 annual:"2027 dreht sich um Zuhause und Herzensentscheidungen. Das Haus wird zum Mittelpunkt der Ereignisse, vielleicht ein Umzug oder eine neue Regelung mit der Familie. Im Beruf überträgt dir jemand, der dir vertraut, eine heikle Aufgabe, und dieses Vertrauen hebt deinen Stand. Beim Geld hilf anderen nicht auf Kosten deiner eigenen Sicherheit. In der Liebe vertieft sich eine Bindung, wenn du über Angst sprichst, statt sie zu verstecken. Dein Magen übersetzt Anspannung, also achte auf Essen und Ruhe. Wichtigster Rat: deine Grenzen sind keine Härte, sie sind Erholung.",
+annual2:"Haus und Familie nehmen viel Aufmerksamkeit. Eine bescheidene finanzielle Entlastung kommt zur Jahresmitte, und am Ende festigt sich eine Beziehung oder verändert sich endgültig.",
 core:[
-"Klare Grenzen schützen deine Energie, und du schuldest dafür keine Entschuldigung.",
-"Familienkosten steigen, also setze jetzt eine klare Grenze.",
-"Liebe wächst durch ehrliches Reden, nicht durch Vermutungen.",
-"Dein Magen reagiert auf Gefühle, also iss in Ruhe."
+"Im Beruf überträgt dir jemand, der dir vertraut, eine heikle Aufgabe, und dieses Vertrauen hebt deinen Stand.",
+"Beim Geld hilf anderen nicht auf Kosten deiner eigenen Sicherheit, und setze eine klare Grenze.",
+"In der Liebe vertieft sich eine Bindung, wenn du über Angst sprichst, statt sie zu verstecken.",
+"Für deinen Körper übersetzt dein Magen Anspannung, also schenke Essen und Ruhe mehr Aufmerksamkeit.",
+"In der Familie wird das Haus zum Mittelpunkt der Ereignisse, vielleicht eine neue Regelung oder ein Umzug.",
+"In dir behält dein Gedächtnis viel, und dir selbst zu vergeben erleichtert die Last.",
+"Eine Gelegenheit kommt über jemanden aus deiner Vergangenheit, und eine ruhige Antwort öffnet eine verschlossene Tür.",
+"Sei vorsichtig mit Rückzug, wenn du verletzt bist, denn Schweigen schadet einer Bindung mehr als Reden."
 ]},
 leo:{n:"Löwe",dates:"23. Juli – 22. August",el:"fire",mod:"fixed",
 annual:"2027 gibt dir mehr Scheinwerferlicht als jede andere Zeit. Deine Präsenz öffnet eine Rolle oder einen öffentlichen Moment, also verstecke dein Talent nicht. Im Beruf zeigt die Leitung eines Teams oder Projekts, was du kannst, und Anerkennung kommt etwas spät, aber sie kommt. Beim Geld gib nicht für den Schein mehr aus, als du hast, denn Großzügigkeit ohne Grenze leert dich. In der Liebe fühlt sich jemand von deiner Stärke angezogen, will aber auch die ruhige Seite sehen. Achte auf Herz und Blutdruck und nimm dir echte Ruhe. Wichtigster Rat: ein Leiter, der zuhört, ist stärker als einer, der schreit.",
+annual2:"Deine Sichtbarkeit wächst und mit ihr die Verantwortung. Der Herbst bringt späte Anerkennung, und das Jahresende verlangt eine Wahl zwischen zwei Orten oder zwei Rollen.",
 core:[
-"Deine Präsenz öffnet eine Tür, doch Bescheidenheit hält sie offen.",
-"Großzügigkeit ist schön, solange du eine Ausgabengrenze setzt.",
-"Jemand bewundert deine Stärke und möchte auch deine ruhige Seite sehen.",
-"Dein Herz verlangt Ruhe, also nimm etwas Tempo heraus."
+"Im Beruf öffnet deine Präsenz eine Rolle oder einen öffentlichen Moment, also verstecke dein Talent nicht.",
+"Beim Geld ist Großzügigkeit schön, braucht aber eine Grenze, denn der Schein leert deine Tasche schnell.",
+"In der Liebe bewundert jemand deine Stärke, möchte aber auch deine ruhige Seite sehen.",
+"Für deinen Körper reagieren Herz und Blutdruck auf Tempo, also nimm echte Ruhe ohne Bildschirm.",
+"In der Familie ist jemand stolz auf dich und spricht über dich, und das gibt dir echten Rückhalt.",
+"In dir zählt deine Würde, aber lass sie dich nicht eine einfache Entschuldigung kosten.",
+"Eine Gelegenheit erscheint auf einer Bühne, einem Bildschirm oder in einer Sitzung, also nimm sie selbstbewusst.",
+"Sei vorsichtig mit lauter Stimme, wenn du dich bedrängt fühlst, denn deine Ruhe ist stärker."
 ]},
 virgo:{n:"Jungfrau",dates:"23. August – 22. September",el:"earth",mod:"mutable",
 annual:"2027 geht es um Ordnung und Loslassen, in jedem Sinn. Du trennst dich von Dingen, Beziehungen und Aufgaben, die nicht mehr passen, und das schafft echten Raum. Im Beruf fällt deine Genauigkeit einer verantwortlichen Person auf, und eine Beförderung oder ein besserer Vertrag folgt einer Prüfung. Beim Geld löst ein klares Budget ein altes Problem. In der Liebe kühlt zu viel Kritik eine Bindung ab, also formuliere weicher. Deine Verdauung beruhigt sich, wenn du zu festen Zeiten isst. Wichtigster Rat: Perfektion ist keine Pflicht, Abschluss schon.",
+annual2:"Deine Ordnung öffnet Türen, doch du musst dir Details verzeihen, die nicht gepasst haben. Das Jahresende bringt das Ergebnis einer Prüfung oder einen neuen Vertrag.",
 core:[
-"Deine Ordnung fällt Vorgesetzten auf, also zeig die Details.",
-"Ein einfaches Budget löst alten Druck.",
-"Bei den Menschen, die dir nahestehen, hilft Sanftheit mehr als Kritik.",
-"Essen zu festen Zeiten beruhigt deinen Körper mehr als alles andere."
+"Im Beruf fällt deine Genauigkeit einer verantwortlichen Person auf, und eine Beförderung folgt einer Prüfung.",
+"Beim Geld löst ein klares Budget ein altes Problem, das du aufgeschoben hast.",
+"In der Liebe kühlt zu viel Kritik eine Bindung ab, also formuliere weicher und spare Notizen für den richtigen Moment.",
+"Für deinen Körper beruhigt sich die Verdauung, wenn du zu festen Zeiten isst und früher schläfst.",
+"In der Familie fragt jemand nach deiner Meinung zu einem heiklen Thema, und deine ehrliche Sicht hilft.",
+"In dir beruhigt Ordnung, aber lass das Organisieren nicht das Leben ersetzen.",
+"Eine Gelegenheit entsteht aus einem kleinen Detail, das nur du bemerkt hast, also nutze es.",
+"Sei vorsichtig mit übermäßiger Vorbereitung, denn Perfektion verzögert jeden Plan."
 ]},
 libra:{n:"Waage",dates:"23. September – 22. Oktober",el:"air",mod:"cardinal",
 annual:"2027 dreht sich um Beziehungen und Partnerschaften. Jemand kommt mit klarer Absicht auf dich zu, ob berufliche Partnerschaft oder Liebe. Im Beruf verhandle dieses Jahr für dich, weil deine Stimme mehr gehört wird als früher. Beim Geld verändert ein Vertrag dein Einkommen, und genaues Lesen vor der Unterschrift ist wichtig. In der Liebe musst du zwischen Ruhe und Aufschub wählen, und der Aufschub wird teuer. Achte auf den Rücken und langes Sitzen. Wichtigster Rat: sag deine Meinung, auch wenn sie gegen den Raum geht.",
+annual2:"Beziehungen bestimmen das Jahr. Eine Entscheidung über einen Partner oder ein gemeinsames Projekt braucht Zeit, und am Ende siehst du das Ergebnis dieser Wahl.",
 core:[
-"Deine Stimme hat jetzt Gewicht, also nutze sie bei einer Sache, die du verschwiegen hast.",
-"Lies vor der Unterschrift die kleinen Details.",
-"Das Zögern ermüdet dich mehr als die Entscheidung selbst.",
-"Dein Rücken leidet unter langem Sitzen, also steh auf und bewege dich."
+"Im Beruf verhandle dieses Jahr für dich, weil deine Stimme mehr gehört wird als früher.",
+"Beim Geld verändert ein Vertrag dein Einkommen, und genaues Lesen vor der Unterschrift ist wichtig.",
+"In der Liebe musst du zwischen Ruhe und Aufschub wählen, und der Aufschub wird teuer.",
+"Für deinen Rücken ist langes Sitzen belastend, also steh auf und bewege dich jede halbe Stunde.",
+"In der Familie hilft dir deine Rolle als Vermittler, aber trage keinen Streit, der nicht deiner ist.",
+"In dir ermüdet dich das Zögern mehr als die Entscheidung selbst.",
+"Eine Gelegenheit kommt über eine Beziehung oder Partnerschaft, und der Schlüssel ist, deine Bedingungen zuerst zu nennen.",
+"Sei vorsichtig mit übertriebener Höflichkeit, denn sie lässt dich zustimmen, was du nicht willst."
 ]},
 scorpio:{n:"Skorpion",dates:"23. Oktober – 21. November",el:"water",mod:"fixed",
 annual:"2027 ist eine stille, tiefe Verwandlung. Was verborgen war, kommt an die Oberfläche, und das erleichtert dich mehr, als es dich erschreckt. Im Beruf holt dich eine offene Sache oder ein Geheimnis wieder ein, also kläre es beim ersten Mal ehrlich. Beim Geld wird eine Schuld oder ein offener Betrag beglichen, und die Erleichterung zählt. In der Liebe geht eine starke Bindung in eine ernste Phase. Achte auf die negative Energie, die du für andere trägst. Wichtigster Rat: vergib dir selbst zuerst.",
+annual2:"Eine stille, tiefe Verwandlung. Was offen blieb, klärt sich, und am Jahresende fühlst du dich leichter als lange zuvor.",
 core:[
-"Eine alte Sache abzuschließen befreit deinen Kopf mehr als erwartet.",
-"Ein offener Betrag kommt zurück, braucht aber deine Nachverfolgung.",
-"Deine Tiefe ist eine Gabe, solange du nicht fremde Geheimnisse trägst.",
-"Streit kostet dich Kraft, also wähle deine Kämpfe."
+"Im Beruf holt dich eine alte Sache wieder ein, also kläre sie beim ersten Mal ehrlich.",
+"Beim Geld wird eine Schuld oder ein offener Betrag beglichen, und die Erleichterung zählt.",
+"In der Liebe geht eine starke Bindung in eine ernste Phase, und Ehrlichkeit ist die einzige Bedingung.",
+"Für deinen Körper kosten Streit und seelische Last Kraft, also erleichtere, was du trägst.",
+"In der Familie kommt eine verborgene Sache an die Oberfläche, und die Konfrontation befreit dich.",
+"In dir erholst du dich schneller als die meisten, aber du musst dir zuerst vergeben.",
+"Eine Gelegenheit kommt über eine Information, die dich erreicht, und ihr guter Einsatz verändert viel.",
+"Sei vorsichtig mit übertriebenem Misstrauen, denn es kann eine Gewissheit zerstören, die du brauchtest."
 ]},
 sagittarius:{n:"Schütze",dates:"22. November – 21. Dezember",el:"fire",mod:"mutable",
 annual:"2027 öffnet eine weitere Karte: Reisen, Studium oder ein Projekt weit von deinem Ort. Deine Begeisterung ist hoch, und der Schlüssel ist, zu beenden, was du beginnst. Im Beruf kommt eine Chance außerhalb deines gewohnten Kreises, vielleicht ein Feldwechsel. Beim Geld können Ausgaben für Reisen und Lernen eine Investition sein, aber setze eine Grenze. In der Liebe fällt dir jemand aus einem anderen Umfeld auf, und Ehrlichkeit gewinnt bei dir. Leber und Bewegung tun dir gut, aber den Schlaf nicht auslassen. Wichtigster Rat: eine starke Verpflichtung schlägt zehn Anfänge.",
+annual2:"Deine Bewegung nimmt zu und deine Grenzen weiten sich. Eine Reise oder ein Studium zur Jahresmitte verändert deine Sicht, und das Jahresende bringt eine Entscheidung über Stabilität.",
 core:[
-"Ein Schritt aus deinem gewohnten Ort öffnet eine Tür.",
-"Investiere in neues Wissen, aber setze die Ausgabengrenze.",
-"Jemand aus einem anderen Umfeld weckt deine Aufmerksamkeit.",
-"Dein Körper liebt Bewegung, doch Schlaf ist kein Luxus."
+"Im Beruf kommt eine Chance außerhalb deines gewohnten Kreises, vielleicht ein Wechsel von Feld oder Ort.",
+"Beim Geld können Ausgaben für Reisen oder Lernen eine Investition sein, aber setze eine Grenze.",
+"In der Liebe fällt dir jemand aus einer anderen Kultur oder einem anderen Umfeld auf, und Ehrlichkeit gewinnt bei dir.",
+"Für deinen Körper helfen dir Leber und Bewegung, aber tausche den Schlaf nicht gegen Begeisterung.",
+"In der Familie begleitet dich jemand bei einem Projekt oder einer Reise, und die Gesellschaft erleichtert es.",
+"In dir ist deine Begeisterung hoch, aber du musst beenden, was du begonnen hast.",
+"Eine Gelegenheit kommt aus Reise, Studium oder einem fernen Anruf, also nimm sie ernst.",
+"Sei vorsichtig mit großen Versprechen, denn eine starke Verpflichtung schlägt zehn Anfänge."
 ]},
 capricorn:{n:"Steinbock",dates:"22. Dezember – 19. Januar",el:"earth",mod:"cardinal",
 annual:"2027 ist die Ernte alter Arbeit. Was du in früheren Jahren geleistet hast, beginnt sichtbare Ergebnisse zu tragen, und das gibt dir echtes Vertrauen. Im Beruf folgen mehr Verantwortung und bessere Bezahlung der Geduld, und Anerkennung kommt von offizieller Seite. Beim Geld geht es schrittweise stabil aufwärts, und ein Plan über fünf Jahre passt am besten. In der Liebe versteht eine ernste Person deinen Ehrgeiz, doch die Beziehung braucht Zeit, nicht nur Termine. Achte auf Knie und Knochen, leichte Bewegung hilft. Wichtigster Rat: ruh dich aus, bevor dein Körper es fordert.",
+annual2:"Deine Arbeit beginnt sichtbare Ergebnisse zu tragen. Der Sommer stabilisiert deine Lage, und ein offizieller Schritt am Jahresende hebt deinen Stand.",
 core:[
-"Deine Geduld zahlt sich aus, und eine offizielle Stelle bemerkt deinen Einsatz.",
-"Ein langfristiger Finanzplan baut deine echte Sicherheit.",
-"Eine Beziehung braucht Zeit, nicht nur Planung.",
-"Knie und Knochen ermüden beim langen Stehen, also entlaste sie."
+"Im Beruf folgen mehr Verantwortung und bessere Bezahlung der Geduld, und Anerkennung kommt von offizieller Seite.",
+"Beim Geld wächst Stabilität schrittweise, und ein Plan über fünf Jahre dient dir besser als eine schnelle Entscheidung.",
+"In der Liebe versteht eine ernste Person deinen Ehrgeiz, doch die Beziehung braucht Zeit, nicht nur Termine.",
+"Für deinen Körper ermüden Knie und Knochen beim langen Stehen, also entlaste sie und bleib in Bewegung.",
+"In der Familie braucht ein älterer Mensch deine Nähe, und diese Zeit ist nicht ersetzbar.",
+"In dir beginnt alte Arbeit Ergebnisse zu tragen, und das gibt dir Vertrauen.",
+"Eine Gelegenheit kommt von einer Institution oder einem offiziellen Weg, und deine Unterschrift öffnet eine lange Strecke.",
+"Sei vorsichtig mit Arbeit ohne Ruhe, denn dein Körper wird sie später einfordern."
 ]},
 aquarius:{n:"Wassermann",dates:"20. Januar – 18. Februar",el:"air",mod:"fixed",
 annual:"2027 dreht sich um neue Ideen und Freundschaft. Was früher seltsam wirkte, wird akzeptabel, und die Menschen beginnen dich zu verstehen. Im Beruf bringt Zusammenarbeit mit einem Team oder einer Gemeinschaft dir ein größeres Publikum. Beim Geld zeigt sich Einkommen aus einer ungewöhnlichen Quelle, aber baue nicht alles darauf. In der Liebe respektiert jemand deine Freiheit und stellt dich nicht in die Ecke. Dein Nervensystem braucht Ruhe, und stille Minuten helfen. Wichtigster Rat: widersprich nicht nur, um zu widersprechen.",
+annual2:"Deine Ideen finden Menschen, die zuhören. Der Herbst bringt nützliche Zusammenarbeit, und eine Entscheidung am Jahresende bringt dich deinem eigenen Projekt näher.",
 core:[
-"Eine Idee, die dir seltsam schien, ergibt jetzt Sinn, also setze sie um.",
-"Einkommen über einen ungewöhnlichen Weg erscheint, doch verlass dich nicht völlig darauf.",
-"Jemand, der deine Freiheit respektiert, kommt näher.",
-"Deine Nerven brauchen Ruhe, also nimm dir Minuten der Stille."
+"Im Beruf bringt Zusammenarbeit mit einem Team oder einer Gemeinschaft dir ein größeres Publikum, also arbeite nicht allein.",
+"Beim Geld zeigt sich Einkommen aus einer ungewöhnlichen Quelle, aber baue nicht alles darauf.",
+"In der Liebe respektiert jemand deine Freiheit und stellt dich nicht in die Ecke, das ist selten, also schütze es.",
+"Für deine Nerven zählt Stille, und Minuten der Ruhe verändern deinen Tag.",
+"In der Familie beginnt eine Idee von dir, bei den Nahestehenden akzeptiert zu werden, und einfaches Erklären hilft.",
+"In dir siehst du Dinge anders, und das ist Stärke, braucht aber Umsetzung.",
+"Eine Gelegenheit kommt aus einem Zufall oder einer neuen Bekanntschaft, also nimm sie ernster, als sie aussieht.",
+"Sei vorsichtig mit Sturheit, denn Ablehnung um der Ablehnung willen kostet dich eine Chance."
 ]},
 pisces:{n:"Fische",dates:"19. Februar – 20. März",el:"water",mod:"mutable",
 annual:"2027 bringt starke Intuition und Kreativität. Dein Gespür für Menschen wird feiner, was in Kunst, Heilung oder Beratung hilft. Im Beruf bringt deine Fantasie Lösungen, die niemand sonst sah, doch du brauchst jemanden Praktisches für die Umsetzung. Beim Geld sei vorsichtig bei schönen Versprechen ohne Absicherung. In der Liebe ist dein Herz weit, und der Schlüssel ist, dich selbst nicht zu vergessen. Schlaf und Grenzen verändern bei dir sehr viel. Wichtigster Rat: dein Traum braucht einen Plan, nicht nur ein Gefühl.",
+annual2:"Deine Intuition führt dich gut. Eine kreative Chance kommt zur Jahresmitte, und am Ende wählst du zwischen zwei Wegen, und dein Herz kennt die Antwort.",
 core:[
-"Deine Intuition ist jetzt genau, also höre vor der Entscheidung auf dein Gefühl.",
-"Ein schönes Versprechen ohne Absicherung reicht nicht.",
-"Dein Herz ist weit, aber behalte einen Anteil für dich.",
-"Regelmäßiger Schlaf verändert deine ganze Stimmung."
+"Im Beruf bringt deine Fantasie Lösungen, die niemand sah, doch du brauchst jemanden Praktisches für die Umsetzung.",
+"Beim Geld sei vorsichtig bei schönen Versprechen ohne Absicherung, und behalte dein Konto im Blick.",
+"In der Liebe ist dein Herz weit, und der Schlüssel ist, dich selbst nicht zu vergessen.",
+"Für deinen Körper verändert regelmäßiger Schlaf deine Stimmung völlig, und Grenzen schützen dich.",
+"In der Familie braucht jemand deine Zärtlichkeit, und deine Zuwendung macht einen echten Unterschied.",
+"In dir ist deine Intuition genau, also höre vor der Entscheidung auf sie.",
+"Eine Gelegenheit kommt aus einem künstlerischen oder menschlichen Feld, und dein Talent verdient es, sichtbar zu werden.",
+"Sei vorsichtig mit dem Ausweichen vor Konfrontation, denn Aufschub verdoppelt den Aufwand später."
 ]}
 },
 openers:[
@@ -764,15 +945,15 @@ function h(a,b,c){let s=a+"|"+b+"|"+c,v=2166136261;for(let i=0;i<s.length;i++){v
 function pick(arr,i){return arr[Math.abs(i)%arr.length]}
 
 function partsFor(kind,si,idx,seed){
-  const D=T(), S=D.signs[sign], core=S.core, O=D.openers, C=D.closers;
+  const D=T(), S=D.signs[sign], core=S.core, O=D.openers, C=D.closers, n=core.length;
   const K=kind.length+seed*11;
-  const a=h(si,idx,K+1)%core.length, b0=h(si,idx,K+2)%core.length, c0=h(si,idx,K+3)%core.length;
-  const b=(b0===a)?(b0+1)%core.length:b0, c=(c0===a)?(c0+1)%core.length:c0;
-  const o1=pick(O,h(si,idx,K+4)), cl=pick(C,h(si,idx,K+6)), cl2=pick(C,h(si,idx,K+7));
-  if(kind==="month") return [o1,core[a],core[b],cl];
-  const b2=(c===b)?(c+1)%core.length:c;
-  if(kind==="week") return [o1,core[a],core[b],core[b2],cl2];
-  return [o1,core[a],cl];
+  const id=(k)=>h(si,idx,K+k)%n;
+  const seen=[];
+  const take=(k)=>{let v=id(k),tries=0;while(seen.indexOf(v)>=0&&tries<12){v=(v+1)%n;tries++;}seen.push(v);return core[v];};
+  const o1=pick(O,h(si,idx,K+30)), cl=pick(C,h(si,idx,K+31)), cl2=pick(C,h(si,idx,K+32));
+  if(kind==="month") return [o1,take(1),take(2),take(3),take(4),cl];
+  if(kind==="week") return [o1,take(5),take(6),take(7),cl2];
+  return [o1,take(8),take(9),cl];
 }
 function uniqText(kind,si,idx,used){
   let seed=0,p,key;
@@ -818,7 +999,7 @@ function renderAnnual(){
   const title=u.annualTitle.replace("{s}",S.n);
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(S.dates)} · ${esc(u.elems[S.el])} · ${esc(u.mods[S.mod])}</div>
-  <p style="margin-top:14px">${esc(S.annual)}</p></div>`;
+  <p style="margin-top:14px">${esc(S.annual)}</p><p>${esc(S.annual2||"")}</p></div>`;
 }
 
 function renderMonthly(){
