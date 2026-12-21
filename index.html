@@ -201,6 +201,32 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 .hr .lbl{font-size:12.5px;color:#CFC6B4;line-height:1.6;flex:1 1 auto;min-width:0}
 .hr .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
 @media(max-width:430px){.hr .tm{min-width:84px;font-size:13px}}
+
+/* compat + luck + person */
+.scorebox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(160deg,rgba(215,183,124,.1),rgba(215,183,124,.02));border:1px solid rgba(215,183,124,.32);border-radius:14px;padding:14px 16px;margin:16px 0 4px}
+.sgp{font-family:Georgia,'Times New Roman',serif;font-size:26px;color:var(--gold);letter-spacing:2px;line-height:1}
+.sgd{font-size:11px;color:var(--mut);letter-spacing:.4px}
+.ssep{color:var(--mut);font-size:16px}
+.snum{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;color:var(--cream);line-height:1;font-weight:600}
+.snum span{font-size:15px;color:var(--mut);margin-left:2px}
+.sverd{font-size:11.5px;color:var(--gold);letter-spacing:.4px;margin-top:3px}
+.sglbl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.rklist{margin-top:9px}
+.rk{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed rgba(215,183,124,.12);font-size:12.5px;color:#CFC6B4}
+.rk:last-child{border-bottom:0}
+.rk .sy{font-family:Georgia,'Times New Roman',serif;font-size:15px;color:var(--gold);width:20px;text-align:center;flex:0 0 auto}
+.rk .rn{flex:1 1 auto;min-width:0}
+.rk .rp{flex:0 0 auto;font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.rk .bar{flex:0 0 54px;height:4px;border-radius:3px;background:rgba(215,183,124,.15);overflow:hidden}
+.rk .bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:620px){.g4{grid-template-columns:1fr}}
+.flab{display:block;font-size:11px;color:var(--mut);letter-spacing:.4px;margin-bottom:5px}
+.purp{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px}
+.purp button{background:#0B0F16;border:1px solid rgba(215,183,124,.18);border-radius:999px;padding:8px 13px;color:#CFC6B4;font-size:12px;transition:.16s;line-height:1.4}
+.purp button:hover{border-color:var(--gold);color:var(--cream)}
+.purp button.on{background:rgba(215,183,124,.16);border-color:var(--gold);color:var(--cream)}
+.pill{display:inline-block;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:var(--gold);border:1px solid rgba(215,183,124,.4);border-radius:999px;padding:2px 10px;margin-inline-start:8px}
 </style>
 </head>
 <body class="t-annual">
@@ -243,6 +269,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <div class="signs" id="signGrid"></div>
 <nav class="navg"><div class="navlbl" id="navLbl1"></div><div class="tabs" id="tabs1"></div></nav>
 <nav class="navg"><div class="navlbl" id="navLbl2"></div><div class="tabs" id="tabs2"></div></nav>
+<nav class="navg"><div class="navlbl" id="navLbl3"></div><div class="tabs" id="tabs3"></div></nav>
 
 <section class="sec on" id="sec-annual"><div id="annualBox"></div></section>
 <section class="sec" id="sec-monthly"><div id="monthlyBox"></div></section>
@@ -254,6 +281,9 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <section class="sec" id="sec-nums"><div id="numsBox"></div></section>
 <section class="sec" id="sec-names"><div id="namesBox"></div></section>
 <section class="sec" id="sec-facts"><div id="factsBox"></div></section>
+<section class="sec" id="sec-compat"><div id="compatBox"></div></section>
+<section class="sec" id="sec-luck"><div id="luckBox"></div></section>
+<section class="sec" id="sec-person"><div id="personBox"></div></section>
 </main>
 
 <footer class="foot">
@@ -2664,6 +2694,339 @@ peace:[
 "Jemand wartet auf einen Schritt von dir, und dein Schritt ändert alles.",
 ],
 };
+window.COMP=window.COMP||{};
+window.COMP.ar={
+ui:{nav3:"العلاقات والأدوات",compat:"توافق الأبراج",person:"تحليل شخص",luck:"حظ الأبراج بالشهر",
+compatTitle:"توافق الأبراج — كيف بتنفهموا مع بعض؟",
+compatSub:"اختار برجك وبرج الشخص التاني، وشوف الطاقة بيناتكم بالحب والعمل والصداقة، مع نصايح للتعامل.",
+pickA:"برجك",pickB:"برجه أو برجها",scoreLbl:"نسبة التوافق",
+verdictHi:"توافق قوي",verdictMid:"توافق متوازن",verdictLo:"توافق بيحتاج شغل",
+coreT:"الطاقة بيناتكم",loveT:"بالحب",workT:"بالعمل والصداقة",tipT:"نصيحة للتعامل",
+sameSign:"نفس البرج: ميزة وعيب بنفس الوقت — بتفهموا بعض بسرعة، وبتتنافسوا على نفس الشي.",
+compatNote:"النسبة تقديرية للتوضيح، والأهم كيف تتعاملوا مع الاختلاف.",
+luckTitle:"حظ الأبراج بالشهر",
+luckSub:"اختار الشهر وشوف أي أبراج حظهم عالي، أي حدا وسط، وأي حدا أقل هالشهر.",
+highT:"أكثر حظاً",midT:"حظ وسط",lowT:"أقل حظاً",luckMonth:"اختار الشهر",
+luckNote:"الترتيب بيتغيّر كل شهر، والوسط هو الأغلب — مش كل شهر لازم يكون قوي أو ضعيف.",
+personTitle:"تحليل شخص — كيف تتعامل معه؟",
+personSub:"حط تاريخ ميلادك، تاريخ ميلاد الشخص التاني، واسمه إذا بدك، واختار شو العلاقة بيناتكم.",
+yourDate:"تاريخ ميلادك",theirDate:"تاريخ ميلاد الشخص التاني",theirName:"اسم الشخص (اختياري)",namePh:"الاسم",
+purposeLbl:"شو العلاقة؟",pLove:"حب أو ارتباط",pWork:"اجتماع أو مقابلة عمل",pGen:"تعامل عام أو صداقة",
+goBtn:"حلّل الشخص",need:"لازم تدخل تاريخ ميلاد الشخص التاني مشان نعرف برجو.",
+resFor:"تحليل التعامل مع",resYou:"إنت وبرجو",resHow:"كيف تحكي وتتصرف",resWin:"كيف تكسبه",resAvoid:"شو تتجنّب",
+resScore:"التوافق بيناتكم",resNote:"التحليل مبني على تاريخ الميلاد، وهاد دليل للتعامل مش حكم على حدا."},
+st:{
+ff:{c:"نار مع نار: حماس من أول دقيقة وطاقة بتشعل المكان. الاتنين بيحبوا المبادرة، فما في حدا بيستنى التاني.",
+l:"الشغف عالي، والغيرة كمان. لما يهدا الحماس لازم يضل في اهتمام صغير كل يوم، وإلا بيرجعوا يفتشوا على الإثارة برا.",
+w:"بتنجزوا بسرعة وبتحطوا سقف عالي. بس لازم حدا فيكم يمسك التفاصيل، وإلا الشغل بيوقف عند الحماس.",
+t:"اتفقوا من الأول مين بياخد القرار وقت الاختلاف. النار ما بتحب الأوامر، بتحب المساحة."},
+fe:{c:"نار مع تراب: واحد بيبلّش والتاني بيبني. هاي الخلطة بتنجح لما النار تحترم الوقت، والتراب يسمح بشوي مجازفة.",
+l:"النار بتحب الحماس والتراب بيعطي الأمان. الخطر إنو التراب يحسّ ضغط، والنار تحسّ برود.",
+w:"التقسيم الواضح بيمشي الحال: حدا بيجيب الفكرة وحدا بيثبّتها. النزاع بيبلّش لما حدا يتدخل بشغل التاني.",
+t:"اطلب وقت بدل ما تطلب قرار فوري. التراب بيوافق أكتر لما يفكر، والنار بترتاح لما تشوف تقدّم."},
+fa:{c:"نار مع هواء: الهوا بيغذي النار، فالحوار ما بيخلص والحماس عالي. الاتنين بيحبوا الحركة والأفكار الجديدة.",
+l:"ضحك وحكي كتير وجذب فكري. النار بتحب تحسّ إنها مهمة، والهوا بتحب تحسّ إنها حرة، والتوازن بيناتهم هو اللعبة.",
+w:"أحسن فريق للأفكار والحملات والبدايات. المشكلة إنو التنفيذ بيضيع إذا ما حدا كتب الخطوات.",
+t:"ما تعِد بسرعة. النار بتنفّذ بسرعة والهوا بينسى، فاكتبوا شو اتفقتوا عليه."},
+fw:{c:"نار مع ماء: جذب قوي وتناقض قوي. النار بتحب الصراحة السريعة، والماء بيحسّ كل شي قبل ما ينحكى.",
+l:"علاقة فيها عمق وشغف، بس الجرح بيضل وقت أطول عند الماء، والكلمة القاسية بتحرق عند النار. الاعتذار السريع بينقذ كتير.",
+w:"النار بتقرر والماء بتقرأ الجو. لازم حدا يترجم بيناتكم، وإلا القرارات بتطلع قاسية أو بطيئة.",
+t:"خفّف النبرة. نفس الكلام بنبرة أهدى بيوصل عند الماء، وأسرع عند النار كمان."},
+ee:{c:"تراب مع تراب: ثقة وهدوء وخطط طويلة. الاتنين بيحبوا يلي بيدوم وما بيستعجلوا.",
+l:"علاقة مريحة وآمنة، بس ممكن تصير روتين. لازم حدا فيكم يكسر الروتين مرة كل فترة.",
+w:"دقيقين ومنظّمين وموثوقين. الخطر إنو الاثنين يستنّوا التاني يبلّش شي جديد.",
+t:"حطّوا موعد للتجربة: شي جديد كل شهر. الصبر عندكم كبير، بس الحركة برضو لازمة."},
+ea:{c:"تراب مع هواء: واحد بيهتم بالتفاصيل والتاني بالأفكار. لما يفهوا بعض بتصير في خطط ذكية ومنفّذة.",
+l:"الهوا بيجيب الجديد والتراب بيجيب الاستقرار. الخطر إنو الهوا يحسّ ثقل، والتراب يحسّ إنو ما في التزام.",
+w:"التراب بيثبّت والهوا بيفتح أبواب. النزاع بيصير على المواعيد، فحطوا قواعد واضحة.",
+t:"كون محدّد: مواعيد وأرقام وخطوات. الهوا بيتقبل الفكرة إذا كانت واضحة، والتراب بيرتاح لما يشوف خطة."},
+ew:{c:"تراب مع ماء: أمان وعمق. التراب بيعطي أرض صلبة والماء بيروي، وهاي من أنضج الخلطات.",
+l:"حنان والتزام. الماء بيحسّ والتراب بيثبّت، بس لازم التراب يحكي مشان الماء ما يتعب من التخمين.",
+w:"تعاون هادي وفعّال، خصوصاً بالأمور يلي بدها صبر. القرارات العاطفية لازم تتناقش بصراحة.",
+t:"حكي عن إحساسك بالكلام مش بالإشارات. الماء بيفهم الإشارة، بس بيفضل يسمعها كمان."},
+aa:{c:"هواء مع هواء: حوار ما بيوقف وأفكار وناس كتير حواليكم. الاتنين بيحبوا الحرية والضحك.",
+l:"صداقة قبل كل شي وخفّة. التحدي إنو المشاعر العميقة بتضل بالخلف، فلازم حدا يفتح هالموضوع.",
+w:"تفكير سريع ومرونة عالية. الخطر إنو كتير كلام وقليل تنفيذ، فحطوا مواعيد نهائية.",
+t:"اسأل سؤال مباشر عن الإحساس مرة كل فترة. الهوا بيرد بصراحة لما يحسّ إنو ما في ضغط."},
+aw:{c:"هواء مع ماء: عقل بيحلل وقلب بيحسّ. بتنفهموا بسرعة، بس بتزعلوا من أشياء مختلفة.",
+l:"جذب غريب وحكي طويل وحساسية عالية. الهوا لازم يطمّن، والماء لازم ما يفسّر كل كلمة.",
+w:"الماء بيقرأ الناس والهوا بيوصّل الرسالة. القرارات بدها توازن بين الإحساس والمنطق.",
+t:"قبل ما ترد اسأل حالك: هل هو يقصد يلي أنا سمعتو؟ نص المشاكل بتنحل بهالسؤال."},
+ww:{c:"ماء مع ماء: فهم بلا كلام وعمق كبير. الاتنين بيحسّوا الجو، وهاد نعمة ونقمة بنفس الوقت.",
+l:"علاقة عاطفية عميقة، بس ممكن تغرقوا بنفس الموجة. لازم حدا فيكم يكون المرساة.",
+w:"بتشتغلوا بحدس عالي، بس القرارات بدها حدا واقعي، وإلا المشاعر بتضل تأثر.",
+t:"اتفقوا: ما في قرار مهم بعد منتصف الليل. المشاعر بالليل بتكبّر كل شي."}},
+deal:{
+aries:"كون سريع وواضح، وابدأ بالفعل مش بالمقدمة. إذا حسّ إنك بتحاول تسيطر عليه بيعاند.",
+taurus:"لا تستعجلو ولا تضغط عليه بالوقت. أعطيه سبب ملموس ومنظر طويل، وبيرجع لك.",
+gemini:"احكيلو بتفاصيل مثيرة واسألو رأيه. الملل هو العدو الأول، فخلّي الحكي خفيف ومتغيّر.",
+cancer:"طمّنو بالكلام والنبرة قبل الطلب. إذا حسّ بالأمان بيعطيك من قلبه بلا ما تطلب.",
+leo:"اعترف فيه قدام الناس، وخلّي الكلمة الأخيرة إلو بالشكل. الاحترام العلني بيفتح كل الأبواب عندو.",
+virgo:"كون دقيق بالمواعيد والأرقام. إذا وعدت كمّل، وإذا غلطت اعترف بسرعة وبلا مبررات.",
+libra:"لا تحطّو بمكان لازم يختار فيه لحالو. ساعدو يوازن، وكون واضح بشو بدك بلا ضغط.",
+scorpio:"ما تكذب عليه ولو بمزح. الصدق المباشر بيكسبو، والتلميح بيعمل شك.",
+sagittarius:"خلّيه يحسّ إنو حر وما في قيود. اعرض الفكرة كخيار مش كأمر، وبيمشي معك لنص الطريق عالأقل.",
+capricorn:"احكي بالنتائج والوقت. الاحترافية والالتزام بيخلّوه يثق فيك أكتر من أي كلام حلو.",
+aquarius:"أعطيه مساحة يفكر بطريقتو، وما تصادم فكرتو مباشرة. اسألو سؤال بيفتح باب وبيرد عليك بصدق.",
+pisces:"خفّف النبرة واسمع أكتر ما تحكي. إذا حسّ إنك عم تفهمو بيعطيك ثقة ما بتتوقعها."},
+pers:{
+aries:"شخص بيبلّش من حالو وما بيستنى إذن من حدا، وطاقتو بتبان من أول دقيقة.",
+taurus:"شخص هادي وثابت، بيحب يشوف النتيجة ملموسة قبل ما يقتنع.",
+gemini:"شخص عقله شغّال على طول، وبينتقل من موضوع لموضوع بسرعة.",
+cancer:"شخص حساس وبيحفظ التفاصيل، وبيحتاج يطمّن قبل ما ينفتح.",
+leo:"شخص بيحب الحضور والتقدير، وقلبو كبير لما يحسّ إنو محترم.",
+virgo:"شخص دقيق وملاحظ، بيهتم بالتفاصيل يلي غيرو ما بيشوفها.",
+libra:"شخص بيحب التوازن والعدل، وبيتضايق من الجو المشحون.",
+scorpio:"شخص عميق وما بيثق بسرعة، بس لما يثق بيضل.",
+sagittarius:"شخص بيحب الحرية والصراحة، وما بيحب القيود ولا اللف والدوران.",
+capricorn:"شخص جدي وبيحسب خطوتو، والوقت عندو قيمتو كبيرة.",
+aquarius:"شخص بيفكر بطريقتو الخاصة، وبيحب يفهم قبل ما يمشي مع التيار.",
+pisces:"شخص حدسي وبيحسّ بالناس، وبيحتاج جو هادي مشان يبان على حقيقته."},
+pur:{
+love:["بلّش بالكلام العادي مش بالمدح القوي. الحب عندو بيكبر من الأمان مش من الرسائل الكبيرة.",
+"اسألو عن يومو واسمع الجواب للآخر. الاهتمام الصغير المتكرر بيعمل أكتر من أي مفاجأة كبيرة.",
+"كون واضح بشو بدك بس بلا ضغط. الوضوح بيريح، والضغط بيخلّي الواحد يسكّر الباب.",
+"ما تلعب على الغيرة. هاللعبة بتنجح مرة وبتحرق الثقة كلها بعدها.",
+"خلّي في مساحة. لما يحسّ إنك مش ماسك عليه بيرجع لك هو.",
+"قول شو عجبك فيه بالتفصيل مش كلام عام. التفصيل بيبيّن إنك شايف الشخص مش بس الحكي."],
+work:["جهّز أرقامك قبل ما تحكي. بالاجتماع الوضوح بيربح أكتر من الحماس.",
+"بلّش بالنتيجة يلي بيهتم فيها هو، مش باللي بيهتم فيها إنت.",
+"اسأل سؤال واحد ذكي وخلّيه يحكي. الناس بتحب يلي بيعطيهم مساحة يشرحوا.",
+"ما توعد بشي ما بتقدر تكمّلو. المصداقية عندو أهم من أي عرض.",
+"حضّر جوابين للسؤال الصعب مش جواب واحد. الاستعداد بيبان من أول دقيقة.",
+"خلّي الكلام قصير وواضح، وحدّد الخطوة الجاية قبل ما تخلص المقابلة."],
+gen:["بلّش بموضوع خفيف وشوف وين بيروح الحكي. أول دقيقتين بيعطوك مفتاح الشخص.",
+"اسمع أكتر ما تحكي. هو بيقول لك من حالو كيف بيحب يتعامل إذا إنت سامع.",
+"ما تحكم من أول انطباع. أغلب الناس بيبينوا أحسن بثاني لقاء.",
+"كون صريح بحدود الأدب. الصراحة بتبني احترام أسرع من المجاملة.",
+"لاحظ الطاقة: إذا كان تعبان خلّي اللقاء قصير، وبيرجع لك أحسن.",
+"اسألو سؤال عن شي بيحبو. كل شخص عندو موضوع بينفتح فيه بسرعة."]},
+avoid:["تجنّب المزح على حسابو قدام الناس.","تجنّب الضغط بالوقت أو القرارات المفاجئة.","تجنّب الكذب ولو صغير، الحساسية عندو عالية على هالشي.","تجنّب المقارنة مع حدا تاني.","تجنّب فتح موضوع قديم وقت النقاش الحالي.","تجنّب الكلام الكتير بلا ما تسمع."],
+open:["قبل ما تحكي معه، خد نفس واحد واعرف شو بدك بالضبط.","التحليل هاد دليل للتعامل، مش حكم على حدا.","أول انطباع بيفتح الباب، بس المتابعة هي يلي بتخلّيه يضل مفتوح."],
+close:["إذا مشي اللقاء منيح، ابعت رسالة قصيرة بعدها — هالخطوة الصغيرة بتفرق كتير.","خلّي عندك صبر: العلاقات ما بتتبنى بلقاء واحد.","الثقة بتتاكل سنين وبتنكسر بدقيقة، فخلّي كلامك متل أفعالك."]
+};
+window.COMP=window.COMP||{};
+window.COMP.en={
+ui:{nav3:"Relationships & tools",compat:"Sign compatibility",person:"Person reading",luck:"Luck by sign",
+compatTitle:"Sign compatibility — how do you fit together?",
+compatSub:"Pick your sign and the other person's sign, and see the energy between you in love, work and friendship, with practical advice.",
+pickA:"Your sign",pickB:"Their sign",scoreLbl:"Compatibility",
+verdictHi:"Strong match",verdictMid:"Balanced match",verdictLo:"Needs work",
+coreT:"The energy between you",loveT:"In love",workT:"At work and in friendship",tipT:"How to handle it",
+sameSign:"Same sign: an advantage and a challenge at once. You understand each other fast, and you compete for the same thing.",
+compatNote:"The percentage is an illustration. What matters is how you handle the difference.",
+luckTitle:"Luck by sign this month",
+luckSub:"Pick a month and see which signs run high, which sit in the middle, and which are low this month.",
+highT:"Luckiest",midT:"Middle",lowT:"Least lucky",luckMonth:"Pick a month",
+luckNote:"The order changes every month, and the middle is the majority. Not every month has to be strong or weak.",
+personTitle:"Person reading — how to deal with them",
+personSub:"Enter your birth date and theirs, add a name if you want, and choose what kind of relationship this is.",
+yourDate:"Your birth date",theirDate:"Their birth date",theirName:"Their name (optional)",namePh:"Name",
+purposeLbl:"What is this?",pLove:"Love or dating",pWork:"Meeting or job interview",pGen:"General or friendship",
+goBtn:"Read this person",need:"Please enter their birth date so we can identify their sign.",
+resFor:"How to deal with",resYou:"You and their sign",resHow:"How to talk and act",resWin:"How to win them over",resAvoid:"What to avoid",
+resScore:"Your compatibility",resNote:"This reading is based on birth dates. It is a guide for dealing with someone, not a verdict about them."},
+st:{
+ff:{c:"Fire with fire: heat from the first minute and energy that lights up the room. You both like to move first, so nobody waits for the other.",
+l:"Passion runs high, and so does jealousy. Once the heat settles, small daily attention has to stay, or you both start looking for excitement elsewhere.",
+w:"You get things done fast and set a high bar. But one of you has to hold the details, or the work stalls where the enthusiasm ends.",
+t:"Agree early on who decides when you disagree. Fire does not take orders well, it takes room."},
+fe:{c:"Fire with earth: one starts, the other builds. This mix works when fire respects time and earth allows a little risk.",
+l:"Fire wants spark, earth wants safety. The risk is earth feeling pushed and fire feeling cold.",
+w:"A clear split works: one brings the idea, the other makes it hold. Trouble starts when either one steps into the other's work.",
+t:"Ask for time instead of an instant decision. Earth agrees more after thinking, and fire relaxes when it sees progress."},
+fa:{c:"Fire with air: air feeds fire, so the conversation never dies and the enthusiasm stays high. You both love movement and new ideas.",
+l:"Laughter, long talks and real mental attraction. Fire wants to feel important, air wants to feel free, and balancing those two is the whole game.",
+w:"The best team for ideas, campaigns and fresh starts. The problem is execution disappearing if nobody writes the steps down.",
+t:"Do not promise fast. Fire delivers fast and air forgets, so write down what you agreed."},
+fw:{c:"Fire with water: strong attraction and strong contrast. Fire wants honesty fast, water feels everything before it is said.",
+l:"Deep and passionate, but hurt lasts longer in water and a harsh word burns in fire. A quick apology saves a lot.",
+w:"Fire decides and water reads the room. Someone has to translate between you, or decisions come out either harsh or slow.",
+t:"Lower the tone. The same words land softer with water and faster with fire."},
+ee:{c:"Earth with earth: trust, calm and long plans. You both like what lasts and neither of you rushes.",
+l:"Comfortable and safe, but it can turn into routine. One of you has to break the pattern now and then.",
+w:"Careful, organised and reliable. The risk is both of you waiting for the other to start something new.",
+t:"Book the experiment: something new every month. Your patience is huge, but movement still matters."},
+ea:{c:"Earth with air: one cares about details, the other about ideas. Once you understand each other, the plans get smart and actually built.",
+l:"Air brings the new, earth brings the stable. The risk is air feeling heavy and earth feeling there is no commitment.",
+w:"Earth makes it hold, air opens doors. Friction comes from schedules, so set clear rules.",
+t:"Be specific: dates, numbers, steps. Air accepts an idea when it is clear, and earth relaxes when it sees a plan."},
+ew:{c:"Earth with water: safety and depth. Earth gives solid ground and water makes it grow, one of the maturest mixes.",
+l:"Tenderness and commitment. Water feels and earth steadies, but earth has to speak so water does not tire of guessing.",
+w:"Quiet, effective cooperation, especially on anything that needs patience. Emotional decisions need to be discussed openly.",
+t:"Say what you feel in words, not signals. Water reads signals, but still prefers to hear them."},
+aa:{c:"Air with air: a conversation that never stops, ideas, and a lot of people around you. You both love freedom and laughter.",
+l:"Friendship first, and lightness. The challenge is deep feelings staying in the background, so someone has to open that door.",
+w:"Fast thinking and high flexibility. The risk is a lot of talk and little delivery, so set deadlines.",
+t:"Ask one direct question about feelings now and then. Air answers honestly when it feels no pressure."},
+aw:{c:"Air with water: a mind that analyses and a heart that feels. You understand each other fast, but you get hurt by different things.",
+l:"Strange attraction, long talks, high sensitivity. Air has to reassure, and water has to stop reading into every word.",
+w:"Water reads people and air delivers the message. Decisions need a balance of feeling and logic.",
+t:"Before you answer, ask yourself: did they mean what I heard? Half of all problems end with that question."},
+ww:{c:"Water with water: understanding without words and real depth. You both feel the room, which is a gift and a trap at once.",
+l:"Emotionally deep, but you can drown in the same wave. One of you has to be the anchor.",
+w:"You work on strong intuition, but decisions need someone realistic, or feelings keep steering.",
+t:"Agree on one rule: no big decision after midnight. Feelings make everything bigger at night."}},
+deal:{
+aries:"Be fast and clear, and start with the action, not the introduction. If they feel you are trying to control them, they dig in.",
+taurus:"Do not rush them or push on time. Give a tangible reason and a long view, and they come back to you.",
+gemini:"Talk with interesting detail and ask their opinion. Boredom is the enemy, so keep it light and varied.",
+cancer:"Reassure with words and tone before you ask for anything. Once they feel safe, they give from the heart without being asked.",
+leo:"Recognise them in front of people and let them keep the last word in style. Public respect opens every door with them.",
+virgo:"Be exact with times and numbers. If you promise, finish it, and if you slip, admit it fast without excuses.",
+libra:"Do not put them in a spot where they must choose alone. Help them weigh it, and be clear about what you want without pressure.",
+scorpio:"Do not lie to them, even as a joke. Direct honesty wins them, and hinting creates suspicion.",
+sagittarius:"Let them feel free and unbound. Offer the idea as an option, not an order, and they will walk at least half the way with you.",
+capricorn:"Talk results and time. Professionalism and follow-through earn their trust more than any nice words.",
+aquarius:"Give them room to think their own way, and do not attack the idea head-on. Ask a question that opens a door, and they answer honestly.",
+pisces:"Lower your tone and listen more than you speak. If they feel understood, they give you more trust than you expect."},
+pers:{
+aries:"Someone who starts on their own and waits for nobody's permission, with energy visible from the first minute.",
+taurus:"Calm and steady, and they want to see something tangible before they are convinced.",
+gemini:"A mind that runs constantly and moves from topic to topic fast.",
+cancer:"Sensitive and detail-keeping, and they need reassurance before they open up.",
+leo:"Someone who wants presence and appreciation, with a big heart once they feel respected.",
+virgo:"Precise and observant, noticing the details others walk past.",
+libra:"Someone who wants balance and fairness, and gets uneasy in a tense room.",
+scorpio:"Deep and slow to trust, but once they trust, they stay.",
+sagittarius:"Someone who wants freedom and straight talk, with no patience for control or circling.",
+capricorn:"Serious and calculating their step, with a strong sense of what time is worth.",
+aquarius:"Someone who thinks their own way and wants to understand before joining the current.",
+pisces:"Intuitive and sensitive to people, and they need a calm room to show who they really are."},
+pur:{
+love:["Start with ordinary conversation, not heavy praise. Their love grows from safety, not from grand messages.",
+"Ask about their day and listen to the whole answer. Small repeated attention does more than any big surprise.",
+"Be clear about what you want, without pressure. Clarity relaxes people, pressure makes them close the door.",
+"Do not play with jealousy. That game works once and burns the trust after it.",
+"Leave space. When they feel you are not gripping them, they come back on their own.",
+"Say what you like about them specifically, not in general. Detail shows you see the person, not just the idea."],
+work:["Have your numbers ready before you speak. In a meeting, clarity beats enthusiasm.",
+"Start with the result they care about, not the one you care about.",
+"Ask one smart question and let them talk. People like whoever gives them room to explain.",
+"Never promise what you cannot finish. Credibility matters more to them than any offer.",
+"Prepare two answers for the hard question, not one. Preparation shows in the first minute.",
+"Keep it short and clear, and name the next step before the meeting ends."],
+gen:["Start light and see where the conversation goes. The first two minutes hand you the key to the person.",
+"Listen more than you talk. They will tell you how they like to be treated if you are listening.",
+"Do not judge from a first impression. Most people show up better the second time.",
+"Be honest within courtesy. Honesty builds respect faster than flattery.",
+"Read the energy: if they are tired, keep it short and they will come back better.",
+"Ask about something they love. Everyone has a topic that opens them fast."]},
+avoid:["Avoid jokes at their expense in front of others.","Avoid time pressure and sudden decisions.","Avoid lying, even small lies, they are sensitive to that.","Avoid comparing them to anyone else.","Avoid reopening an old issue in the middle of a current one.","Avoid talking a lot without listening."],
+open:["Before you speak to them, take one breath and know exactly what you want.","This reading is a guide for dealing with someone, not a verdict about them.","The first impression opens the door, but follow-up is what keeps it open."],
+close:["If the meeting went well, send a short message after it. That small step changes a lot.","Be patient: relationships are not built in one meeting.","Trust takes years to build and a minute to break, so let your words match your actions."]
+};
+window.COMP=window.COMP||{};
+window.COMP.de={
+ui:{nav3:"Beziehungen & Werkzeuge",compat:"Zeichen-Kompatibilität",person:"Personenanalyse",luck:"Glück nach Zeichen",
+compatTitle:"Zeichen-Kompatibilität — wie passt ihr zusammen?",
+compatSub:"Wähle dein Zeichen und das der anderen Person und sieh die Energie zwischen euch in Liebe, Arbeit und Freundschaft, mit praktischen Hinweisen.",
+pickA:"Dein Zeichen",pickB:"Ihr Zeichen",scoreLbl:"Kompatibilität",
+verdictHi:"Starke Verbindung",verdictMid:"Ausgeglichen",verdictLo:"Braucht Arbeit",
+coreT:"Die Energie zwischen euch",loveT:"In der Liebe",workT:"Bei Arbeit und Freundschaft",tipT:"So gehst du damit um",
+sameSign:"Gleiches Zeichen: Vorteil und Herausforderung zugleich. Ihr versteht euch schnell und kämpft um dasselbe.",
+compatNote:"Der Wert ist eine Orientierung. Wichtig ist, wie ihr mit dem Unterschied umgeht.",
+luckTitle:"Glück nach Zeichen in diesem Monat",
+luckSub:"Wähle einen Monat und sieh, welche Zeichen hoch laufen, welche in der Mitte stehen und welche schwach sind.",
+highT:"Am glücklichsten",midT:"Mittelfeld",lowT:"Am wenigsten Glück",luckMonth:"Monat wählen",
+luckNote:"Die Reihenfolge wechselt jeden Monat, und die Mitte ist die Mehrheit. Nicht jeder Monat muss stark oder schwach sein.",
+personTitle:"Personenanalyse — so gehst du mit ihr um",
+personSub:"Gib dein Geburtsdatum und ihres ein, dazu optional den Namen, und wähle, um welche Beziehung es geht.",
+yourDate:"Dein Geburtsdatum",theirDate:"Ihr Geburtsdatum",theirName:"Ihr Name (optional)",namePh:"Name",
+purposeLbl:"Worum geht es?",pLove:"Liebe oder Kennenlernen",pWork:"Termin oder Bewerbungsgespräch",pGen:"Allgemein oder Freundschaft",
+goBtn:"Person analysieren",need:"Bitte gib das Geburtsdatum der anderen Person ein, damit wir ihr Zeichen kennen.",
+resFor:"Umgang mit",resYou:"Du und ihr Zeichen",resHow:"So sprichst und handelst du",resWin:"So gewinnst du sie",resAvoid:"Was du vermeidest",
+resScore:"Eure Kompatibilität",resNote:"Die Analyse beruht auf Geburtsdaten. Sie ist eine Hilfe im Umgang, kein Urteil über den Menschen."},
+st:{
+ff:{c:"Feuer mit Feuer: Hitze ab der ersten Minute und Energie, die den Raum füllt. Beide wollen vorangehen, also wartet niemand.",
+l:"Leidenschaft ist hoch, Eifersucht auch. Wenn die Hitze nachlässt, muss kleine tägliche Aufmerksamkeit bleiben, sonst sucht man die Spannung woanders.",
+w:"Ihr liefert schnell und setzt die Latte hoch. Aber einer muss die Details halten, sonst stockt die Arbeit, wo die Begeisterung endet.",
+t:"Klärt früh, wer bei Uneinigkeit entscheidet. Feuer nimmt keine Befehle an, es braucht Raum."},
+fe:{c:"Feuer mit Erde: einer beginnt, der andere baut. Diese Mischung gelingt, wenn Feuer die Zeit respektiert und Erde etwas Risiko zulässt.",
+l:"Feuer will Funken, Erde will Sicherheit. Die Gefahr ist, dass Erde Druck spürt und Feuer Kälte.",
+w:"Eine klare Aufteilung funktioniert: einer bringt die Idee, der andere macht sie haltbar. Streit beginnt, wenn einer in die Arbeit des anderen greift.",
+t:"Bitte um Zeit statt um eine sofortige Entscheidung. Erde stimmt nach dem Nachdenken eher zu, Feuer entspannt sich bei sichtbarem Fortschritt."},
+fa:{c:"Feuer mit Luft: Luft nährt Feuer, also endet das Gespräch nie und die Begeisterung bleibt hoch. Beide lieben Bewegung und neue Ideen.",
+l:"Lachen, lange Gespräche und echte geistige Anziehung. Feuer will wichtig sein, Luft will frei sein, und diese Balance ist das ganze Spiel.",
+w:"Das beste Team für Ideen, Kampagnen und Neustarts. Das Problem ist die Umsetzung, wenn niemand die Schritte aufschreibt.",
+t:"Versprich nicht schnell. Feuer liefert schnell und Luft vergisst, also schreibt auf, was ihr vereinbart habt."},
+fw:{c:"Feuer mit Wasser: starke Anziehung und starker Gegensatz. Feuer will schnelle Ehrlichkeit, Wasser fühlt alles, bevor es gesagt wird.",
+l:"Tief und leidenschaftlich, aber Verletzungen halten bei Wasser länger und ein hartes Wort brennt bei Feuer. Eine schnelle Entschuldigung rettet viel.",
+w:"Feuer entscheidet und Wasser liest den Raum. Jemand muss zwischen euch übersetzen, sonst fallen Entscheidungen hart oder langsam aus.",
+t:"Senke den Ton. Dieselben Worte kommen bei Wasser weicher und bei Feuer schneller an."},
+ee:{c:"Erde mit Erde: Vertrauen, Ruhe und lange Pläne. Beide mögen, was bleibt, und niemand hetzt.",
+l:"Bequem und sicher, kann aber Routine werden. Einer muss das Muster ab und zu durchbrechen.",
+w:"Sorgfältig, organisiert und verlässlich. Die Gefahr ist, dass beide warten, bis der andere etwas Neues beginnt.",
+t:"Verabredet das Experiment: jeden Monat etwas Neues. Eure Geduld ist groß, Bewegung bleibt trotzdem wichtig."},
+ea:{c:"Erde mit Luft: einer achtet auf Details, der andere auf Ideen. Wenn ihr euch versteht, werden Pläne klug und tatsächlich gebaut.",
+l:"Luft bringt das Neue, Erde die Stabilität. Die Gefahr ist, dass Luft sich schwer fühlt und Erde keine Verbindlichkeit spürt.",
+w:"Erde hält es zusammen, Luft öffnet Türen. Reibung entsteht bei Terminen, also setzt klare Regeln.",
+t:"Sei konkret: Daten, Zahlen, Schritte. Luft nimmt eine Idee an, wenn sie klar ist, und Erde entspannt sich mit einem Plan."},
+ew:{c:"Erde mit Wasser: Sicherheit und Tiefe. Erde gibt festen Boden und Wasser lässt wachsen, eine der reifsten Mischungen.",
+l:"Zärtlichkeit und Verbindlichkeit. Wasser fühlt und Erde stabilisiert, aber Erde muss sprechen, damit Wasser nicht müde vom Raten wird.",
+w:"Ruhige, wirksame Zusammenarbeit, besonders bei allem, was Geduld braucht. Gefühlsentscheidungen gehören offen besprochen.",
+t:"Sag, was du fühlst, in Worten, nicht in Signalen. Wasser liest Signale, hört sie aber lieber auch."},
+aa:{c:"Luft mit Luft: ein Gespräch, das nie endet, Ideen und viele Menschen um euch. Beide lieben Freiheit und Lachen.",
+l:"Freundschaft zuerst, und Leichtigkeit. Die Herausforderung ist, dass tiefe Gefühle im Hintergrund bleiben, also muss einer diese Tür öffnen.",
+w:"Schnelles Denken und hohe Flexibilität. Die Gefahr ist viel Gerede und wenig Umsetzung, also setzt Fristen.",
+t:"Stell ab und zu eine direkte Frage zu Gefühlen. Luft antwortet ehrlich, wenn kein Druck da ist."},
+aw:{c:"Luft mit Wasser: ein Kopf, der analysiert, und ein Herz, das fühlt. Ihr versteht euch schnell, aber verletzt euch an verschiedenen Dingen.",
+l:"Seltsame Anziehung, lange Gespräche, hohe Empfindlichkeit. Luft muss beruhigen, und Wasser muss aufhören, jedes Wort zu deuten.",
+w:"Wasser liest Menschen und Luft bringt die Botschaft. Entscheidungen brauchen Balance aus Gefühl und Logik.",
+t:"Frag dich vor der Antwort: Hat die Person gemeint, was ich gehört habe? Die Hälfte aller Probleme endet mit dieser Frage."},
+ww:{c:"Wasser mit Wasser: Verstehen ohne Worte und echte Tiefe. Beide fühlen den Raum, was Segen und Falle zugleich ist.",
+l:"Emotional tief, aber ihr könnt in derselben Welle untergehen. Einer muss der Anker sein.",
+w:"Ihr arbeitet mit starker Intuition, aber Entscheidungen brauchen jemand Realistischen, sonst steuern Gefühle weiter.",
+t:"Einigt euch: keine große Entscheidung nach Mitternacht. Nachts werden Gefühle größer."}},
+deal:{
+aries:"Sei schnell und klar, und beginne mit der Handlung, nicht mit der Einleitung. Wenn sie das Gefühl haben, du willst sie steuern, machen sie zu.",
+taurus:"Hetze sie nicht und dränge nicht bei der Zeit. Gib einen greifbaren Grund und eine lange Sicht, dann kommen sie zurück.",
+gemini:"Sprich mit interessanten Details und frag nach ihrer Meinung. Langeweile ist der Feind, also halte es leicht und abwechslungsreich.",
+cancer:"Beruhige mit Worten und Ton, bevor du etwas verlangst. Wenn sie sich sicher fühlen, geben sie von Herzen, ohne dass du bittest.",
+leo:"Anerkenne sie vor anderen und lass ihnen das letzte Wort in Stil. Öffentlicher Respekt öffnet bei ihnen jede Tür.",
+virgo:"Sei exakt bei Zeiten und Zahlen. Wenn du etwas versprichst, bring es zu Ende, und wenn du dich irrst, gib es schnell zu, ohne Ausreden.",
+libra:"Bring sie nicht in eine Lage, in der sie allein wählen müssen. Hilf beim Abwägen und sei klar, was du willst, ohne Druck.",
+scorpio:"Lüge sie nicht an, auch nicht im Scherz. Direkte Ehrlichkeit gewinnt sie, Andeutungen schaffen Misstrauen.",
+sagittarius:"Lass sie frei und ungebunden fühlen. Biete die Idee als Option an, nicht als Befehl, und sie gehen mindestens den halben Weg mit.",
+capricorn:"Sprich über Ergebnisse und Zeit. Professionalität und Verlässlichkeit gewinnen ihr Vertrauen mehr als schöne Worte.",
+aquarius:"Gib ihnen Raum, eigen zu denken, und greife die Idee nicht frontal an. Stell eine Frage, die eine Tür öffnet, und sie antworten ehrlich.",
+pisces:"Senke den Ton und höre mehr zu, als du sprichst. Wenn sie sich verstanden fühlen, geben sie mehr Vertrauen, als du erwartest."},
+pers:{
+aries:"Jemand, der von selbst beginnt und auf niemandes Erlaubnis wartet, mit Energie ab der ersten Minute.",
+taurus:"Ruhig und beständig, und will etwas Greifbares sehen, bevor er überzeugt ist.",
+gemini:"Ein Kopf, der ständig läuft und schnell von Thema zu Thema springt.",
+cancer:"Feinfühlig und detailtreu, und braucht Beruhigung, bevor er sich öffnet.",
+leo:"Jemand, der Präsenz und Anerkennung will, mit großem Herzen, sobald er respektiert wird.",
+virgo:"Genau und aufmerksam, sieht die Details, an denen andere vorbeigehen.",
+libra:"Jemand, der Ausgleich und Fairness will, und in angespannter Stimmung unruhig wird.",
+scorpio:"Tief und langsam im Vertrauen, aber wer ihr Vertrauen hat, behält es.",
+sagittarius:"Jemand, der Freiheit und klare Worte will, ohne Geduld für Kontrolle oder Umwege.",
+capricorn:"Ernst und rechnend, mit einem starken Gefühl dafür, was Zeit wert ist.",
+aquarius:"Jemand, der eigen denkt und erst verstehen will, bevor er mit dem Strom geht.",
+pisces:"Intuitiv und feinfühlig für Menschen, und braucht einen ruhigen Raum, um sich zu zeigen."},
+pur:{
+love:["Beginne mit normalem Gespräch, nicht mit schwerem Lob. Liebe wächst bei ihr aus Sicherheit, nicht aus großen Nachrichten.",
+"Frag nach ihrem Tag und höre die ganze Antwort. Kleine wiederholte Aufmerksamkeit wirkt mehr als jede große Überraschung.",
+"Sei klar, was du willst, aber ohne Druck. Klarheit beruhigt, Druck lässt Menschen die Tür schließen.",
+"Spiele nicht mit Eifersucht. Das wirkt einmal und verbrennt danach das Vertrauen.",
+"Lass Raum. Wenn sie spürt, dass du nicht festhältst, kommt sie von selbst zurück.",
+"Sag konkret, was dir an ihr gefällt, nicht allgemein. Detail zeigt, dass du den Menschen siehst, nicht nur die Idee."],
+work:["Hab deine Zahlen bereit, bevor du sprichst. Im Termin gewinnt Klarheit mehr als Begeisterung.",
+"Beginne mit dem Ergebnis, das ihr wichtig ist, nicht mit dem, das dir wichtig ist.",
+"Stell eine kluge Frage und lass sie reden. Menschen mögen, wer ihnen Raum zum Erklären gibt.",
+"Versprich nie, was du nicht zu Ende bringst. Glaubwürdigkeit zählt bei ihr mehr als jedes Angebot.",
+"Bereite zwei Antworten auf die schwere Frage vor, nicht eine. Vorbereitung zeigt sich in der ersten Minute.",
+"Halte es kurz und klar, und benenne den nächsten Schritt, bevor das Gespräch endet."],
+gen:["Beginne leicht und sieh, wohin das Gespräch geht. Die ersten zwei Minuten geben dir den Schlüssel zur Person.",
+"Höre mehr zu, als du sprichst. Sie sagt dir selbst, wie sie behandelt werden will, wenn du zuhörst.",
+"Urteile nicht nach dem ersten Eindruck. Die meisten wirken beim zweiten Mal besser.",
+"Sei ehrlich im Rahmen der Höflichkeit. Ehrlichkeit baut Respekt schneller als Schmeichelei.",
+"Achte auf die Energie: wenn sie müde ist, halte es kurz, dann kommt sie besser zurück.",
+"Frag nach etwas, das sie liebt. Jeder Mensch hat ein Thema, das ihn schnell öffnet."]},
+avoid:["Vermeide Witze auf ihre Kosten vor anderen.","Vermeide Zeitdruck und plötzliche Entscheidungen.","Vermeide Lügen, auch kleine, sie ist da empfindlich.","Vermeide Vergleiche mit anderen.","Vermeide, ein altes Thema mitten in einem aktuellen aufzumachen.","Vermeide viel Reden ohne Zuhören."],
+open:["Bevor du mit ihr sprichst, atme einmal und wisse genau, was du willst.","Diese Analyse ist eine Hilfe im Umgang, kein Urteil über den Menschen.","Der erste Eindruck öffnet die Tür, aber die Nachsorge hält sie offen."],
+close:["Wenn das Treffen gut lief, schreib danach eine kurze Nachricht. Dieser kleine Schritt macht viel aus.","Hab Geduld: Beziehungen entstehen nicht in einem Treffen.","Vertrauen braucht Jahre und bricht in einer Minute, also passen Worte und Taten zusammen."]
+};
 /* ===== app ===== */
 const SIGNS=[
 {id:"aries",sym:"♈\uFE0E",s:[3,21],e:[4,19]},
@@ -2681,7 +3044,7 @@ const SIGNS=[
 ];
 const DATA={ar:window.AR,en:window.EN,de:window.DE};
 const ELC={fire:"#C8794E",earth:"#8FA36A",air:"#7E9AC8",water:"#5E93B0"};
-const ROUTES=["annual","monthly","weekly","daily","long","chart","dreams","nums","names","facts"];
+const ROUTES=["annual","monthly","weekly","daily","luck","long","chart","dreams","nums","names","facts","compat","person"];
 
 /* extra chart copy */
 const CHART={
@@ -2711,11 +3074,11 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null};
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
-const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang], DP=()=>window.DEEP[S.lang];
+const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang], DP=()=>window.DEEP[S.lang], CP=()=>window.COMP[S.lang];
 
 function signIndex(id){return SIGNS.findIndex(s=>s.id===id)}
 function signFromDate(m,d){
@@ -2866,9 +3229,123 @@ function deepHTML(kind,si,idx){
   return out+"</div>";
 }
 
+/* ---------- compat / luck / person ---------- */
+const ELO={ff:78,fe:58,fa:88,fw:52,ee:86,ea:60,ew:90,aa:82,aw:62,ww:84};
+function elPairKey(a,b){
+  const o={fire:"f",earth:"e",air:"a",water:"w"}, rk={f:0,e:1,a:2,w:3};
+  let x=o[T().signs[a].el]||"f", y=o[T().signs[b].el]||"f";
+  if(rk[x]>rk[y]){const t=x;x=y;y=t;}
+  return x+y;
+}
+function compatScore(a,b){
+  const base=ELO[elPairKey(a,b)]||70, off=(h(a,b,7)%9)-4;
+  return Math.max(42,Math.min(97,base+off+(a===b?2:0)));
+}
+function signOpts(sel){const D=T();return SIGNS.map(s=>`<option value="${s.id}"${s.id===sel?" selected":""}>${esc(D.signs[s.id].n)}</option>`).join("")}
+function luckRank(m){
+  const a=SIGNS.map(s=>s.id);
+  for(let i=a.length-1;i>0;i--){const j=h(a[i],m,91)%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}
+  const sc=[97,93,89,84,80,76,72,68,63,58,52,46];
+  return a.map((id,i)=>({id,p:sc[i]}));
+}
+function rkRows(list){
+  const D=T();
+  return list.map(o=>`<div class="rk"><span class="sy">${SIGNS[signIndex(o.id)].sym}</span><span class="rn">${esc(D.signs[o.id].n)}</span><span class="bar"><i style="width:${o.p}%"></i></span><span class="rp">${o.p}%</span></div>`).join("");
+}
+function renderCompat(){
+  const c=CP(), u=c.ui, D=T();
+  const A=S.cA||S.sign, B=S.cB||(S.sign==="leo"?"virgo":"leo");
+  S.cA=A; S.cB=B;
+  const score=compatScore(A,B), v=score>=80?u.verdictHi:score>=65?u.verdictMid:u.verdictLo;
+  const P=c.st[elPairKey(A,B)]||c.st.ff;
+  const sa=SIGNS[signIndex(A)], sb=SIGNS[signIndex(B)];
+  $("#compatBox").innerHTML=`<div class="card"><span class="tag">${esc(u.compat)}</span><h2>${esc(u.compatTitle)}</h2>
+  <p class="meta" style="line-height:1.9;margin-top:8px">${esc(u.compatSub)}</p>
+  <div class="form2" style="grid-template-columns:1fr 1fr;margin-top:14px">
+    <div><label class="flab">${esc(u.pickA)}</label><select id="cA">${signOpts(A)}</select></div>
+    <div><label class="flab">${esc(u.pickB)}</label><select id="cB">${signOpts(B)}</select></div>
+  </div>
+  <div class="scorebox">
+    <div><div class="sgp">${sa.sym} <span class="ssep">·</span> ${sb.sym}</div><div class="sgd">${esc(D.signs[A].n)} · ${esc(D.signs[B].n)}</div></div>
+    <div style="flex:1 1 120px;min-width:120px"><div class="sglbl">${esc(u.scoreLbl)}</div><div class="snum">${score}<span>%</span></div><div class="sverd">${esc(v)}</div></div>
+  </div>
+  ${dsecHTML(u.coreT,[P.c])}${dsecHTML(u.loveT,[P.l])}${dsecHTML(u.workT,[P.w])}${dsecHTML(u.tipT,[P.t])}
+  ${A===B?`<div class="note" style="margin-top:12px">${esc(u.sameSign)}</div>`:""}
+  <div class="note" style="margin-top:12px">${esc(u.compatNote)}</div></div>`;
+  $("#cA").addEventListener("change",e=>go({cA:e.target.value},false));
+  $("#cB").addEventListener("change",e=>go({cB:e.target.value},false));
+}
+function renderLuck(){
+  const c=CP(), u=c.ui, r=luckRank(S.mSel);
+  const chips=U().months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
+  const box=(t,list)=>`<div class="calbox" style="margin-top:14px"><h4 style="margin:0;font-size:13.5px;color:var(--gold)">${esc(t)}</h4><div class="rklist">${rkRows(list)}</div></div>`;
+  $("#luckBox").innerHTML=`<div class="card"><span class="tag">${esc(u.luck)}</span><h2>${esc(u.luckTitle)}</h2>
+  <p style="margin-top:10px">${esc(u.luckSub)}</p>
+  <div class="meta">${esc(u.luckMonth)}</div><div class="strip">${chips}</div>
+  <div class="g4">${box(u.highT,r.slice(0,3))}${box(u.midT,r.slice(3,9))}${box(u.lowT,r.slice(9))}</div>
+  <div class="note" style="margin-top:14px">${esc(u.luckNote)}</div></div>`;
+}
+function renderPerson(){
+  const c=CP(), u=c.ui, D=T();
+  const ps=S.psel||{}, ts=S.tsel||{};
+  const dsel=(id,val)=>`<select id="${id}"><option value="">${esc(U().day)}</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${+val===i+1?" selected":""}>${i+1}</option>`).join("")}</select>`;
+  const msel=(id,val)=>`<select id="${id}"><option value="">${esc(U().month)}</option>${U().months.map((m,i)=>`<option value="${i+1}"${+val===i+1?" selected":""}>${esc(m)}</option>`).join("")}</select>`;
+  const yinp=(id,val)=>`<input id="${id}" type="number" min="1930" max="2030" inputmode="numeric" placeholder="${esc(U().year)}" value="${val||""}">`;
+  const pur=S.purpose||"gen";
+  const pbtn=(k,l)=>`<button data-pur="${k}" class="${pur===k?"on":""}">${esc(l)}</button>`;
+  let out="";
+  if(S.perr) out=`<div class="note" style="margin-top:14px">${esc(u.need)}</div>`;
+  if(S.pdone&&ts.d&&ts.m){
+    const their=signFromDate(+ts.m,+ts.d), si=signIndex(their);
+    const name=(S.pname||"").trim();
+    const pIdx={love:0,work:1,gen:2}[pur];
+    const keys=["love","work","gen"], pk=keys[pIdx];
+    const open=pick(c.open,h(their,pIdx,3));
+    const how=pick(c.pur[pk],h(their,pIdx,11));
+    const avoid=pick(c.avoid,h(their,pIdx,17));
+    const close=pick(c.close,h(their,pIdx,23));
+    let youBlock="";
+    if(ps.d&&ps.m){
+      const mine=signFromDate(+ps.m,+ps.d), sc=compatScore(mine,their);
+      const v=sc>=80?u.verdictHi:sc>=65?u.verdictMid:u.verdictLo;
+      const pl=c.st[elPairKey(mine,their)]||c.st.ff;
+      youBlock=dsecHTML(u.resYou,[`${D.signs[mine].n} · ${v} — ${sc}%. ${pl.c}`]);
+    }
+    const SS=D.signs[their];
+    out=`<div class="card" style="margin-top:16px"><span class="tag">${esc(u.person)}</span>
+    <h2>${esc(u.resFor)} ${esc(name?name+" · "+SS.n:SS.n)}</h2>
+    <div class="meta" style="margin-bottom:12px">${SIGNS[si].sym} · ${esc(SS.dates)} · ${esc(U().elems[SS.el])}</div>
+    <p>${esc(open+" "+c.pers[their])}</p>
+    ${youBlock}${dsecHTML(u.resHow,[how])}${dsecHTML(u.resWin,[c.deal[their]])}${dsecHTML(u.resAvoid,[avoid])}
+    <p style="margin-top:4px">${esc(close)}</p>
+    <div class="note" style="margin-top:14px">${esc(u.resNote)}</div></div>`;
+  }
+  $("#personBox").innerHTML=`<div class="card"><span class="tag">${esc(u.person)}</span><h2>${esc(u.personTitle)}</h2>
+  <p style="margin-top:8px">${esc(u.personSub)}</p>
+  <div style="margin-top:16px"><div class="flab">${esc(u.yourDate)}</div>
+  <div class="form2" style="grid-template-columns:1fr 1fr 1fr">${dsel("pD",ps.d)}${msel("pM",ps.m)}${yinp("pY",ps.y)}</div></div>
+  <div><div class="flab">${esc(u.theirDate)}</div>
+  <div class="form2" style="grid-template-columns:1fr 1fr 1fr">${dsel("tD",ts.d)}${msel("tM",ts.m)}${yinp("tY",ts.y)}</div></div>
+  <div class="form2" style="grid-template-columns:1fr"><div><label class="flab">${esc(u.theirName)}</label><input id="pName" placeholder="${esc(u.namePh)}" value="${esc(S.pname||"")}"></div></div>
+  <div class="flab">${esc(u.purposeLbl)}</div><div class="purp">${pbtn("love",u.pLove)}${pbtn("work",u.pWork)}${pbtn("gen",u.pGen)}</div>
+  <button class="bbtn" id="pGo" style="width:100%">${esc(u.goBtn)}</button>
+  <div id="pOut">${out}</div></div>`;
+  const sync=()=>{ S.psel={d:$("#pD").value,m:$("#pM").value,y:$("#pY").value}; S.tsel={d:$("#tD").value,m:$("#tM").value,y:$("#tY").value}; };
+  ["pD","pM","pY","tD","tM","tY"].forEach(id=>$("#"+id).addEventListener("change",sync));
+  document.querySelectorAll("#personBox [data-pur]").forEach(b=>b.addEventListener("click",()=>{sync();S.purpose=b.dataset.pur;renderPerson();}));
+  const nm=$("#pName"); if(nm) nm.addEventListener("input",()=>{S.pname=nm.value;});
+  $("#pGo").addEventListener("click",()=>{
+    S.psel={d:$("#pD").value,m:$("#pM").value,y:$("#pY").value};
+    S.tsel={d:$("#tD").value,m:$("#tM").value,y:$("#tY").value};
+    const t=S.tsel;
+    if(!t.d||!t.m){ S.pdone=false; S.perr=true; } else { S.pdone=true; S.perr=false; }
+    renderPerson();
+  });
+}
+
 /* ---------- chrome ---------- */
 function renderChrome(){
-  const u=U(), D=T(), x=X();
+  const u=U(), D=T(), x=X(), cui=CP().ui;
   document.documentElement.lang=S.lang; document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
   document.body.dir=S.lang==="ar"?"rtl":"ltr";
   $("#brandSub").textContent=u.brandSub; $("#kick").textContent=u.kick;
@@ -2887,11 +3364,14 @@ function renderChrome(){
   $("#dYear").placeholder="1995";
   if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
   if(S.detected){ $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(D.signs[S.detected].n)+" "+SIGNS[signIndex(S.detected)].sym+"</b>"; }
-  const t1=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily]];
+  const t1=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["luck",cui.luck]];
   const t2=[["long",x.tabs2.long],["chart",u.tabs.chart],["dreams",x.tabs2.dreams],["nums",x.tabs2.nums],["names",x.tabs2.names],["facts",x.tabs2.facts]];
   $("#navLbl1").textContent=x.navForecast; $("#navLbl2").textContent=x.navMore;
   $("#tabs1").innerHTML=t1.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#tabs2").innerHTML=t2.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+  const t3=[["compat",cui.compat],["person",cui.person]];
+  $("#navLbl3").textContent=cui.nav3;
+  $("#tabs3").innerHTML=t3.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===S.sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
 }
 
@@ -3161,6 +3641,7 @@ function renderAll(){
   renderChrome();
   renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderLong();
   renderChart(); renderDreams(); renderNums(); renderNames(); renderFacts();
+  renderLuck(); renderCompat(); renderPerson();
   document.body.className="t-"+S.tab;
   document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="sec-"+S.tab));
   document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
