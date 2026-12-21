@@ -2802,7 +2802,7 @@ gen:["بلّش بموضوع خفيف وشوف وين بيروح الحكي. أو
 "لاحظ الطاقة: إذا كان تعبان خلّي اللقاء قصير، وبيرجع لك أحسن.",
 "اسألو سؤال عن شي بيحبو. كل شخص عندو موضوع بينفتح فيه بسرعة."]},
 avoid:["تجنّب المزح على حسابو قدام الناس.","تجنّب الضغط بالوقت أو القرارات المفاجئة.","تجنّب الكذب ولو صغير، الحساسية عندو عالية على هالشي.","تجنّب المقارنة مع حدا تاني.","تجنّب فتح موضوع قديم وقت النقاش الحالي.","تجنّب الكلام الكتير بلا ما تسمع."],
-open:["قبل ما تحكي معه، خد نفس واحد واعرف شو بدك بالضبط.","التحليل هاد دليل للتعامل، مش حكم على حدا.","أول انطباع بيفتح الباب، بس المتابعة هي يلي بتخلّيه يضل مفتوح."],
+open:["قبل ما تحكي معه، خد نفس واحد واعرف شو بدك بالضبط.","خد وقتك بالملاحظة قبل الاستنتاج: الشخص بيبان من تفاصيل صغيرة.","أول انطباع بيفتح الباب، بس المتابعة هي يلي بتخلّيه يضل مفتوح."],
 close:["إذا مشي اللقاء منيح، ابعت رسالة قصيرة بعدها — هالخطوة الصغيرة بتفرق كتير.","خلّي عندك صبر: العلاقات ما بتتبنى بلقاء واحد.","الثقة بتتاكل سنين وبتنكسر بدقيقة، فخلّي كلامك متل أفعالك."]
 };
 window.COMP=window.COMP||{};
@@ -2913,7 +2913,7 @@ gen:["Start light and see where the conversation goes. The first two minutes han
 "Read the energy: if they are tired, keep it short and they will come back better.",
 "Ask about something they love. Everyone has a topic that opens them fast."]},
 avoid:["Avoid jokes at their expense in front of others.","Avoid time pressure and sudden decisions.","Avoid lying, even small lies, they are sensitive to that.","Avoid comparing them to anyone else.","Avoid reopening an old issue in the middle of a current one.","Avoid talking a lot without listening."],
-open:["Before you speak to them, take one breath and know exactly what you want.","This reading is a guide for dealing with someone, not a verdict about them.","The first impression opens the door, but follow-up is what keeps it open."],
+open:["Before you speak to them, take one breath and know exactly what you want.","Take time to observe before concluding. People show themselves in small details.","The first impression opens the door, but follow-up is what keeps it open."],
 close:["If the meeting went well, send a short message after it. That small step changes a lot.","Be patient: relationships are not built in one meeting.","Trust takes years to build and a minute to break, so let your words match your actions."]
 };
 window.COMP=window.COMP||{};
@@ -3024,7 +3024,7 @@ gen:["Beginne leicht und sieh, wohin das Gespräch geht. Die ersten zwei Minuten
 "Achte auf die Energie: wenn sie müde ist, halte es kurz, dann kommt sie besser zurück.",
 "Frag nach etwas, das sie liebt. Jeder Mensch hat ein Thema, das ihn schnell öffnet."]},
 avoid:["Vermeide Witze auf ihre Kosten vor anderen.","Vermeide Zeitdruck und plötzliche Entscheidungen.","Vermeide Lügen, auch kleine, sie ist da empfindlich.","Vermeide Vergleiche mit anderen.","Vermeide, ein altes Thema mitten in einem aktuellen aufzumachen.","Vermeide viel Reden ohne Zuhören."],
-open:["Bevor du mit ihr sprichst, atme einmal und wisse genau, was du willst.","Diese Analyse ist eine Hilfe im Umgang, kein Urteil über den Menschen.","Der erste Eindruck öffnet die Tür, aber die Nachsorge hält sie offen."],
+open:["Bevor du mit ihr sprichst, atme einmal und wisse genau, was du willst.","Nimm dir Zeit zum Beobachten, bevor du schließt. Menschen zeigen sich in kleinen Details.","Der erste Eindruck öffnet die Tür, aber die Nachsorge hält sie offen."],
 close:["Wenn das Treffen gut lief, schreib danach eine kurze Nachricht. Dieser kleine Schritt macht viel aus.","Hab Geduld: Beziehungen entstehen nicht in einem Treffen.","Vertrauen braucht Jahre und bricht in einer Minute, also passen Worte und Taten zusammen."]
 };
 /* ===== app ===== */
@@ -3302,7 +3302,9 @@ function renderPerson(){
     const keys=["love","work","gen"], pk=keys[pIdx];
     const open=pick(c.open,h(their,pIdx,3));
     const how=pick(c.pur[pk],h(their,pIdx,11));
-    const avoid=pick(c.avoid,h(their,pIdx,17));
+    const ai=h(their,pIdx,17)%c.avoid.length;
+    let aj=(ai+3)%c.avoid.length; if(aj===ai) aj=(ai+4)%c.avoid.length;
+    const avoid=c.avoid[ai]+" "+c.avoid[aj];
     const close=pick(c.close,h(their,pIdx,23));
     let youBlock="";
     if(ps.d&&ps.m){
