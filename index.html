@@ -745,7 +745,8 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-let lang="ar", sign="aries", tab="annual", mSel=null, dSel=1;
+let lang="ar", sign="aries", tab="annual", mSel=null, dSel=1, detected=null;
+let dVals=[null,null,null];
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[lang], U=()=>DATA[lang].ui;
@@ -797,9 +798,12 @@ function renderChrome(){
   document.title="Elias Spirit | "+u.h1;
   // day / month selects
   const dSelEl=$("#dDay"), mSelEl=$("#dMonth");
+  const keep=[dSelEl.value,mSelEl.value,$("#dYear").value];
   dSelEl.innerHTML="<option value=''>"+u.day+"</option>"+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
   mSelEl.innerHTML="<option value=''>"+u.month+"</option>"+u.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
-  $("#dYear").placeholder=lang==="de"?"1995":lang==="en"?"1995":"1995";
+  $("#dYear").placeholder="1995";
+  if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
+  if(detected){ const u2=U(); $("#dRes").innerHTML=esc(u2.yourSign)+": <b>"+esc(D.signs[detected].n)+" "+SIGNS[signIndex(detected)].sym+"</b>"; }
   // tabs
   const tabs=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["chart",u.tabs.chart]];
   $("#tabs").innerHTML=tabs.map(([k,l])=>`<button class="tb${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
@@ -916,7 +920,7 @@ document.addEventListener("click",e=>{
 $("#dGo").addEventListener("click",()=>{
   const d=+$("#dDay").value, m=+$("#dMonth").value, u=U();
   if(!d||!m){ $("#dRes").innerHTML=esc(u.pickErr); return; }
-  const id=signFromDate(m,d); sign=id;
+  const id=signFromDate(m,d); sign=id; detected=id;
   $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(T().signs[id].n)+" "+SIGNS[signIndex(id)].sym+"</b>";
   renderAll();
 });
