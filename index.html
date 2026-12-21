@@ -227,6 +227,11 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 .purp button:hover{border-color:var(--gold);color:var(--cream)}
 .purp button.on{background:rgba(215,183,124,.16);border-color:var(--gold);color:var(--cream)}
 .pill{display:inline-block;font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:var(--gold);border:1px solid rgba(215,183,124,.4);border-radius:999px;padding:2px 10px;margin-inline-start:8px}
+
+/* back to main site */
+.backrow{margin:14px 0 2px}
+.backrow a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--gold);border:1px solid rgba(215,183,124,.28);border-radius:999px;padding:8px 14px;text-decoration:none;transition:.18s;background:rgba(215,183,124,.05)}
+.backrow a:hover{background:rgba(215,183,124,.14);border-color:var(--gold);color:var(--cream)}
 </style>
 </head>
 <body class="t-annual">
@@ -266,6 +271,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 </header>
 
 <main class="wrap">
+<div class="backrow" id="backRow"></div>
 <div class="signs" id="signGrid"></div>
 <nav class="navg"><div class="navlbl" id="navLbl1"></div><div class="tabs" id="tabs1"></div></nav>
 <nav class="navg"><div class="navlbl" id="navLbl2"></div><div class="tabs" id="tabs2"></div></nav>
@@ -289,6 +295,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <footer class="foot">
 <div class="wrap">
 <div id="footNote"></div>
+<div class="backrow" id="backFoot"></div>
 <a class="cta" id="waBtn" href="https://wa.me/4924141212179" target="_blank" rel="noopener">واتساب ↗</a>
 </div>
 </footer>
@@ -1947,7 +1954,8 @@ chartWheel:"خريطة البرج",
 chartWheelNote:"الدائرة بتبيّن مواقع الأبراج الاثني عشر وموقع الشمس التقريبي وقت ميلادك. الخريطة الكاملة بتحتاج ساعة ومكان الميلاد بدقة.",
 chartWheelSun:"الشمس",
 chartApprox:"تقريبي",
-backNote:"زر الرجوع بيرجّعك للقسم يلي كنت فيه قبل، وما بيطلعك من الصفحة."
+backNote:"زر الرجوع بيرجّعك للقسم يلي كنت فيه قبل، وما بيطلعك من الصفحة.",
+backHome:"العودة للموقع الرئيسي"
 },
 en:{
 langNames:{ar:"العربية",en:"English",de:"Deutsch"},
@@ -1983,7 +1991,8 @@ chartWheel:"Your chart wheel",
 chartWheelNote:"The circle shows the twelve signs and the approximate position of the Sun at your birth. A full chart needs an exact birth time and place.",
 chartWheelSun:"Sun",
 chartApprox:"approximate",
-backNote:"The back button returns you to the section you were in before, without leaving the page."
+backNote:"The back button returns you to the section you were in before, without leaving the page.",
+backHome:"Back to the main site"
 },
 de:{
 langNames:{ar:"العربية",en:"English",de:"Deutsch"},
@@ -2019,7 +2028,8 @@ chartWheel:"Dein Horoskoprad",
 chartWheelNote:"Der Kreis zeigt die zwölf Zeichen und die ungefähre Position der Sonne zu deiner Geburt. Ein vollständiges Horoskop braucht genaue Geburtszeit und Ort.",
 chartWheelSun:"Sonne",
 chartApprox:"ungefähr",
-backNote:"Die Zurück-Taste bringt dich in den vorigen Bereich zurück, ohne die Seite zu verlassen."
+backNote:"Die Zurück-Taste bringt dich in den vorigen Bereich zurück, ohne die Seite zu verlassen.",
+backHome:"Zurück zur Hauptseite"
 }
 };
 /* ===== قراءة معمّقة عربي ===== */
@@ -3355,6 +3365,9 @@ function renderChrome(){
   $("#bdayLabel").textContent=u.bdayLabel; $("#dGo").textContent=u.dGo;
   $("#footNote").innerHTML=esc(u.foot)+'<br><span style="opacity:.72">'+esc(x.backNote)+'</span>';
   $("#waBtn").textContent=u.wa+" ↗";
+  const backHTML=`<a href="https://www.eliasspirit.online">${esc(x.backHome)} ↗</a>`;
+  if($("#backRow")) $("#backRow").innerHTML=backHTML;
+  if($("#backFoot")) $("#backFoot").innerHTML=backHTML;
   document.title="Elias Spirit | "+u.h1;
   $("#langLine").textContent=x.langLine;
   $("#heroLangs").innerHTML=["ar","en","de"].map(k=>`<button class="hl${k===S.lang?" on":""}" data-lang="${k}">${esc(x.langNames[k])}</button>`).join("");
