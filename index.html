@@ -185,6 +185,22 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 .luckrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .lk{background:linear-gradient(160deg,rgba(215,183,124,.20),rgba(215,183,124,.07));border:1px solid rgba(215,183,124,.36);border-radius:10px;min-width:42px;padding:7px 10px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;color:var(--gold);line-height:1.25}
 .lk sub{display:block;font-family:Inter,system-ui,sans-serif;font-size:8.5px;letter-spacing:.6px;color:var(--mut);font-weight:400;margin-top:1px}
+
+/* luck calendar + daily hours */
+.calbox{background:rgba(215,183,124,.045);border:1px solid rgba(215,183,124,.2);border-radius:13px;padding:14px 15px;margin-top:16px}
+.calrow{margin-top:10px}
+.calrow .clbl{font-size:11.5px;color:var(--mut);margin-bottom:6px;letter-spacing:.3px}
+.calchips{display:flex;flex-wrap:wrap;gap:6px}
+.cc{border-radius:9px;padding:6px 10px;font-size:12px;line-height:1.4;border:1px solid rgba(215,183,124,.18);background:#0B0F16;color:#CFC6B4}
+.cc.hi{background:linear-gradient(160deg,rgba(215,183,124,.22),rgba(215,183,124,.07));border-color:rgba(215,183,124,.45);color:var(--cream);font-weight:600}
+.cc.lo{opacity:.72;border-style:dashed}
+.hrlist{margin-top:10px}
+.hr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(215,183,124,.14)}
+.hr:last-child{border-bottom:0}
+.hr .tm{flex:0 0 auto;font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:var(--gold);letter-spacing:.4px;min-width:96px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.hr .lbl{font-size:12.5px;color:#CFC6B4;line-height:1.6;flex:1 1 auto;min-width:0}
+.hr .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+@media(max-width:430px){.hr .tm{min-width:84px;font-size:13px}}
 </style>
 </head>
 <body class="t-annual">
@@ -1994,6 +2010,23 @@ clash:"نزاعات وخلافات",
 peace:"صلح وتهدئة",
 lucky:"أرقام الحظ",
 luckyNote:"أرقام بتتغيّر مع كل فترة، خدها للتسلية والتأمل مش أكثر.",
+bestMonths:"أفضل أشهر للحظ",
+worstMonths:"أشهر أقل حظاً",
+bestDay:"أفضل يوم بالشهر",
+worstDay:"يوم أقل حظاً",
+bestWeek:"أفضل أسبوع بالشهر",
+worstWeek:"أسبوع أقل حظاً",
+weeks:["الأسبوع الأول","الأسبوع الثاني","الأسبوع الثالث","الأسبوع الرابع"],
+days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+calTitle:"خريطة الحظ",
+calNote:"الخريطة هاي بتعطيك وين تركّز طاقتك ووين تهدّي، مش حكم نهائي على شي.",
+hours:"ساعات النهار",
+hCalm:"راحة ومزاج منيح",
+hJoy:"فرح وطاقة",
+hMixed:"مزاج مخربط",
+hUpset:"زعل وتوتر",
+hThink:"وقت التفكير الحذر",
+hoursNote:"الساعات بتتبدّل كل يوم، فخدها كإشارة للتنظيم مش أكثر.",
 deepNote:"تحت في قراءة مفصّلة على أربع نواحي من حياتك، مع تحذيرات وخطوات عملية ونظرة على النزاعات والصلح.",
 },
 life:{
@@ -2201,6 +2234,23 @@ clash:"Conflicts and disputes",
 peace:"Peace and calming things down",
 lucky:"Lucky numbers",
 luckyNote:"Numbers shift with every period. Take them for fun and reflection, nothing more.",
+bestMonths:"Luckiest months",
+worstMonths:"Least lucky months",
+bestDay:"Best day of the month",
+worstDay:"Least lucky day",
+bestWeek:"Best week of the month",
+worstWeek:"Least lucky week",
+weeks:["Week one","Week two","Week three","Week four"],
+days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+calTitle:"Luck map",
+calNote:"This map shows where to put your energy and where to slow down, it is not a final verdict.",
+hours:"Hours of the day",
+hCalm:"Calm and good mood",
+hJoy:"Joy and energy",
+hMixed:"Mixed mood",
+hUpset:"Tension and upset",
+hThink:"Time to think carefully",
+hoursNote:"The hours shift every day, so take them as a hint for organising, nothing more.",
 deepNote:"Below is a detailed reading across four sides of your life, with warnings, practical steps, and a look at conflict and peace.",
 },
 life:{
@@ -2408,6 +2458,23 @@ clash:"Konflikte und Streit",
 peace:"Versöhnung und Ruhe",
 lucky:"Glückszahlen",
 luckyNote:"Die Zahlen wechseln mit jeder Periode. Nimm sie zur Unterhaltung und zum Nachdenken, nicht mehr.",
+bestMonths:"Glücksmonate",
+worstMonths:"Wenig glückliche Monate",
+bestDay:"Bester Tag des Monats",
+worstDay:"Wenig glücklicher Tag",
+bestWeek:"Beste Woche des Monats",
+worstWeek:"Wenig glückliche Woche",
+weeks:["Erste Woche","Zweite Woche","Dritte Woche","Vierte Woche"],
+days:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],
+calTitle:"Glückskarte",
+calNote:"Diese Karte zeigt, wo du Energie einsetzt und wo du langsamer machst, kein endgültiges Urteil.",
+hours:"Stunden des Tages",
+hCalm:"Ruhe und gute Stimmung",
+hJoy:"Freude und Energie",
+hMixed:"Gemischte Stimmung",
+hUpset:"Anspannung und Ärger",
+hThink:"Zeit zum genauen Nachdenken",
+hoursNote:"Die Stunden wechseln täglich, nimm sie als Hinweis zum Ordnen, nicht mehr.",
 deepNote:"Unten findest du eine ausführliche Lesung zu vier Seiten deines Lebens, mit Warnungen, praktischen Schritten und einem Blick auf Streit und Versöhnung.",
 },
 life:{
@@ -2718,6 +2785,54 @@ function luckHTML(kind,si,idx){
   <div class="luckrow">${nums.map(n=>`<div class="lk">${n}</div>`).join("")}</div>
   <div class="meta" style="margin-top:11px;line-height:1.9">${esc(Lb.luckyNote)}</div></div>`;
 }
+function ipick(n,key,count){
+  const out=[],used=new Set(); let s=0;
+  while(out.length<count&&s<count*10){
+    const v=h(key,s,n+count*3)%n;
+    if(!used.has(v)){used.add(v);out.push(v);}
+    s++;
+  }
+  return out.sort((a,b)=>a-b);
+}
+function calHTML(kind,si,idx){
+  const d=DP(), Lb=d.lbl, u=U();
+  const seed="cal-"+kind+"-"+si+"-"+idx;
+  let rows="";
+  if(kind==="annual"){
+    const bm=ipick(12,seed+"-bm",3), wm=ipick(12,seed+"-wm",3).filter(m=>bm.indexOf(m)<0).slice(0,2);
+    rows+=`<div class="calrow"><div class="clbl">${esc(Lb.bestMonths)}</div><div class="calchips">${bm.map(m=>`<div class="cc hi">${esc(u.months[m])}</div>`).join("")}</div></div>`;
+    if(wm.length) rows+=`<div class="calrow"><div class="clbl">${esc(Lb.worstMonths)}</div><div class="calchips">${wm.map(m=>`<div class="cc lo">${esc(u.months[m])}</div>`).join("")}</div></div>`;
+  }else if(kind==="monthly"){
+    const dm=new Date(2027,idx+1,0).getDate();
+    const bd=ipick(dm,seed+"-bd",1)[0]+1;
+    let wd=ipick(dm,seed+"-wd",1)[0]+1; if(wd===bd) wd=wd%dm+1;
+    const bw=ipick(4,seed+"-bw",1)[0], wwv=ipick(4,seed+"-ww",1)[0]===bw?(bw+1)%4:ipick(4,seed+"-ww",1)[0];
+    rows+=`<div class="calrow"><div class="clbl">${esc(Lb.bestDay)}</div><div class="calchips"><div class="cc hi">${bd}</div></div></div>`;
+    rows+=`<div class="calrow"><div class="clbl">${esc(Lb.worstDay)}</div><div class="calchips"><div class="cc lo">${wd}</div></div></div>`;
+    rows+=`<div class="calrow"><div class="clbl">${esc(Lb.bestWeek)}</div><div class="calchips"><div class="cc hi">${esc(Lb.weeks[bw]||"")}</div></div></div>`;
+    if(Lb.weeks[wwv]) rows+=`<div class="calrow"><div class="clbl">${esc(Lb.worstWeek)}</div><div class="calchips"><div class="cc lo">${esc(Lb.weeks[wwv])}</div></div></div>`;
+  }
+  if(!rows) return "";
+  return `<div class="calbox"><h4 style="margin:0;font-size:13.5px;color:var(--gold)">${esc(Lb.calTitle)}</h4>${rows}
+  <div class="meta" style="margin-top:11px;line-height:1.9">${esc(Lb.calNote)}</div></div>`;
+}
+function hshuffle(arr,key){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=h(key,i,a.length)%(i+1);const t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function hoursHTML(si,idx){
+  const d=DP(), Lb=d.lbl;
+  const seed="hr-"+si+"-"+idx;
+  const slots=[["08:00","11:00"],["11:00","14:00"],["14:00","17:00"],["17:00","20:00"],["20:00","23:00"]];
+  const keys=["hCalm","hJoy","hMixed","hUpset","hThink"];
+  const colors={hCalm:"#D7B77C",hJoy:"#E6C892",hMixed:"#9C9483",hUpset:"#C8794E",hThink:"#7E9AC8"};
+  const order=hshuffle(keys.slice(),seed+"-o");
+  const rows=slots.map((sl,i)=>{const k=order[i];return `<div class="hr"><span class="dot" style="background:${colors[k]}"></span><span class="lbl">${esc(Lb[k])}</span><span class="tm">${sl[0]} – ${sl[1]}</span></div>`;}).join("");
+  return `<div class="calbox"><h4 style="margin:0;font-size:13.5px;color:var(--gold)">${esc(Lb.hours)}</h4>
+  <div class="hrlist">${rows}</div>
+  <div class="meta" style="margin-top:11px;line-height:1.9">${esc(Lb.hoursNote)}</div></div>`;
+}
 function deepHTML(kind,si,idx){
   const d=DP(), Lb=d.lbl, life=(d.life&&d.life[S.sign])||{};
   const seed=kind+"-"+si+"-"+idx;
@@ -2745,6 +2860,8 @@ function deepHTML(kind,si,idx){
     out+=dsecHTML(Lb.warn,P("warn",1))+dsecHTML(Lb.todo,P("todo",2))+dsecHTML(Lb.better,P("better",2))
         +dsecHTML(Lb.joy,P("joy",2))+dsecHTML(Lb.clash,P("clash",1))+dsecHTML(Lb.peace,P("peace",1));
   }
+  if(kind==="annual"||kind==="monthly") out+=calHTML(kind,si,idx);
+  if(kind==="daily") out+=hoursHTML(si,idx);
   out+=luckHTML(kind,si,idx);
   return out+"</div>";
 }
