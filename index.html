@@ -171,6 +171,20 @@ body[dir="ltr"] .tile h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 .yb:hover{border-color:var(--gold);color:var(--cream)}
 .yb.on{background:rgba(215,183,124,.18);border-color:var(--gold);color:var(--cream)}
 .anim{animation:fade .35s ease}
+
+/* deep reading blocks */
+.deep{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.deep .dhead{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.deep .dnote{font-size:11.5px;color:var(--mut);line-height:1.9;margin:0 0 14px}
+.dsec{margin:0 0 16px;padding:0 0 14px;border-bottom:1px dashed rgba(215,183,124,.16)}
+.dsec:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.dsec h4{margin:0 0 6px;font-size:13.5px;color:var(--gold);font-family:'Amiri',Georgia,serif;font-weight:700;letter-spacing:.2px}
+body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px;font-weight:600}
+.dsec p{margin:0;font-size:13px;line-height:2;color:#CFC6B4}
+.luckbox{background:rgba(215,183,124,.06);border:1px solid rgba(215,183,124,.22);border-radius:13px;padding:14px 15px}
+.luckrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.lk{background:linear-gradient(160deg,rgba(215,183,124,.20),rgba(215,183,124,.07));border:1px solid rgba(215,183,124,.36);border-radius:10px;min-width:42px;padding:7px 10px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-weight:600;color:var(--gold);line-height:1.25}
+.lk sub{display:block;font-family:Inter,system-ui,sans-serif;font-size:8.5px;letter-spacing:.6px;color:var(--mut);font-weight:400;margin-top:1px}
 </style>
 </head>
 <body class="t-annual">
@@ -1889,6 +1903,627 @@ chartApprox:"ungefähr",
 backNote:"Die Zurück-Taste bringt dich in den vorigen Bereich zurück, ohne die Seite zu verlassen."
 }
 };
+/* ===== قراءة معمّقة عربي ===== */
+window.DEEP = window.DEEP || {};
+window.DEEP.ar = {
+lbl:{
+life:"قراءة مفصّلة لحياتك",
+love:"الحب والعلاقات",
+work:"الشغل والمال",
+home:"البيت والعيلة",
+health:"الصحة والراحة",
+warn:"تحذيرات لازم تنتبه إلها",
+better:"كيف تحسّن وضعك",
+todo:"شو لازم تعمل",
+shift:"تغييرات ومفاجآت",
+joy:"أحداث وفرح",
+clash:"نزاعات وخلافات",
+peace:"صلح وتهدئة",
+lucky:"أرقام الحظ",
+luckyNote:"أرقام بتتغيّر مع كل فترة، خدها للتسلية والتأمل مش أكثر.",
+deepNote:"تحت في قراءة مفصّلة على أربع نواحي من حياتك، مع تحذيرات وخطوات عملية ونظرة على النزاعات والصلح.",
+},
+life:{
+aries:{
+love:"بالحب، الحمل بيحب يكون أول واحد يبادر، وهالسنة المبادرة بتفتح إلو باب كان مسكّر. إذا كنت مرتبط، هدّي سرعة القرار وخلّي شريكك يكمّل جملتك قبل ما ترد. وإذا عازب، ما تستعجل على أول لقاء، خلّي التعارف يمشي على مهل بيطلع أصدق.",
+work:"بالشغل، طاقتك بتبلّش قبل الكل وبتخلص قبل الكل، فوزّع جهدك على النهار. فرصة مسؤولية أكبر بتجي من شخص ما كنت متوقعو، وجوابك السريع بيفرق كتير. بالمال، لا تصرف على أول اندفاع، نام ليلة وبعدها قرّر.",
+home:"بالبيت، إنت يلي بتفتح الموضوع لما حدا يسكت، وهاد شي منيح بس بدّو أسلوب. العيلة بتسمعك أكتر لما تسأل قبل ما تحكي. جوّا، إنت بحاجة لمكان تفرّغ فيه الطاقة، ولو نص ساعة مشي بتحلّ أكتر من ساعة جدال.",
+health:"بالصحة، جسمك بيرد بسرعة على الحركة، ولو إنك بتتعب بسرعة كمان. نومك أول شي لازم تحميه، لأن كل شي تاني بيوقف عليه. اشرب مي أكتر مما بتشرب، وخفّف الكافيين بعد العصر، وشوف الفرق بأسبوع.",
+},
+taurus:{
+love:"بالحب، الثور بيحب بثبات وما بيحب المفاجآت، وهالسنة الثبات هو قوته. إذا كنت مرتبط، العلاقة بتتحسّن لما تحكي مشاعرك بالكلام مش بس بالأفعال. وإذا عازب، القريب منك أكتر من صديق بدّو إشارة واضحة منك، وما رح يفهم التلميح.",
+work:"بالشغل، إنت يلي بتخلّص الشغلات لآخرها، وهاد يلي بيميّزك عن غيرك. فرصة تحسين دخل بتجي من مهارة عندك ما بتعتبرها مهمة، فاعرضها. بالمال، خطط طويلة الأمد بتنجح معك أكتر من أي مخاطرة سريعة، وإنت بتعرف هالشي.",
+home:"بالبيت، إنت عمود الاستقرار، وكتير ناس بيعتمدوا عليك بلا ما يحكوا. حدا قريب منك بحاجة تسألو شو بدّو مش شو لازم يعمل. جوّا، التغيير البطيء يلي عم تعملو بحياتك بدّو وقت، وما في داعي تستعجل النتيجة.",
+health:"بالصحة، جسمك بيحب الروتين، وهاد سلاحك. أكلك المنتظم ونومك المنتظم بيعملوا أكتر من أي حمية قاسية. خفّف السكر شوي كل أسبوع، وامشِ نص ساعة، وراقب رقبتك وكتافك من الجلوس الطويل.",
+},
+gemini:{
+love:"بالحب، الجوزاء بيحب يحكي ويعرف، وهالسنة الكلمة الصادقة بتقرّبك أكتر من أي هدية. إذا كنت مرتبط، خصّص وقت بلا تلفون، لأن الحكي يلي بينكم بيحتاج تركيز. وإذا عازب، في شخص بيفهم نكتتك، ما تضيّع الوقت بالتردد.",
+work:"بالشغل، عقلك بيربط الأمور بسرعة، وإنت منيح بأكتر من مجال بنفس الوقت. بس هالسنة التركيز على شغلة وحدة بيفرق أكتر من التنقل. بالمال، دقّق بالعقود والتفاصيل الصغيرة، لأن غلطة سطر واحد بتكلّف.",
+home:"بالبيت، إنت يلي بتحرّك الجو، وهاد نعمة بس بيتعبك. حدا من العيلة بحاجة تسمعو بلا ما تجاوب بسرعة. جوّا، عقلك ما بيسكت، فخلّي عندك دفتر تكتب فيه قبل ما تنام، وبتنام أسرع.",
+health:"بالصحة، طاقتك بتتوزّع على كتير أشياء، فجسمك بيطلب تنفّس. تنفّس عميق خمس دقايق بيحسّن نومك. راقب عيونك من الشاشة، وخد فترات قصيرة كل ساعة، وشرب المي قبل ما تعطش.",
+},
+cancer:{
+love:"بالحب، السرطان بيحب بعمق وبيتذكّر كل تفصيل، وهالسنة العمق هو قوته. إذا كنت مرتبط، ما تخبّي يلي بقلبك وتستنى يفهمو، قول. وإذا عازب، إنت بحاجة شخص بيحسّسك بالأمان مش بس يعجبك، فاختار بعقلك كمان.",
+work:"بالشغل، إنت بتشتغل من القلب، وهاد بيخلّي الناس تثق فيك. بس هالسنة لازم تحطّ حدود واضحة، لأن الطيبة الزايدة بتتحوّل لضغط. بالمال، حصّن مصروفك الشهري بمبلغ صغير للطوارئ، وبتحسّ براحة.",
+home:"بالبيت، إنت المركز يلي بيرجعوا إلو الناس، وهاد بيعطيك معنى بس بياخد منك. حدا من العيلة بحاجة مصالحة وما بيعرف يبلّش. جوّا، ذاكرتك مليانة، وخلّي منها الحلو، والباقي سامحو، مش لغيرك، إلك.",
+health:"بالصحة، معدتك بتحكي عن مشاعرك قبل ما تحكي إنت. الأكل الهارد والقلق بيمشوا مع بعض عندك. خفّف العشا، وخلّي نومك بوقت ثابت، وشوف كيف بيرتاح مزاجك معو.",
+},
+leo:{
+love:"بالحب، الأسد بيحب بكرم وبيطلب احترام، وهالسنة الكرم بيصفّي علاقاتك. إذا كنت مرتبط، المدح الصادق بيبني أكتر من النقد، جربو. وإذا عازب، إنت بتلفّ النظر، بس اختار يلي بيشوفك مش بس بيتفرّج عليك.",
+work:"بالشغل، إنت منيح بالقيادة لما يكون في هدف واضح، وهالسنة في هدف بيستنّاك. خد المسؤولية بس خلّي حدا يشاركك التنفيذ. بالمال، لا تصرف لتبيّن، صرف على شي بيرفع مستواك الحقيقي مش صورتك.",
+home:"بالبيت، إنت بتحب الجو يلي إنت بتعمّرو، وهاد بيخلّي البيت دافي. بس حدا من العيلة بدّو مساحة يقرّر فيها لحالو. جوّا، إنت بحاجة تعترف بشي تعبان فيه بدل ما تكمّل، والاعتراف هيدا قوة.",
+health:"بالصحة، قلبك وظهورك بيدفعوا ثمن الضغط، فخدها بجدّية. المشي اليومي بينفعك أكتر من التمارين العنيفة المتقطّعة. راقب ضغطك، ونام كفايتك، ولا تعتبر الراحة كسل.",
+},
+virgo:{
+love:"بالحب، العذراء بتحب بالتفاصيل، وهاد بيخلّي حبك حقيقي بس صعب يلاحظو حدا. هالسنة قلّ حب الدقّة على شريكك وخلّيها على شغلك. وإذا عازب، ما تنتظر الشخص المثالي، لأن الكمال مش موجود والصدق موجود.",
+work:"بالشغل، دقّتك بتخلّص مشاكل غيرك ما بيشوفوها، وهاد رأس مالك. بس هالسنة لا تحمل أكتر من طاقتك، لأن الكمال بيستهلك. بالمال، ميزانية واضحة بتريحك أكتر من أي زيادة دخل مفاجئة.",
+home:"بالبيت، إنت يلي بتصلّح وبتنظّم، والناس بتتعوّد بسرعة. حدا من العيلة بحاجة كلمة تشجيع مش ملاحظة تصحيح. جوّا، خلّي عندك وقت ما بتشتغل فيه ولا بتصلّح شي، هالوقت بدّو يصير عادة.",
+health:"بالصحة، جهازك الهضمي والأعصاب بيردوا على القلق بسرعة. الأكل البسيط والمنتظم أفضل إلك من كل الأنظمة. خفّف التفكير قبل النوم، وخلّي الهوا الطلق جزء من نهارك.",
+},
+libra:{
+love:"بالحب، الميزان بيدوّر على العدل والتناغم، وهالسنة العلاقة المتوازنة بتكمّل. إذا كنت مرتبط، القرارات الصغيرة ما بتستاهل جدال، خدها وخلص. وإذا عازب، إنت بين خيارين، والسؤال هو مين فيهم بيرتاح معك بلا تصنّع.",
+work:"بالشغل، إنت منيح بالوساطة وبالاتفاق، وهالسنة هالمهارة بتفتحلك باب. بس لا توافق على كل شي لترضي الكل، حدّد أولوياتك. بالمال، الشراكات المالية بدها ورق واضح، والكلام الحلو مش كافي.",
+home:"بالبيت، إنت بتحب الهدوء وبتمنع الخلاف، وهاد منيح بس بخلّي أشياء ما تنحلّ. حدا قريب منك بحاجة تعرف رأيك الحقيقي. جوّا، إنت بحاجة قرار واحد بتاخدو لحالك بلا ما تسأل حدا، وبتشوف فرق.",
+health:"بالصحة، كليتك وجلدك بيعبّروا عن التوتر، فانتبه. المي والراحة والنوم المنتظم بيعملوا فرق كبير عندك. خفّف السهر، وخلّي الرياضة الخفيفة عادة مش حدث.",
+},
+scorpio:{
+love:"بالحب، العقرب بيحب بكل قلبه أو ما بيحب، وهالسنة الصدق بيحسم كتير. إذا كنت مرتبط، الثقة بتتبنى بالكلام المفتوح مش بالاختبارات. وإذا عازب، حدا عم يراقبك من بعيد، وإنت حاسس، فخلّي خطوة.",
+work:"بالشغل، إنت بتشوف يلي غيرك ما بيشوفو، وهاد بيخلّيك قوي بالتحقيق والتخطيط. هالسنة فرصة بتحتاج صبر مش سرعة. بالمال، لا تشارك تفاصيلك المالية مع كتير ناس، السر بحميك.",
+home:"بالبيت، إنت حامي العيلة، وهاد بيخلّي الناس تعتمد عليك بس ما تسألك. حدا من العيلة عندو شي مخبّى وبدّو يحكيه، افتحلو الباب. جوّا، الغفران صعب عندك، بس هالسنة بيعتّقك إنت قبل غيرك.",
+health:"بالصحة، جسمك بيتحمّل كتير وبعدين بيرد بقوة، فما تستهتر بالإشارات. نومك المتأخر بيأثّر على كل شي. خفّف التوتر بالحركة، وشرب المي، وخلّي عندك شخص تحكي معو بصراحة.",
+},
+sagittarius:{
+love:"بالحب، القوس بيحب الحرية وبيحب يضحك، وهالسنة الحب بيجي مع شخص بيشبهك بالروح. إذا كنت مرتبط، وعد بس يلي بتقدر تعملو، لأن الوعود الكبيرة بتتعب العلاقة. وإذا عازب، سفر أو مشوار قصير بيغيّر كتير.",
+work:"بالشغل، إنت منيح بالرؤية الكبيرة، وهالسنة في مشروع بيحتاج هالرؤية. بس التفاصيل بدها حدا يساعدك، فما تستصغر هالشي. بالمال، خطّط للمصروف الكبير قبل ما يجي، وإلا بياخدك عاطل.",
+home:"بالبيت، إنت بتحب الجو المرح، والناس بتنجذب إلك. بس حدا من العيلة بحاجة وجودك مش بس حضورك. جوّا، إنت بحاجة تعرف وين بترتاح، وهالسنة الجواب أقرب مما بتتوقع.",
+health:"بالصحة، إنت بتحرّك كتير وبتهتم قليل، فجسمك بيطلب انتظام. ركّز على ركبك وظهورك من الرياضة المفاجئة. نام كفايتك، وخلّي أكلك منتظم ولو مش كثير، وبتحسّ بفرق.",
+},
+capricorn:{
+love:"بالحب، الجدي بيحب بجدّية وبيحب يثبت، وهالسنة الثبات بيبني. إذا كنت مرتبط، العلاقة بدها وقت مش بس مسؤولية، فخد وقت. وإذا عازب، إنت بتحب شخص بيحترم طموحك، وما تخبّي هالشي عنو.",
+work:"بالشغل، صبرك بيوصلك لمكان ما بيوصلو المستعجلين، وهالسنة حصاد تعب قديم. خد التقدير يلي بيجي إلك بلا تواضع زايد. بالمال، استثمار طويل الأمد بيربح معك، والمخاطرة السريعة بتتعبك.",
+home:"بالبيت، إنت يلي بتحمل المسؤولية بلا ما تحكي، والناس ما بتلاحظ. حدا من العيلة بحاجة تعرف إنك بحاجة شي كمان. جوّا، خلّي عندك وقت للفرح بلا سبب، هالشي مش ترف.",
+health:"بالصحة، مفاصلك وعظامك بتحكي عن الضغط يلي بتحملو. الحركة اليومية والتمدد بيفرقوا كتير. خفّف الجلوس الطويل، وخلّي نومك أولوية مش آخر شي بالنهار.",
+},
+aquarius:{
+love:"بالحب، الدلو بيحب بصداقة أول وبعدها حب، وهالسنة هالترتيب بينفعك. إذا كنت مرتبط، حدا بحاجة تحكي معو مش بس تفهمو. وإذا عازب، في شخص بيعجبك عقلك قبل شكلك، وهاد النوع بيبقى.",
+work:"بالشغل، أفكارك بتسبق وقتها، وهالسنة في حدا بيفهم فكرتك أخيراً. اعرضها بوضوح بلا تعقيد. بالمال، خطة عملية لمشروع صغير عندك بتنجح أكتر من انتظار الفرصة الكبيرة.",
+home:"بالبيت، إنت بتحب مساحتك، والناس لازم تفهم هالشي بلا زعل. حدا من العيلة بحاجة تفسير لموقفك. جوّا، إنت بحاجة تشعر إنك جزء من شي أكبر، ولو عمل تطوعي صغير بيعطيك هالشعور.",
+health:"بالصحة، جهازك العصبي بيحتاج هدوء، لأن راسك ما بيسكت. قلّل الشاشة قبل النوم، وخلّي المشي عادة. شرب المي والهوا الطلق بيعملوا فرق أكبر مما بتتوقع.",
+},
+pisces:{
+love:"بالحب، الحوت بيحب بحساسية عالية وبيعطي كتير، وهالسنة لازم تستقبل كمان. إذا كنت مرتبط، قول شو بدك مش بس شو بتعطي. وإذا عازب، إنت بتحلم بشخص، والسؤال إذا هالشخص موجود بالواقع ولا بصورة عندك.",
+work:"بالشغل، حسّك الفني وحدسك بيميّزوك، وهالسنة في مجال بيحتاج هالموهبة. بس محتاج خطة واضحة لتوصل. بالمال، سجّل مصروفك لأسبوع وبعدها بتفهم وين بيروح، والفرق بيفاجئك.",
+home:"بالبيت، إنت بتحسّ الجو قبل ما ينحكى، وهاد نعمة بس بيتعبك. حدا من العيلة بحاجة تحضنو بلا كلام. جوّا، إنت بحاجة حدود بينك وبين هموم الناس، والحدود مش قسوة.",
+health:"بالصحة، نومك ومزاجك مرتبطين مباشرة، فأول شي حمي نومك. الموسيقى والهدوء بيعملوا أكتر من كتير أدوية. خفّف السهر، واشرب مي، وخلّي عندك وقت بلا أخبار.",
+},
+},
+warn:[
+"لا توقّع ورقة قبل ما تقراها لآخرها، ولو حدا مستعجلك.",
+"المصروف المفاجئ بيجي هالفترة، فخلّي احتياطي صغير.",
+"لا تشارك قرارك مع ناس ما بيدفعوا ثمنو.",
+"كلمة بتقولها بعصبية بتاخد وقت طويل لتصليحها.",
+"لا تحمل مسؤولية حدا بلا ما يطلب منك.",
+"الوعود السريعة بتتعبك بعدين، خد وقتك قبل ما توعد.",
+"النوم المتأخر بيعطّل كل شي بحياتك، ما تستهتر فيه.",
+"لا تقارن حالك بحدا على السوشيال، الصورة مش الحقيقة.",
+"السيارة والمشاوير بدها انتباه هالفترة، خفّف السرعة.",
+"لا تفتح موضوع قديم بمزاج تعبان.",
+"طلب القرض أو التوقيع المالي بدّو تدقيق، لا تستعجل.",
+"الغضب بيخلّيك تحكي شي ما بتقصده، عدّ لعشرة.",
+"لا تصرف على شي إنت مش متأكد إنك بدك ياه.",
+"الصحة أولى من الشغل بأسبوع معيّن، لا تتجاوزها.",
+"الثقة بتتبنى ببطء وبتنكسر بسرعة، انتبه.",
+"لا تاخد كلام حدا على أنه قرار نهائي، اسأل.",
+],
+better:[
+"قسّم نهارك على ثلاث مهام بس، وبتخلص أكتر.",
+"خلّي عندك روتين صباحي بسيط، نهارك بيتغيّر معو.",
+"اكتب يلي مضايقك على ورق، وبتحسّ إنك خفيت.",
+"اطلب مساعدة قبل ما تتعب، مش بعدها.",
+"خصّص وقت للحركة كل يوم ولو عشر دقايق.",
+"قلّل القرارات الصغيرة، وخلّي طاقتك للكبيرة.",
+"اتعلّم تقول لا بلا شرح طويل.",
+"ابتعد عن الجدال يلي ما إلو نتيجة، وبتكسب وقت.",
+"رتّب مكان شغلك، وعقلك بيرتاح معو.",
+"اطلب تغذية راجعة من شخص بتثق فيه.",
+"خفّف متابعة الأخبار، وخلّي عندك ساعة هدوء.",
+"خطّط لمصروفك قبل الشهر ما يبلّش.",
+"انتبه لجسمك قبل ما يصرخ، النعاس إشارة.",
+"خلّي عندك شخص واحد تحكي معو بصدق.",
+],
+todo:[
+"ابعت الرسالة يلي عم تأجّلها، الجواب بيفيدك.",
+"رتّب موعد طبي أو تحليل كنت ناسيه.",
+"سوّي ميزانية الشهر على ورقة وحدة.",
+"اتصل بحدا من عيلتك ما سمعت صوتو من فترة.",
+"خلّص المهمة الصغيرة يلي عم تعطّلك نفسياً.",
+"اعتذر عن شي صغير، وبيرتاح الجو.",
+"حدّد موعد نهائي لمشروعك، ولو تقديري.",
+"اطلب زيادة أو توضيح بخصوص شغلك، بلا تردد.",
+"اعمل نسخة احتياطية من ملفاتك المهمة.",
+"زور مكان بتحبو، ولو قريب، بيفرق بمزاجك.",
+"سكّر اشتراك ما بتستخدمو، ووفّر مصروف.",
+"احجز وقت لنفسك بالأجندة، متل أي موعد.",
+"قول شكراً لحدا ساعدك، الكلمة بتفتح أبواب.",
+"ابدأ بالخطوة الأولى بمشروع مؤجّل، ولو صغيرة.",
+],
+shift:[
+"تغيير بمكان الشغل أو بطريقة العمل بيجي بوقت ما بتوقعو.",
+"شخص قديم بيرجع للتواصل وبيغيّر رأيك بشي.",
+"قرار عائلي بيتاخد قريب وبيأثّر عليك، فخلّيك حاضر.",
+"فرصة مالية بتطلع من باب جانبي مش من الباب الرئيسي.",
+"مفاجأة سارّة بتيجي من شخص كنت شايفو بعيد.",
+"خطة كنت عاملها بتتغيّر، والبديل أفضل مما كنت متوقع.",
+"خبر بوصلك بيخلّيك تعيد ترتيب أولوياتك.",
+"سفر أو مشوار قصير بيغيّر نظرتك لموضوع قديم.",
+"حدا بيطلب رأيك بقرار كبير، والجواب بيبني ثقة.",
+"تغيير بالسكن أو بالترتيب البيتي بيجيب راحة.",
+"مشروع مؤجّل بيرجع للحياة بشرط واحد: تبلّش إنت.",
+"لقاء عابر بيخلّي عندك فكرة ما كانت ببالك.",
+"ظرف بيخلّيك تأجّل شي، والتأجيل بمصلحتك.",
+"شي عم تحاول تخبّيه بيطلع للنور، وبيطلع أرحم مما خفت.",
+],
+joy:[
+"خبر حلو بيوصلك من العيلة وبيفرح البيت.",
+"مناسبة صغيرة بتجمع ناس بتحبهم، روح عليها.",
+"نجاح بسيط بشغلك بينتبه إلو حدا مهم.",
+"مصالحة بتصير وبتخفّف عنك حمل قديم.",
+"مبلغ بيوصلك بوقتو وبيحلّ ضيقة.",
+"شخص بيعبّرلك عن احترامو إلك بصراحة.",
+"فرح بيجي من ولد أو شخص صغير بالعيلة.",
+"مشروع بتحبو بيبلّش يعطي نتيجة أولى.",
+"رحلة أو عطلة صغيرة بتعيدلك طاقتك.",
+"صداقة قديمة بترجع بنفس الدفء.",
+"حدا بيشكرك على شي عملتو من زمان.",
+"بوادر حب أو اهتمام بتوصل من شخص بتنتظرو.",
+"قرار بيتي بيرتّب أمور كتير، وبتفرح فيه.",
+"إنجاز شخصي بتحقّقو ولو حدا ما شافو.",
+],
+clash:[
+"خلاف على تفاصيل صغيرة بيكبر إذا ما انحكى بصراحة.",
+"سوء فهم بالرسائل بيعمل مشكلة، والأفضل تحكي صوت.",
+"حدا بيعصّب بسرعة هالفترة، لا ترد بنفس النبرة.",
+"نزاع على تقسيم مسؤوليات أو مصاريف بدّو وضوح.",
+"كلمة من شخص قريب بتوجعك، خد وقت قبل الجواب.",
+"خلاف بالشغل بدّو توثيق بالكتابة مش بالكلام.",
+"طرف تالت بيحكي بيناتكم، لا تصدّق كل شي.",
+"غيرة أو شك بيخلق مشكلة ما إلها أصل.",
+"موضوع قديم بيرجع للنقاش، جهّز حالك بهدوء.",
+"عصبية بالسواقة أو بالطريق، خفّف وخلّيك بعيد.",
+"خلاف عائلي بدّو حكيم، وإنت ممكن تكون هو.",
+"حدا بيحاول يفرض رأيو، وضح حدودك بلا صراخ.",
+"اتهام بيوصلك وهو غلط، جاوب بالوقائع مش بالغضب.",
+"نزاع مالي صغير بيكبر إذا ما انحسب بدقّة.",
+],
+peace:[
+"مبادرة صغيرة منك بتفتح باب صلح مسكّر من فترة.",
+"اعتذار بسيط بيمحي خلاف كبير، جرّب.",
+"جلسة هادية مع الشخص المعني بتحل أكتر من مئة رسالة.",
+"وساطة شخص محبوب بتنجح، فخلّيه يتكلّم.",
+"تنازل عن نقطة صغيرة بيكسبك علاقة كبيرة.",
+"الصمت بوقتو بيهدّي الجو، ما كل سؤال بدّو جواب.",
+"صلح مع نفسك أول، وبعدها مع الناس أسهل.",
+"اتفاق مكتوب بيريّح الطرفين أكتر من الوعود.",
+"كلمة طيبة بتبلّش مصالحة ما كنت متوقعها.",
+"سامح بلا ما تنسى، وهاد مش تناقض.",
+"لقاء بسيط على قهوة بيحلّ سوء فهم قديم.",
+"حدا بينتظر منك خطوة، وخطوتك بتغيّر كل شي.",
+],
+};
+/* ===== in-depth reading english ===== */
+window.DEEP = window.DEEP || {};
+window.DEEP.en = {
+lbl:{
+life:"A detailed reading of your life",
+love:"Love and relationships",
+work:"Work and money",
+home:"Home and family",
+health:"Health and rest",
+warn:"Warnings to watch",
+better:"How to improve your situation",
+todo:"What you should do",
+shift:"Changes and surprises",
+joy:"Events and joy",
+clash:"Conflicts and disputes",
+peace:"Peace and calming things down",
+lucky:"Lucky numbers",
+luckyNote:"Numbers shift with every period. Take them for fun and reflection, nothing more.",
+deepNote:"Below is a detailed reading across four sides of your life, with warnings, practical steps, and a look at conflict and peace.",
+},
+life:{
+aries:{
+love:"In love, Aries likes to move first, and this year that first step opens a door that was shut. If you are attached, slow the decision down and let your partner finish a sentence before you answer. If you are single, do not rush the first meeting; let it move slowly and it will feel truer.",
+work:"At work your energy starts before everyone else and runs out before everyone else, so spread it across the day. A bigger responsibility comes from someone you did not expect, and your quick answer matters. With money, do not spend on the first impulse; sleep a night, then decide.",
+home:"At home you are the one who opens the subject when everyone goes quiet, and that is good but it needs a gentler tone. Family listens to you more when you ask before you tell. Inside, you need somewhere to burn energy, and half an hour of walking solves more than an hour of argument.",
+health:"Your body answers movement quickly, though you also tire fast. Sleep is the first thing to protect, because everything else depends on it. Drink more water than you think you need, cut caffeine after the afternoon, and give it a week.",
+},
+taurus:{
+love:"In love, Taurus loves steadily and dislikes surprises, and this year that steadiness is your strength. If you are attached, the relationship improves when you say what you feel instead of only showing it. If you are single, someone close to you needs a clear sign, because hints will not land.",
+work:"At work you are the one who finishes things, and that is what sets you apart. A chance to improve your income comes from a skill you do not consider important, so offer it. With money, long plans work better for you than any fast risk, and you already know that.",
+home:"At home you are the pillar of stability, and many people lean on you without saying so. Someone close needs you to ask what they want, not what they should do. Inside, the slow change you are making needs time, so do not rush the result.",
+health:"Your body likes routine, and that is your weapon. Regular meals and regular sleep do more than any severe diet. Cut sugar a little each week, walk half an hour, and watch your neck and shoulders from long sitting.",
+},
+gemini:{
+love:"In love, Gemini loves to talk and to know, and this year an honest sentence brings you closer than any gift. If you are attached, set aside time without a phone, because the conversation between you needs focus. If you are single, someone gets your humour, so do not waste time hesitating.",
+work:"Your mind connects things fast, and you are good at more than one field at once. But this year focus on one thing beats switching. With money, read contracts and small details, because one wrong line is expensive.",
+home:"At home you set the mood, which is a gift but also tiring. Someone in the family needs to be heard without you answering immediately. Inside, your mind does not switch off, so keep a notebook before bed and you will fall asleep faster.",
+health:"Your energy spreads across many things, so your body asks for breathing. Five minutes of deep breathing improves your sleep. Watch your eyes from screens, take short breaks every hour, and drink water before you feel thirsty.",
+},
+cancer:{
+love:"In love, Cancer loves deeply and remembers every detail, and this year that depth is your strength. If you are attached, do not hide what you feel and wait for them to guess, say it. If you are single, you need someone who makes you feel safe, not only someone you like, so choose with your head too.",
+work:"At work you work from the heart, and that makes people trust you. But this year you need clear limits, because too much kindness turns into pressure. With money, protect your monthly budget with a small emergency amount and you will feel relief.",
+home:"At home you are the centre people come back to, which gives you meaning but takes from you. Someone in the family needs a reconciliation and does not know how to start. Inside, your memory is full; keep the sweet part and forgive the rest, not for them, for you.",
+health:"Your stomach speaks about your feelings before you do. Heavy food and worry travel together for you. Lighten dinner, keep a fixed bedtime, and watch how much calmer your mood becomes.",
+},
+leo:{
+love:"In love, Leo loves generously and asks for respect, and this year that generosity clears your relationships. If you are attached, honest praise builds more than criticism, try it. If you are single, you draw attention, so choose the one who sees you, not the one who only watches.",
+work:"You are good at leading when the goal is clear, and this year a clear goal is waiting. Take the responsibility but let someone share the execution. With money, do not spend to impress; spend on what truly raises your level, not your image.",
+home:"At home you like the atmosphere you create, and that makes the house warm. But someone in the family needs room to decide for themselves. Inside, you need to admit something is tiring you instead of pushing on, and that admission is strength.",
+health:"Your heart and back pay the price of stress, so take it seriously. Daily walking helps you more than intense training in bursts. Watch your blood pressure, sleep enough, and stop treating rest as laziness.",
+},
+virgo:{
+love:"In love, Virgo loves through details, which makes your love real but hard for anyone to notice. This year take the precision off your partner and put it on your work. If you are single, do not wait for the perfect person, because perfection is absent and honesty is present.",
+work:"Your precision solves problems others do not see, and that is your capital. But this year do not carry more than your capacity, because perfectionism drains. With money, a clear budget relieves you more than any sudden extra income.",
+home:"At home you fix and organise, and people get used to it fast. Someone in the family needs a word of encouragement, not a correction. Inside, keep time where you neither work nor fix anything, and let it become a habit.",
+health:"Your digestion and nerves answer stress quickly. Simple, regular food suits you better than any strict system. Quiet your thinking before sleep, and put fresh air into your day.",
+},
+libra:{
+love:"In love, Libra looks for fairness and harmony, and this year a balanced relationship continues. If you are attached, small decisions are not worth an argument, make them and move on. If you are single, you are between two options, and the question is who you relax with without pretending.",
+work:"You are good at mediating and agreeing, and this year that skill opens a door. But do not agree to everything to please everyone; set your priorities. With money, partnerships need clear paperwork, and nice words are not enough.",
+home:"At home you want calm and you prevent conflict, which is good but leaves things unresolved. Someone close needs to know your real opinion. Inside, you need one decision you make alone without asking anyone, and you will see the difference.",
+health:"Your kidneys and skin express tension, so pay attention. Water, rest and regular sleep make a big difference for you. Cut late nights and make light exercise a habit rather than an event.",
+},
+scorpio:{
+love:"In love, Scorpio loves with everything or not at all, and this year honesty settles a lot. If you are attached, trust is built by open talk, not by tests. If you are single, someone is watching you from a distance and you can feel it, so take a step.",
+work:"You see what others miss, which makes you strong at research and planning. This year an opportunity needs patience, not speed. With money, do not share your financial details with many people; privacy protects you.",
+home:"At home you protect the family, and that makes people rely on you without asking how you are. Someone in the family is holding something and wants to say it, open that door. Inside, forgiveness is hard for you, but this year it frees you before anyone else.",
+health:"Your body endures a lot and then answers hard, so do not dismiss the signals. Late sleep affects everything for you. Release tension through movement, drink water, and keep one person you speak to honestly.",
+},
+sagittarius:{
+love:"In love, Sagittarius wants freedom and laughter, and this year love arrives with someone who matches your spirit. If you are attached, promise only what you can do, because big promises tire the relationship. If you are single, a trip or a short journey changes a lot.",
+work:"You are good at the big picture, and this year a project needs exactly that. But the details need someone to help, so do not dismiss that. With money, plan the large expense before it arrives, or it will catch you.",
+home:"At home you like a fun atmosphere and people are drawn to you. But someone in the family needs your presence, not only your appearance. Inside, you need to know where you rest easy, and this year the answer is closer than you think.",
+health:"You move a lot and pay little attention, so your body asks for regularity. Watch your knees and back from sudden sport. Sleep enough, eat regularly even if simply, and you will feel the difference.",
+},
+capricorn:{
+love:"In love, Capricorn loves seriously and wants to prove it, and this year steadiness builds. If you are attached, the relationship needs time, not only responsibility, so make time. If you are single, you like someone who respects your ambition, so do not hide it from them.",
+work:"Your patience takes you where hurried people never arrive, and this year you harvest old effort. Accept the recognition that comes to you without excessive modesty. With money, long-term investing works for you, and fast risk tires you.",
+home:"At home you carry responsibility without saying so, and people do not notice. Someone in the family needs to know that you need something too. Inside, keep time for joy without a reason, that is not a luxury.",
+health:"Your joints and bones speak about the pressure you carry. Daily movement and stretching make a real difference. Cut long sitting and make sleep a priority, not the last item of the day.",
+},
+aquarius:{
+love:"In love, Aquarius starts with friendship and then love, and this year that order works for you. If you are attached, someone needs you to talk with them, not only understand them. If you are single, you like someone's mind before their looks, and that kind stays.",
+work:"Your ideas run ahead of their time, and this year someone finally understands your idea. Present it clearly without complicating it. With money, a practical plan for a small project of yours works better than waiting for the big chance.",
+home:"At home you need your space, and people have to understand that without offence. Someone in the family needs an explanation of your position. Inside, you need to feel part of something larger, and even small volunteering gives you that.",
+health:"Your nervous system needs quiet, because your head does not switch off. Reduce screens before bed and make walking a habit. Water and fresh air do more than you expect.",
+},
+pisces:{
+love:"In love, Pisces loves with high sensitivity and gives a lot, and this year you have to receive too. If you are attached, say what you need, not only what you give. If you are single, you dream of someone, and the question is whether they exist or only the picture you made.",
+work:"Your artistic sense and intuition set you apart, and this year a field needs that gift. But it needs a clear plan to arrive. With money, log your spending for a week and you will understand where it goes, and the difference will surprise you.",
+home:"At home you feel the mood before it is spoken, which is a gift but tiring. Someone in the family needs a hug without words. Inside, you need boundaries between you and other people's troubles, and boundaries are not cruelty.",
+health:"Your sleep and mood are directly linked, so protect sleep first. Music and calm do more than many remedies. Cut late nights, drink water, and keep time without news.",
+},
+},
+warn:[
+"Do not sign a paper before reading it to the end, even if someone is rushing you.",
+"A sudden expense is likely in this period, so keep a small reserve.",
+"Do not share a decision with people who will not pay its price.",
+"A word said in anger takes a long time to repair.",
+"Do not carry someone else's responsibility unless they ask you to.",
+"Quick promises tire you later, so take time before you promise.",
+"Late sleep delays everything in your life, do not dismiss it.",
+"Do not compare yourself to people online, the picture is not the truth.",
+"Cars and journeys need attention now, so slow down.",
+"Do not open an old subject in a tired mood.",
+"A loan or a financial signature needs checking, do not rush it.",
+"Anger makes you say what you do not mean, count to ten.",
+"Do not spend on something you are not sure you want.",
+"Health comes before work in one particular week, do not skip it.",
+"Trust builds slowly and breaks quickly, be careful.",
+"Do not take someone's words as a final decision, ask.",
+],
+better:[
+"Divide your day into three tasks only, and you will finish more.",
+"Keep a simple morning routine, your whole day shifts with it.",
+"Write what bothers you on paper and you will feel lighter.",
+"Ask for help before you are exhausted, not after.",
+"Make time for movement every day, even ten minutes.",
+"Reduce small decisions and save your energy for the big ones.",
+"Learn to say no without a long explanation.",
+"Step away from arguments that lead nowhere and you gain time.",
+"Tidy your workspace, and your mind settles with it.",
+"Ask for feedback from someone you trust.",
+"Reduce news intake and keep one quiet hour.",
+"Plan your spending before the month begins.",
+"Listen to your body before it shouts, sleepiness is a signal.",
+"Keep one person you speak to honestly.",
+],
+todo:[
+"Send the message you keep postponing, the answer will help you.",
+"Book the medical appointment or test you forgot.",
+"Put this month's budget on a single page.",
+"Call someone in your family whose voice you have not heard.",
+"Finish the small task that is weighing on you.",
+"Apologise for something small and the atmosphere will ease.",
+"Set a deadline for your project, even an estimated one.",
+"Ask for a raise or a clarification at work without hesitating.",
+"Make a backup of your important files.",
+"Visit a place you love, even nearby, it shifts your mood.",
+"Cancel a subscription you do not use and save money.",
+"Put time for yourself in the calendar like any appointment.",
+"Thank someone who helped you, the word opens doors.",
+"Take the first step on a postponed project, even a small one.",
+],
+shift:[
+"A change in workplace or way of working arrives when you least expect it.",
+"Someone from your past gets back in touch and changes your view of something.",
+"A family decision is taken soon and affects you, so be present.",
+"A financial opportunity appears through a side door, not the main one.",
+"A pleasant surprise comes from someone you thought was far away.",
+"A plan you made changes, and the alternative is better than expected.",
+"News reaches you and makes you reorder your priorities.",
+"A trip or short journey changes how you see an old subject.",
+"Someone asks your opinion on a big decision, and your answer builds trust.",
+"A change of home or of the arrangement at home brings relief.",
+"A postponed project comes back to life on one condition: you start.",
+"A passing meeting leaves you with an idea you did not have.",
+"Circumstances make you delay something, and the delay serves you.",
+"Something you are trying to hide comes to light, and it is gentler than you feared.",
+],
+joy:[
+"Good news arrives from your family and lifts the house.",
+"A small occasion gathers people you love, go to it.",
+"A small success at work gets noticed by someone important.",
+"A reconciliation happens and lifts an old weight off you.",
+"An amount reaches you on time and solves a squeeze.",
+"Someone tells you plainly that they respect you.",
+"Joy comes through a child or a young person in the family.",
+"A project you love starts producing its first result.",
+"A trip or short break restores your energy.",
+"An old friendship returns with the same warmth.",
+"Someone thanks you for something you did long ago.",
+"Signs of love or interest reach you from someone you were waiting for.",
+"A decision at home settles many things, and you will be glad of it.",
+"A personal achievement lands, even if nobody saw it.",
+],
+clash:[
+"An argument over small details grows if it is not spoken honestly.",
+"A misunderstanding in messages creates a problem, better to speak by voice.",
+"Someone is quick to anger now, do not answer in the same tone.",
+"A dispute over shared duties or expenses needs clarity.",
+"A word from someone close hurts, take time before answering.",
+"A conflict at work needs written records, not talk.",
+"A third person is talking between you, do not believe everything.",
+"Jealousy or doubt creates a problem with no basis.",
+"An old subject returns to the table, prepare calmly.",
+"Anger on the road, slow down and keep your distance.",
+"A family dispute needs a calm mind, and you can be that person.",
+"Someone tries to impose their view, state your limits without shouting.",
+"An accusation reaches you and it is wrong, answer with facts not anger.",
+"A small money dispute grows if it is not counted precisely.",
+],
+peace:[
+"A small initiative from you opens a door that has been shut a while.",
+"A simple apology erases a big conflict, try it.",
+"A calm session with the person involved solves more than a hundred messages.",
+"Mediation by someone well liked will work, let them speak.",
+"Giving up a small point wins you a large relationship.",
+"Silence at the right time calms the room, not every question needs an answer.",
+"Peace with yourself first, then with people it is easier.",
+"A written agreement relieves both sides more than promises.",
+"A kind word starts a reconciliation you did not expect.",
+"Forgive without forgetting, and that is not a contradiction.",
+"A simple coffee meeting solves an old misunderstanding.",
+"Someone is waiting for a step from you, and your step changes everything.",
+],
+};
+/* ===== ausführliche lesung deutsch ===== */
+window.DEEP = window.DEEP || {};
+window.DEEP.de = {
+lbl:{
+life:"Eine ausführliche Lesung deines Lebens",
+love:"Liebe und Beziehungen",
+work:"Arbeit und Geld",
+home:"Zuhause und Familie",
+health:"Gesundheit und Ruhe",
+warn:"Warnungen, auf die du achten solltest",
+better:"So verbesserst du deine Lage",
+todo:"Was du tun solltest",
+shift:"Veränderungen und Überraschungen",
+joy:"Ereignisse und Freude",
+clash:"Konflikte und Streit",
+peace:"Versöhnung und Ruhe",
+lucky:"Glückszahlen",
+luckyNote:"Die Zahlen wechseln mit jeder Periode. Nimm sie zur Unterhaltung und zum Nachdenken, nicht mehr.",
+deepNote:"Unten findest du eine ausführliche Lesung zu vier Seiten deines Lebens, mit Warnungen, praktischen Schritten und einem Blick auf Streit und Versöhnung.",
+},
+life:{
+aries:{
+love:"In der Liebe macht Widder gern den ersten Schritt, und dieses Jahr öffnet dieser Schritt eine Tür, die verschlossen war. Wenn du gebunden bist, verlangsame die Entscheidung und lass dein Gegenüber einen Satz beenden, bevor du antwortest. Wenn du allein bist, überstürze das erste Treffen nicht; lass es langsam gehen, dann wird es ehrlicher.",
+work:"Bei der Arbeit beginnt deine Energie vor allen anderen und endet vor allen anderen, also verteile sie über den Tag. Eine größere Verantwortung kommt von jemandem, den du nicht erwartet hast, und deine schnelle Antwort zählt. Beim Geld gib nichts im ersten Impuls aus; schlaf eine Nacht und entscheide dann.",
+home:"Zuhause bist du derjenige, der das Thema anspricht, wenn alle schweigen, und das ist gut, braucht aber einen ruhigeren Ton. Die Familie hört dir mehr zu, wenn du fragst, bevor du sagst. Innerlich brauchst du einen Ort für deine Energie, und eine halbe Stunde Gehen löst mehr als eine Stunde Streit.",
+health:"Dein Körper reagiert schnell auf Bewegung, du ermüdest aber auch schnell. Der Schlaf ist das Erste, was du schützen musst, denn alles andere hängt daran. Trink mehr Wasser als du denkst, reduziere Kaffee nach dem Mittag und gib dem eine Woche.",
+},
+taurus:{
+love:"In der Liebe liebt Stier beständig und mag keine Überraschungen, und dieses Jahr ist diese Beständigkeit deine Stärke. Wenn du gebunden bist, verbessert sich die Beziehung, wenn du deine Gefühle aussprichst statt sie nur zu zeigen. Wenn du allein bist, braucht jemand aus deiner Nähe ein klares Zeichen, denn Andeutungen kommen nicht an.",
+work:"Bei der Arbeit bist du derjenige, der Dinge zu Ende bringt, und das unterscheidet dich. Eine Chance auf mehr Einkommen kommt über eine Fähigkeit, die du selbst nicht wichtig findest, also biete sie an. Beim Geld funktionieren lange Pläne bei dir besser als jedes schnelle Risiko, und das weißt du bereits.",
+home:"Zuhause bist du die Säule der Stabilität, und viele lehnen sich an dich, ohne es zu sagen. Jemand Nahes braucht, dass du fragst, was er will, nicht was er soll. Innerlich braucht die langsame Veränderung, die du machst, Zeit, also überstürze das Ergebnis nicht.",
+health:"Dein Körper mag Routine, und das ist deine Waffe. Regelmäßige Mahlzeiten und regelmäßiger Schlaf bewirken mehr als jede strenge Diät. Reduziere Zucker jede Woche ein wenig, geh eine halbe Stunde, und achte auf Nacken und Schultern beim langen Sitzen.",
+},
+gemini:{
+love:"In der Liebe liebt Zwillinge zu reden und zu wissen, und dieses Jahr bringt dich ein ehrlicher Satz näher als jedes Geschenk. Wenn du gebunden bist, plane Zeit ohne Telefon, denn das Gespräch zwischen euch braucht Fokus. Wenn du allein bist, versteht jemand deinen Humor, also verschwende keine Zeit mit Zögern.",
+work:"Dein Kopf verbindet Dinge schnell, und du bist in mehr als einem Feld gleichzeitig gut. Aber dieses Jahr bringt Fokus auf eine Sache mehr als Wechsel. Beim Geld prüfe Verträge und kleine Details, denn eine falsche Zeile ist teuer.",
+home:"Zuhause bestimmst du die Stimmung, was ein Geschenk ist, aber auch anstrengt. Jemand in der Familie muss gehört werden, ohne dass du sofort antwortest. Innerlich schaltet dein Kopf nicht ab, also halte ein Notizbuch vor dem Schlafen bereit, dann schläfst du schneller ein.",
+health:"Deine Energie verteilt sich auf viele Dinge, also verlangt dein Körper nach Atem. Fünf Minuten tiefes Atmen verbessern deinen Schlaf. Achte auf deine Augen bei Bildschirmen, mach kurze Pausen jede Stunde und trink Wasser, bevor du Durst hast.",
+},
+cancer:{
+love:"In der Liebe liebt Krebs tief und erinnert jedes Detail, und dieses Jahr ist diese Tiefe deine Stärke. Wenn du gebunden bist, versteck nicht, was du fühlst, und warte nicht, dass man es errät, sag es. Wenn du allein bist, brauchst du jemanden, bei dem du dich sicher fühlst, nicht nur jemanden, der dir gefällt, also wähle auch mit dem Kopf.",
+work:"Bei der Arbeit arbeitest du aus dem Herzen, und das lässt Menschen dir vertrauen. Aber dieses Jahr brauchst du klare Grenzen, denn zu viel Freundlichkeit wird zu Druck. Beim Geld schütze dein Monatsbudget mit einem kleinen Notgroschen, dann fühlst du dich leichter.",
+home:"Zuhause bist du der Mittelpunkt, zu dem Menschen zurückkehren, das gibt dir Sinn, nimmt dir aber Kraft. Jemand in der Familie braucht eine Versöhnung und weiß nicht, wie er anfangen soll. Innerlich ist dein Gedächtnis voll; behalte das Schöne und vergib den Rest, nicht für sie, für dich.",
+health:"Dein Magen spricht über deine Gefühle, bevor du es tust. Schweres Essen und Sorgen gehen bei dir zusammen. Mach das Abendessen leichter, halte eine feste Schlafenszeit ein, und beobachte, wie viel ruhiger deine Stimmung wird.",
+},
+leo:{
+love:"In der Liebe liebt Löwe großzügig und verlangt Respekt, und dieses Jahr klärt diese Großzügigkeit deine Beziehungen. Wenn du gebunden bist, baut ehrliches Lob mehr als Kritik, probier es. Wenn du allein bist, ziehst du Aufmerksamkeit an, also wähle den, der dich sieht, nicht den, der nur zusieht.",
+work:"Du bist gut in Führung, wenn das Ziel klar ist, und dieses Jahr wartet ein klares Ziel. Nimm die Verantwortung, aber lass jemanden die Umsetzung teilen. Beim Geld gib nichts aus, um zu beeindrucken; gib für das aus, was dein Niveau wirklich hebt, nicht dein Bild.",
+home:"Zuhause magst du die Atmosphäre, die du schaffst, und das macht das Haus warm. Aber jemand in der Familie braucht Raum, um selbst zu entscheiden. Innerlich musst du zugeben, dass dich etwas ermüdet, statt weiterzuschieben, und dieses Eingeständnis ist Stärke.",
+health:"Dein Herz und dein Rücken zahlen den Preis für Stress, nimm das ernst. Tägliches Gehen hilft dir mehr als intensives Training in Schüben. Achte auf deinen Blutdruck, schlaf genug, und hör auf, Ruhe als Faulheit zu sehen.",
+},
+virgo:{
+love:"In der Liebe liebt Jungfrau durch Details, was deine Liebe echt macht, aber schwer zu bemerken. Dieses Jahr nimm die Genauigkeit von deinem Gegenüber und lege sie auf deine Arbeit. Wenn du allein bist, warte nicht auf den perfekten Menschen, denn Perfektion fehlt und Ehrlichkeit ist da.",
+work:"Deine Genauigkeit löst Probleme, die andere nicht sehen, und das ist dein Kapital. Aber dieses Jahr trage nicht mehr als deine Kapazität, denn Perfektionismus kostet Kraft. Beim Geld entlastet dich ein klares Budget mehr als jedes plötzliche Zusatzeinkommen.",
+home:"Zuhause reparierst und ordnest du, und Menschen gewöhnen sich schnell daran. Jemand in der Familie braucht ein aufmunterndes Wort, keine Korrektur. Innerlich halte Zeit frei, in der du weder arbeitest noch reparierst, und lass sie zur Gewohnheit werden.",
+health:"Deine Verdauung und deine Nerven antworten schnell auf Stress. Einfaches, regelmäßiges Essen passt besser zu dir als jedes strenge System. Beruhige dein Denken vor dem Schlafen und bring frische Luft in deinen Tag.",
+},
+libra:{
+love:"In der Liebe sucht Waage Fairness und Harmonie, und dieses Jahr hält eine ausgeglichene Beziehung. Wenn du gebunden bist, sind kleine Entscheidungen keinen Streit wert, triff sie und weiter. Wenn du allein bist, stehst du zwischen zwei Möglichkeiten, und die Frage ist, bei wem du dich ohne Verstellung entspannst.",
+work:"Du bist gut im Vermitteln und im Einigen, und dieses Jahr öffnet diese Fähigkeit eine Tür. Aber stimme nicht allem zu, um alle zufriedenzustellen; setze Prioritäten. Beim Geld brauchen Partnerschaften klare Papiere, und schöne Worte reichen nicht.",
+home:"Zuhause willst du Ruhe und verhinderst Konflikte, was gut ist, aber Dinge ungeklärt lässt. Jemand Nahes muss deine echte Meinung kennen. Innerlich brauchst du eine Entscheidung, die du allein triffst, ohne jemanden zu fragen, und du wirst den Unterschied sehen.",
+health:"Deine Nieren und deine Haut zeigen Spannung, also achte darauf. Wasser, Ruhe und regelmäßiger Schlaf machen bei dir einen großen Unterschied. Reduziere späte Nächte und mach leichte Bewegung zur Gewohnheit statt zum Ereignis.",
+},
+scorpio:{
+love:"In der Liebe liebt Skorpion mit allem oder gar nicht, und dieses Jahr klärt Ehrlichkeit viel. Wenn du gebunden bist, baut Vertrauen durch offenes Reden, nicht durch Prüfungen. Wenn du allein bist, beobachtet dich jemand aus der Ferne und du spürst es, also mach einen Schritt.",
+work:"Du siehst, was andere übersehen, das macht dich stark in Recherche und Planung. Dieses Jahr braucht eine Gelegenheit Geduld, nicht Tempo. Beim Geld teile deine finanziellen Details nicht mit vielen Menschen; Diskretion schützt dich.",
+home:"Zuhause schützt du die Familie, und das lässt Menschen sich auf dich verlassen, ohne zu fragen, wie es dir geht. Jemand in der Familie trägt etwas und möchte es sagen, öffne diese Tür. Innerlich ist Vergeben schwer für dich, aber dieses Jahr befreit es dich vor allen anderen.",
+health:"Dein Körper hält viel aus und antwortet dann heftig, also ignoriere die Signale nicht. Später Schlaf wirkt bei dir auf alles. Löse Spannung durch Bewegung, trink Wasser, und halte einen Menschen, mit dem du ehrlich sprichst.",
+},
+sagittarius:{
+love:"In der Liebe will Schütze Freiheit und Lachen, und dieses Jahr kommt die Liebe mit jemandem, der zu deinem Geist passt. Wenn du gebunden bist, versprich nur, was du halten kannst, denn große Versprechen ermüden die Beziehung. Wenn du allein bist, verändert eine Reise oder ein kurzer Ausflug viel.",
+work:"Du bist gut im großen Bild, und dieses Jahr braucht ein Projekt genau das. Aber die Details brauchen jemanden zur Hilfe, also unterschätze das nicht. Beim Geld plane die große Ausgabe, bevor sie kommt, sonst überrascht sie dich.",
+home:"Zuhause magst du eine fröhliche Atmosphäre, und Menschen fühlen sich zu dir gezogen. Aber jemand in der Familie braucht deine Anwesenheit, nicht nur dein Erscheinen. Innerlich musst du wissen, wo du zur Ruhe kommst, und dieses Jahr ist die Antwort näher als du denkst.",
+health:"Du bewegst dich viel und achtest wenig, also verlangt dein Körper Regelmäßigkeit. Achte auf Knie und Rücken bei plötzlichem Sport. Schlaf genug, iss regelmäßig, auch wenn einfach, und du wirst den Unterschied spüren.",
+},
+capricorn:{
+love:"In der Liebe liebt Steinbock ernst und will es beweisen, und dieses Jahr baut Beständigkeit. Wenn du gebunden bist, braucht die Beziehung Zeit, nicht nur Verantwortung, also nimm dir Zeit. Wenn du allein bist, magst du jemanden, der deinen Ehrgeiz respektiert, also verstecke das nicht.",
+work:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen, und dieses Jahr erntest du alte Mühe. Nimm die Anerkennung an, die zu dir kommt, ohne übermäßige Bescheidenheit. Beim Geld funktionieren langfristige Anlagen bei dir, und schnelles Risiko ermüdet dich.",
+home:"Zuhause trägst du Verantwortung, ohne es zu sagen, und Menschen merken es nicht. Jemand in der Familie muss wissen, dass auch du etwas brauchst. Innerlich halte Zeit für Freude ohne Grund, das ist kein Luxus.",
+health:"Deine Gelenke und Knochen sprechen über den Druck, den du trägst. Tägliche Bewegung und Dehnen machen einen echten Unterschied. Reduziere langes Sitzen und mach Schlaf zur Priorität, nicht zum letzten Punkt des Tages.",
+},
+aquarius:{
+love:"In der Liebe beginnt Wassermann mit Freundschaft und dann Liebe, und dieses Jahr passt diese Reihenfolge zu dir. Wenn du gebunden bist, braucht jemand, dass du mit ihm redest, nicht nur ihn verstehst. Wenn du allein bist, gefällt dir der Kopf vor dem Aussehen, und diese Art bleibt.",
+work:"Deine Ideen sind ihrer Zeit voraus, und dieses Jahr versteht endlich jemand deine Idee. Präsentiere sie klar, ohne sie zu verkomplizieren. Beim Geld funktioniert ein praktischer Plan für dein kleines Projekt besser als das Warten auf die große Chance.",
+home:"Zuhause brauchst du deinen Raum, und Menschen müssen das ohne Kränkung verstehen. Jemand in der Familie braucht eine Erklärung deiner Haltung. Innerlich musst du dich als Teil von etwas Größerem fühlen, und selbst kleines Engagement gibt dir das.",
+health:"Dein Nervensystem braucht Ruhe, denn dein Kopf schaltet nicht ab. Reduziere Bildschirme vor dem Schlafen und mach Gehen zur Gewohnheit. Wasser und frische Luft bewirken mehr als du erwartest.",
+},
+pisces:{
+love:"In der Liebe liebt Fische mit hoher Empfindlichkeit und gibt viel, und dieses Jahr musst du auch empfangen. Wenn du gebunden bist, sag, was du brauchst, nicht nur was du gibst. Wenn du allein bist, träumst du von jemandem, und die Frage ist, ob er existiert oder nur das Bild, das du gemacht hast.",
+work:"Dein künstlerisches Gespür und deine Intuition zeichnen dich aus, und dieses Jahr braucht ein Feld diese Gabe. Aber es braucht einen klaren Plan, um anzukommen. Beim Geld notiere deine Ausgaben eine Woche, dann verstehst du, wohin sie gehen, und der Unterschied überrascht dich.",
+home:"Zuhause spürst du die Stimmung, bevor sie ausgesprochen wird, was ein Geschenk ist, aber anstrengt. Jemand in der Familie braucht eine Umarmung ohne Worte. Innerlich brauchst du Grenzen zwischen dir und den Sorgen anderer, und Grenzen sind keine Härte.",
+health:"Dein Schlaf und deine Stimmung hängen direkt zusammen, also schütze zuerst den Schlaf. Musik und Ruhe bewirken mehr als viele Mittel. Reduziere späte Nächte, trink Wasser, und halte Zeit ohne Nachrichten frei.",
+},
+},
+warn:[
+"Unterschreibe kein Papier, bevor du es zu Ende gelesen hast, auch wenn jemand dich drängt.",
+"Eine plötzliche Ausgabe ist in dieser Zeit wahrscheinlich, also halte eine kleine Reserve.",
+"Teile eine Entscheidung nicht mit Menschen, die ihren Preis nicht zahlen.",
+"Ein Wort im Zorn braucht lange, um repariert zu werden.",
+"Trage keine Verantwortung für andere, wenn sie dich nicht darum bitten.",
+"Schnelle Versprechen ermüden dich später, also nimm dir Zeit, bevor du versprichst.",
+"Später Schlaf verzögert alles in deinem Leben, unterschätze das nicht.",
+"Vergleiche dich nicht mit Menschen im Netz, das Bild ist nicht die Wahrheit.",
+"Auto und Wege brauchen jetzt Aufmerksamkeit, also fahr langsamer.",
+"Fang kein altes Thema in müder Stimmung an.",
+"Ein Kredit oder eine finanzielle Unterschrift braucht Prüfung, überstürze es nicht.",
+"Wut lässt dich sagen, was du nicht meinst, zähl bis zehn.",
+"Gib nichts für etwas aus, bei dem du nicht sicher bist, dass du es willst.",
+"Gesundheit geht in einer bestimmten Woche vor Arbeit, überspringe sie nicht.",
+"Vertrauen wächst langsam und bricht schnell, sei vorsichtig.",
+"Nimm die Worte eines Menschen nicht als endgültige Entscheidung, frag nach.",
+],
+better:[
+"Teile deinen Tag in nur drei Aufgaben, dann schaffst du mehr.",
+"Halte eine einfache Morgenroutine, dein ganzer Tag verschiebt sich mit ihr.",
+"Schreib auf, was dich bedrückt, und du fühlst dich leichter.",
+"Bitte um Hilfe, bevor du erschöpft bist, nicht danach.",
+"Nimm dir jeden Tag Zeit für Bewegung, auch nur zehn Minuten.",
+"Reduziere kleine Entscheidungen und spar deine Kraft für die großen.",
+"Lerne, ohne lange Erklärung nein zu sagen.",
+"Geh aus Streitgesprächen, die nirgendwohin führen, und du gewinnst Zeit.",
+"Räum deinen Arbeitsplatz auf, und dein Kopf wird ruhiger.",
+"Bitte jemanden, dem du vertraust, um Rückmeldung.",
+"Reduziere Nachrichten und halte eine stille Stunde.",
+"Plane deine Ausgaben, bevor der Monat beginnt.",
+"Hör auf deinen Körper, bevor er schreit, Müdigkeit ist ein Signal.",
+"Halte einen Menschen, mit dem du ehrlich sprichst.",
+],
+todo:[
+"Schick die Nachricht, die du immer verschiebst, die Antwort hilft dir.",
+"Mach den Arzttermin oder die Untersuchung, die du vergessen hast.",
+"Schreib das Monatsbudget auf eine einzige Seite.",
+"Ruf jemanden aus deiner Familie an, dessen Stimme du lange nicht gehört hast.",
+"Beende die kleine Aufgabe, die dich belastet.",
+"Entschuldige dich für etwas Kleines, und die Stimmung wird leichter.",
+"Setz deinem Projekt eine Frist, auch eine geschätzte.",
+"Bitte um eine Gehaltserhöhung oder eine Klärung bei der Arbeit, ohne zu zögern.",
+"Mach eine Sicherungskopie deiner wichtigen Dateien.",
+"Besuch einen Ort, den du magst, auch in der Nähe, es verschiebt deine Stimmung.",
+"Kündige ein Abo, das du nicht nutzt, und spar Geld.",
+"Trag Zeit für dich im Kalender ein wie jeden Termin.",
+"Dank jemandem, der dir geholfen hat, das Wort öffnet Türen.",
+"Mach den ersten Schritt bei einem aufgeschobenen Projekt, auch einen kleinen.",
+],
+shift:[
+"Eine Veränderung am Arbeitsplatz oder in der Arbeitsweise kommt, wenn du sie am wenigsten erwartest.",
+"Jemand aus deiner Vergangenheit meldet sich und ändert deine Sicht auf etwas.",
+"Eine Familienentscheidung fällt bald und betrifft dich, also sei präsent.",
+"Eine finanzielle Gelegenheit erscheint durch eine Seitentür, nicht durch die Haupttür.",
+"Eine schöne Überraschung kommt von jemandem, den du weit weg glaubtest.",
+"Ein Plan, den du gemacht hast, ändert sich, und die Alternative ist besser als erwartet.",
+"Eine Nachricht erreicht dich und lässt dich deine Prioritäten neu ordnen.",
+"Eine Reise oder ein kurzer Ausflug verändert deinen Blick auf ein altes Thema.",
+"Jemand fragt deine Meinung zu einer großen Entscheidung, und deine Antwort baut Vertrauen.",
+"Ein Wechsel der Wohnung oder der Ordnung zu Hause bringt Erleichterung.",
+"Ein aufgeschobenes Projekt kehrt unter einer Bedingung zurück: du fängst an.",
+"Eine flüchtige Begegnung lässt dir eine Idee, die du nicht hattest.",
+"Umstände lassen dich etwas verschieben, und die Verschiebung nützt dir.",
+"Etwas, das du zu verbergen versuchst, kommt ans Licht, und es ist sanfter als befürchtet.",
+],
+joy:[
+"Eine gute Nachricht kommt aus der Familie und hebt das Haus.",
+"Ein kleiner Anlass bringt Menschen zusammen, die du liebst, geh hin.",
+"Ein kleiner Erfolg bei der Arbeit wird von jemandem Wichtigen bemerkt.",
+"Eine Versöhnung geschieht und nimmt dir eine alte Last.",
+"Ein Betrag erreicht dich rechtzeitig und löst eine Enge.",
+"Jemand sagt dir klar, dass er dich respektiert.",
+"Freude kommt durch ein Kind oder einen jungen Menschen in der Familie.",
+"Ein Projekt, das du liebst, zeigt sein erstes Ergebnis.",
+"Eine Reise oder kurze Pause gibt dir deine Energie zurück.",
+"Eine alte Freundschaft kehrt mit derselben Wärme zurück.",
+"Jemand dankt dir für etwas, das du vor langer Zeit getan hast.",
+"Zeichen von Liebe oder Interesse erreichen dich von jemandem, auf den du gewartet hast.",
+"Eine Entscheidung zu Hause ordnet vieles, und du wirst froh darüber sein.",
+"Ein persönlicher Erfolg landet, auch wenn ihn niemand gesehen hat.",
+],
+clash:[
+"Ein Streit über kleine Details wächst, wenn nicht ehrlich gesprochen wird.",
+"Ein Missverständnis in Nachrichten schafft ein Problem, besser du sprichst mit Stimme.",
+"Jemand ist jetzt schnell gereizt, antworte nicht im selben Ton.",
+"Ein Streit über geteilte Pflichten oder Ausgaben braucht Klarheit.",
+"Ein Wort von jemandem Nahen tut weh, nimm dir Zeit vor der Antwort.",
+"Ein Konflikt bei der Arbeit braucht schriftliche Belege, nicht Gerede.",
+"Eine dritte Person redet zwischen euch, glaub nicht alles.",
+"Eifersucht oder Zweifel schafft ein Problem ohne Grundlage.",
+"Ein altes Thema kommt auf den Tisch, bereite dich ruhig vor.",
+"Wut im Verkehr, fahr langsamer und halte Abstand.",
+"Ein Familienstreit braucht einen ruhigen Kopf, und du kannst dieser Mensch sein.",
+"Jemand versucht, seine Sicht durchzusetzen, nenne deine Grenzen ohne Schreien.",
+"Eine Anschuldigung erreicht dich und sie ist falsch, antworte mit Fakten, nicht mit Wut.",
+"Ein kleiner Geldstreit wächst, wenn nicht genau gerechnet wird.",
+],
+peace:[
+"Eine kleine Initiative von dir öffnet eine Tür, die lange verschlossen war.",
+"Eine einfache Entschuldigung löscht einen großen Konflikt, probier es.",
+"Ein ruhiges Gespräch mit der betroffenen Person löst mehr als hundert Nachrichten.",
+"Vermittlung durch einen beliebten Menschen gelingt, lass ihn sprechen.",
+"Ein kleiner Punkt, den du aufgibst, gewinnt dir eine große Beziehung.",
+"Schweigen zur richtigen Zeit beruhigt den Raum, nicht jede Frage braucht eine Antwort.",
+"Erst Frieden mit dir selbst, dann mit Menschen ist es leichter.",
+"Eine schriftliche Einigung entlastet beide Seiten mehr als Versprechen.",
+"Ein freundliches Wort beginnt eine Versöhnung, die du nicht erwartet hast.",
+"Vergib ohne zu vergessen, und das ist kein Widerspruch.",
+"Ein einfaches Treffen auf einen Kaffee löst ein altes Missverständnis.",
+"Jemand wartet auf einen Schritt von dir, und dein Schritt ändert alles.",
+],
+};
 /* ===== app ===== */
 const SIGNS=[
 {id:"aries",sym:"♈\uFE0E",s:[3,21],e:[4,19]},
@@ -1940,7 +2575,7 @@ const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,detected:null,year:20
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
-const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang];
+const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang], DP=()=>window.DEEP[S.lang];
 
 function signIndex(id){return SIGNS.findIndex(s=>s.id===id)}
 function signFromDate(m,d){
@@ -1978,6 +2613,69 @@ function adviceOf(SS){
 }
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7)}
 
+/* ---------- deep life reading + lucky numbers ---------- */
+const LIFEK=["love","work","home","health"];
+function dpick(pool,seed,n){
+  const out=[],used=new Set(); let s=0;
+  while(out.length<n&&s<n*8&&pool.length){
+    const v=h(seed,s,pool.length)%pool.length;
+    if(!used.has(v)){used.add(v);out.push(pool[v]);}
+    s++;
+  }
+  return out;
+}
+function dsecHTML(title,paras){
+  if(!paras||!paras.length||!title) return "";
+  return `<div class="dsec"><h4>${esc(title)}</h4><p>${paras.map(esc).join(" ")}</p></div>`;
+}
+function luckyFor(kind,si,idx){
+  const n={annual:7,monthly:6,weekly:5,daily:4}[kind]||4;
+  const out=[],used=new Set(); let s=0;
+  while(out.length<n&&s<60){
+    const v=h("lk-"+kind,si*1013+idx*7,s*13+3)%49+1;
+    if(!used.has(v)){used.add(v);out.push(v);}
+    s++;
+  }
+  out.sort((a,b)=>a-b);
+  return out;
+}
+function luckHTML(kind,si,idx){
+  const d=DP(), Lb=d.lbl, nums=luckyFor(kind,si,idx);
+  return `<div class="luckbox" style="margin-top:18px"><h4 style="margin:0;font-size:13.5px;color:var(--gold)">${esc(Lb.lucky)}</h4>
+  <div class="luckrow">${nums.map(n=>`<div class="lk">${n}</div>`).join("")}</div>
+  <div class="meta" style="margin-top:11px;line-height:1.9">${esc(Lb.luckyNote)}</div></div>`;
+}
+function deepHTML(kind,si,idx){
+  const d=DP(), Lb=d.lbl, life=(d.life&&d.life[S.sign])||{};
+  const seed=kind+"-"+si+"-"+idx;
+  const P=(k,n)=>dpick(d[k]||[],seed+"-"+k,n);
+  let themes=[];
+  if(kind==="annual") themes=LIFEK.slice();
+  else if(kind==="monthly") themes=dpick(LIFEK,seed+"-life",2);
+  let out='<div class="deep">';
+  const lifeParas=themes.filter(th=>life[th]);
+  if(lifeParas.length){
+    out+=`<h3 style="margin:0 0 5px;color:var(--gold);font-size:17px">${esc(Lb.life)}</h3>`;
+    if(kind==="annual") out+=`<p class="dnote" style="margin-top:4px">${esc(Lb.deepNote)}</p>`;
+    lifeParas.forEach(th=>{ out+=dsecHTML(Lb[th],[life[th]]); });
+  }
+  if(kind==="annual"){
+    out+=dsecHTML(Lb.warn,P("warn",2))+dsecHTML(Lb.better,P("better",2))+dsecHTML(Lb.todo,P("todo",2))
+        +dsecHTML(Lb.shift,P("shift",2))+dsecHTML(Lb.joy,P("joy",2))+dsecHTML(Lb.clash,P("clash",2))+dsecHTML(Lb.peace,P("peace",2));
+  }else if(kind==="monthly"){
+    out+=dsecHTML(Lb.warn,P("warn",2))+dsecHTML(Lb.todo,P("todo",2))+dsecHTML(Lb.joy,P("joy",2))
+        +dsecHTML(Lb.clash,P("clash",1))+dsecHTML(Lb.peace,P("peace",1));
+  }else if(kind==="weekly"){
+    out+=dsecHTML(Lb.shift,P("shift",2))+dsecHTML(Lb.better,P("better",2))+dsecHTML(Lb.joy,P("joy",1))
+        +dsecHTML(Lb.clash,P("clash",1))+dsecHTML(Lb.peace,P("peace",1));
+  }else{
+    out+=dsecHTML(Lb.warn,P("warn",1))+dsecHTML(Lb.todo,P("todo",2))+dsecHTML(Lb.better,P("better",2))
+        +dsecHTML(Lb.joy,P("joy",2))+dsecHTML(Lb.clash,P("clash",1))+dsecHTML(Lb.peace,P("peace",1));
+  }
+  out+=luckHTML(kind,si,idx);
+  return out+"</div>";
+}
+
 /* ---------- chrome ---------- */
 function renderChrome(){
   const u=U(), D=T(), x=X();
@@ -2011,9 +2709,10 @@ function renderChrome(){
 function renderAnnual(){
   const u=U(), D=T(), SS=D.signs[S.sign], s=SIGNS[signIndex(S.sign)];
   const title=u.annualTitle.replace("{s}",SS.n);
+  const si=signIndex(S.sign);
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
-  <p style="margin-top:14px">${esc(SS.annual)}</p><p>${esc(SS.annual2||"")}</p></div>`;
+  <p style="margin-top:14px">${esc(SS.annual)}</p><p>${esc(SS.annual2||"")}</p>${deepHTML("annual",si,0)}</div>`;
 }
 function renderMonthly(){
   const u=U(), D=T(), SS=D.signs[S.sign];
@@ -2022,7 +2721,7 @@ function renderMonthly(){
   for(let i=0;i<12;i++){const p=uniqText("month",si,i,_u); if(i===S.mSel) parts=p;}
   const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]);
   $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,S.mSel)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
 function renderWeekly(){
@@ -2032,8 +2731,8 @@ function renderWeekly(){
   const c1=uniqText("week",si,wk,_u), c2=uniqText("week",si,wk+1,_u);
   const t1=u.weekTitle.replace("{s}",SS.n), t2=u.nextWeek.replace("{s}",SS.n);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
-  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p></div>
-  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>
+  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${deepHTML("weekly",si,wk)}</div>
+  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>${luckHTML("weekly",si,wk+1)}
   <div class="meta">${esc(u.weekNote)}</div></div>`;
 }
 function renderDaily(){
@@ -2047,7 +2746,7 @@ function renderDaily(){
     for(let d=1;d<=dm;d++){ if(m<S.mSel||d<=S.dSel){ const p=uniqText("day",si,m*32+d,_u); if(m===S.mSel&&d===S.dSel) parts=p; } }}
   const title=u.dayTitle.replace("{s}",SS.n)+" · "+S.dSel+" "+u.months[S.mSel];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.mSel*32+S.dSel)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
   <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
 }
