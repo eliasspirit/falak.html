@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07090D">
 <title>Elias Spirit | الأبراج والتوقعات ٢٠٢٧</title>
-<meta name="description" content="توقعات الأبراج ٢٠٢٧: سنوية وشهرية وأسبوعية ويومية لكل برج، مع تحليل خريطة الأبراج. عربي، إنجليزي، ألماني.">
+<meta name="description" content="الأبراج والتوقعات ٢٠٢٧ بالعربي والإنجليزي والألماني: سنوية وشهرية وأسبوعية ويومية، توقعات لحد ٢٠٤٠، خريطة أبراج، تفسير أحلام، علم أرقام، معاني أسماء، ورموز وعناصر. مجاني بالكامل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -36,7 +36,8 @@ button{cursor:pointer}
 .bn{font-family:'Amiri',Georgia,serif;font-size:20px;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
 .bs{font-size:8.5px;letter-spacing:2.4px;color:var(--mut);text-transform:uppercase;display:block;margin-top:1px}
 .langs{display:flex;gap:6px;flex:0 0 auto}
-.lb{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600;letter-spacing:.5px;transition:.18s}
+.lb{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:9px;padding:6px 9px;font-size:11px;font-weight:600;letter-spacing:.2px;transition:.18s;white-space:nowrap}
+@media(max-width:430px){.lb{padding:5px 6px;font-size:9.5px}.bs{display:none}.bn{font-size:17px}.bm{width:32px;height:32px;font-size:16px}}
 .lb:hover{border-color:var(--gold);background:rgba(215,183,124,.08)}
 .lb.on{background:var(--gold);color:#0B0906;border-color:var(--gold)}
 
@@ -122,6 +123,54 @@ body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,1
 .foot a{color:var(--gold)}
 .foot a.cta{color:#0B0906}
 .cta{display:inline-block;margin-top:12px;background:var(--gold);color:#0B0906;font-weight:700;border-radius:11px;padding:11px 22px;font-size:13px}
+
+/* language visibility */
+.langline{margin:14px auto 0;max-width:680px;font-size:12px;color:#CFC6B4;line-height:1.9;letter-spacing:.2px}
+.heroLangs{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hl{background:rgba(215,183,124,.07);border:1px solid rgba(215,183,124,.28);color:var(--cream);border-radius:999px;padding:7px 15px;font-size:12px;font-weight:600;transition:.18s}
+.hl:hover{border-color:var(--gold);background:rgba(215,183,124,.16)}
+.hl.on{background:var(--gold);color:#0B0906;border-color:var(--gold)}
+.lb{display:flex;align-items:center;gap:5px}
+.lb .lgn{font-size:11.5px;font-weight:600}
+
+/* nav groups */
+.navg{margin-top:14px}
+.navlbl{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mut);margin:0 0 7px;padding:0 2px}
+@media(max-width:560px){.navlbl{font-size:9.5px;letter-spacing:1.6px}}
+
+/* section moods */
+body.t-long .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(60,90,160,.16),transparent 55%)}
+body.t-dreams .sec.on{background:radial-gradient(ellipse at 25% 0%,rgba(96,84,170,.17),transparent 58%)}
+body.t-nums .sec.on{background:radial-gradient(ellipse at 70% 0%,rgba(70,150,140,.15),transparent 58%)}
+body.t-names .sec.on{background:radial-gradient(ellipse at 40% 0%,rgba(170,110,110,.14),transparent 58%)}
+body.t-facts .sec.on{background:radial-gradient(ellipse at 55% 0%,rgba(180,150,80,.14),transparent 58%)}
+
+/* content grids */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+@media(max-width:760px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.g3,.g2{grid-template-columns:1fr}}
+.tile{background:linear-gradient(160deg,rgba(20,26,36,.96),rgba(10,14,20,.98));border:1px solid rgba(215,183,124,.18);border-radius:13px;padding:14px;transition:.2s}
+.tile:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.tile h4{margin:0 0 7px;font-size:14px;color:var(--gold);font-family:'Amiri',Georgia,serif;font-weight:700}
+body[dir="ltr"] .tile h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:16px}
+.tile p{margin:0;font-size:12.5px;line-height:1.9;color:#CFC6B4}
+.tile .kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed rgba(215,183,124,.14)}
+.tile .kv:last-child{border:0}
+.tile .kv span{color:var(--mut)}
+.tile .kv b{color:var(--cream);font-weight:600;text-align:end}
+.searchbox{display:flex;gap:9px;margin-top:16px;max-width:100%}
+.searchbox input{flex:1;min-width:0;width:100%;background:#0B0F16;border:1px solid rgba(215,183,124,.22);border-radius:10px;padding:11px 13px;font-size:13px;color:var(--cream)}
+.searchbox input:focus{outline:none;border-color:var(--gold)}
+.bignum{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;color:var(--gold);line-height:1;margin:6px 0 10px}
+.wheelWrap{display:flex;justify-content:center;margin:16px 0 6px}
+.wheelWrap svg{max-width:340px;width:100%;height:auto}
+.yearbar{display:flex;gap:6px;overflow-x:auto;flex-wrap:wrap;padding:4px 0;scrollbar-width:none}
+.yearbar::-webkit-scrollbar{display:none}
+.yb{flex:0 0 auto;background:#0B0F16;border:1px solid rgba(215,183,124,.18);border-radius:9px;padding:7px 11px;font-size:12px;color:#CFC6B4;transition:.16s}
+.yb:hover{border-color:var(--gold);color:var(--cream)}
+.yb.on{background:rgba(215,183,124,.18);border-color:var(--gold);color:var(--cream)}
+.anim{animation:fade .35s ease}
 </style>
 </head>
 <body class="t-annual">
@@ -132,9 +181,9 @@ body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,1
 <div><span class="bn" id="brandName">Elias Spirit</span><span class="bs" id="brandSub">Astrologie · Prognosen</span></div>
 </div>
 <div class="langs" id="langs">
-<button class="lb on" data-lang="ar">ع</button>
-<button class="lb" data-lang="en">EN</button>
-<button class="lb" data-lang="de">DE</button>
+<button class="lb on" data-lang="ar">العربية</button>
+<button class="lb" data-lang="en">English</button>
+<button class="lb" data-lang="de">Deutsch</button>
 </div>
 </div>
 </div>
@@ -144,6 +193,8 @@ body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,1
 <div class="kick" id="kick">Elias Spirit · 2027</div>
 <h1 id="h1">الأبراج والتوقعات ٢٠٢٧</h1>
 <p id="sub">اثنا عشر برجاً، وأربع نوافذ زمنية: سنة كاملة، شهر، أسبوع، ويوم. اختر برجك أو أدخل تاريخ ميلادك.</p>
+<div class="langline" id="langLine"></div>
+<div class="heroLangs" id="heroLangs"></div>
 <div class="rule"></div>
 <div class="bday">
 <label id="bdayLabel">اعرف برجك من تاريخ ميلادك</label>
@@ -160,13 +211,19 @@ body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,1
 
 <main class="wrap">
 <div class="signs" id="signGrid"></div>
-<div class="tabs" id="tabs"></div>
+<nav class="navg"><div class="navlbl" id="navLbl1"></div><div class="tabs" id="tabs1"></div></nav>
+<nav class="navg"><div class="navlbl" id="navLbl2"></div><div class="tabs" id="tabs2"></div></nav>
 
 <section class="sec on" id="sec-annual"><div id="annualBox"></div></section>
 <section class="sec" id="sec-monthly"><div id="monthlyBox"></div></section>
 <section class="sec" id="sec-weekly"><div id="weeklyBox"></div></section>
 <section class="sec" id="sec-daily"><div id="dailyBox"></div></section>
 <section class="sec" id="sec-chart"><div id="chartBox"></div></section>
+<section class="sec" id="sec-long"><div id="longBox"></div></section>
+<section class="sec" id="sec-dreams"><div id="dreamsBox"></div></section>
+<section class="sec" id="sec-nums"><div id="numsBox"></div></section>
+<section class="sec" id="sec-names"><div id="namesBox"></div></section>
+<section class="sec" id="sec-facts"><div id="factsBox"></div></section>
 </main>
 
 <footer class="foot">
@@ -182,12 +239,12 @@ ui:{
 brandSub:"فلك · أبراج · توقعات",
 kick:"Elias Spirit · 2027",
 h1:"الأبراج والتوقعات ٢٠٢٧",
-sub:"اثنا عشر برجاً وأربع نوافذ زمنية: سنة كاملة، شهر، أسبوع، ويوم. اختر برجك أو أدخل تاريخ ميلادك.",
+sub:"اثناشر برج وأربع نوافذ وقت: سنة كاملة، شهر، أسبوع، ويوم، وكمان تفسير أحلام وأرقام وأسماء وتوقعات لحد ٢٠٤٠. اختار برجك أو اكتب تاريخ ميلادك.",
 bdayLabel:"اعرف برجك من تاريخ ميلادك",
 dGo:"اعرف برجي",
 day:"يوم",month:"شهر",year:"سنة",
 yourSign:"برجك هو",
-pickErr:"اختَر اليوم والشهر أولاً.",
+pickErr:"اختار اليوم والشهر أول.",
 tabs:{annual:"سنوية ٢٠٢٧",monthly:"شهرية",weekly:"أسبوعية",daily:"يومية",chart:"خريطة الأبراج"},
 tagAnnual:"توقعات سنوية",tagMonthly:"توقعات شهرية",tagWeekly:"توقعات أسبوعية",tagDaily:"توقعات يومية",
 annualTitle:"توقعات {s} لسنة ٢٠٢٧",
@@ -195,17 +252,17 @@ monthTitle:"توقعات {s} لشهر {m} ٢٠٢٧",
 weekTitle:"توقعات {s} لهذا الأسبوع",
 dayTitle:"توقعات {s} اليوم",
 months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
-chooseMonth:"اختر الشهر",
-chooseDay:"اختر اليوم",
+chooseMonth:"اختار الشهر",
+chooseDay:"اختار اليوم",
 nextWeek:"الأسبوع القادم — {s}",
-weekNote:"التوقعات الأسبوعية تتجدد كل يوم أحد.",
+weekNote:"التوقعات الأسبوعية بتتجدد لحالها كل يوم تنين.",
 chartTitle:"تحليل خريطة الأبراج",
 chartIntro:"الخريطة الكاملة تُبنى من تاريخ الميلاد وساعته ومكانه. هون بتحصل على برجك الشمسي وتحليل شخصيتك بالتفصيل، مع قراءة العناصر والطباع.",
 chartBtn:"حلّل تاريخي",
 chartName:"الاسم (اختياري)",
 chartTime:"ساعة الميلاد (اختياري)",
 chartPlace:"مكان الميلاد (اختياري)",
-chartNeed:"أدخل تاريخ الميلاد أولاً.",
+chartNeed:"اكتب تاريخ الميلاد أول.",
 chartSun:"برجك الشمسي",
 chartElem:"العنصر",
 chartMod:"الطبع",
@@ -881,6 +938,957 @@ closers:[
 "Gelegenheit kommt in ordentlicher Form, also halte deinen Raum ordentlich."
 ]
 };
+window.DREAMS=window.DREAMS||{};
+window.DREAMS.ar=[
+{t:"الماء",x:"الماء في الحلم بيرتبط بالحالة العاطفية. إذا كان صافي وهادئ، فمعناها إنك صرت مرتاح من شي كان يشغلك. وإذا كان عكر أو غزير، ففي مشاعر مكبوتة بدها تطلع."},
+{t:"البحر",x:"البحر بيحكي عن المساحة الكبيرة يلي بتخاف منها وبتنجذب إلها بنفس الوقت. الوقوف على الشط معناه إنك عم تفكر بالخطوة قبل ما تدخل. والغرق معناه إنك حاسس إنك محاط بأكثر من طاقتك."},
+{t:"المطر",x:"المطر بيدل على راحة جاي بعد فترة جفاف. إذا كان خفيف، فالتغيير رح يجي بهدوء. وإذا كان عاصفة، فالتنظيف رح يكون قوي وممكن يزعجك قبل ما يريحك."},
+{t:"النار",x:"النار رمز للحماس والغضب مع بعض. إذا كانت مضبوطة ومنورة، فطاقتك جاهزة للإنتاج. وإذا كانت بتحرق، ففي غضب ما لقى طريقة يعبّر عن حالو."},
+{t:"الثلج",x:"الثلج بيعني تجميد مؤقت لمشاعر أو قرار. الشي يلي دفنته رجع يبان على السطح. والمشي على ثلج رقيق معناه إنك حاسس إن أي خطوة ممكن تكسر شي."},
+{t:"الطيران",x:"الطيران بيدل على رغبة بالتحرر من قيد. إذا كنت مرتاح وعالي، فثقتك بنفسك عالية. وإذا كنت خايف من السقوط، ففي نجاح قريب بس الخوف منّو أكبر من الخطر الحقيقي."},
+{t:"السقوط",x:"السقوط بيعكس إحساس بفقدان السيطرة على شي مهم. غالباً ما بيكون عن سقوط حقيقي، بل عن خوف من نتائج قرار معلّق. أول خطوة بتفكّ الحلم هي تحديد الشي يلي فعلاً بخوفك."},
+{t:"المطاردة",x:"إذا حدا عم يلحقك، ففي ضغط أو مسؤولية عم تهرب منها. وإذا إنت يلي عم تلحق، ففي هدف بدك توصلو بس بتخاف من الرفض. الرجوع بالحلم ومواجهة المطارد بيوقف التكرار."},
+{t:"الموت",x:"الموت بالحلم نادراً ما بيكون عن الموت. غالباً بيعني نهاية مرحلة وشعور بضرورة التغيير. إذا كان هادئ، فأنت جاهز تترك شي قديم. وإذا كان مزعج، فالتغيير عم يصير بلا إذنك."},
+{t:"المولود",x:"المولود بيدل على مشروع أو فكرة جديدة بدها رعاية. بكاء الطفل معناه إنك حاسس إن شي جديد عم يطلب منك وقت ما عندك. حمله بهدوء معناه إنك مستعد تتحمّل مسؤولية جديدة."},
+{t:"الزواج",x:"الزواج بالحلم بيعكس ارتباط أو التزام، مش بالضرورة زواج. ممكن يكون دمج بين طرفين من شخصيتك. إذا كان الحلم مريح، فأنت متصالح مع التزامك الحالي."},
+{t:"الثعبان",x:"الثعبان رمز للحكمة والخوف بنفس الوقت. إذا كان بعيد وما بيأذي، ففي معرفة بدها توصلك من مصدر ما توقعته. وإذا كان قريب، ففي شي بتتجنّب تشوفو بوضوح."},
+{t:"الكلب",x:"الكلب بيدل على الوفاء والحدود. كلب هادئ معناه صداقة ثابتة. وكلب عدواني معناه إحساس بخيانة أو إن حدا دخل مساحتك بلا استئذان."},
+{t:"القط",x:"القط بيرتبط بالاستقلالية والحدس. إذا كان قريب وودود، فأنت مرتاح مع حريتك. وإذا كان مخربش، ففي شخص بيعتمد عليك أكتر ما بدك تعطي."},
+{t:"الطير",x:"الطير بيدل على الأخبار والحرية. طير بيطير عالي معناه راحة من ضغط. وقفص فيه طير معناه موهبة محبوسة بدها تطلع. والطير الجريح معناه كلمة جرحتك."},
+{t:"السمك",x:"السمك بيدل على الوفرة والحدس. سمك حي بماء صافي معناه فرصة جاي من مكان ما حسبت. وسمك ميت معناه إنك أهملت شي كان بيجيب لك خير."},
+{t:"الشجرة",x:"الشجرة رمز الجذور والنمو. شجرة قوية معناه إن أساساتك ثابتة. وشجرة بلا ورق معناه فترة انتظار لازم تصبر عليها. وقطع الشجرة معناه قرار قاسي بخصوص شي قديم."},
+{t:"الورد",x:"الورد بيدل على المشاعر الناعمة والاعتراف. ورد متفتح معناه محبة عم تكبر بهدوء. وورد ذابل معناه إنك خايف تخسر شي غالي قبل ما تعبّر عنو."},
+{t:"الجبل",x:"الجبل بيعني هدف كبير بيتطلب صبر. إذا كنت عم تطلع، فأنت ماشي بالطريق الصح رغم التعب. وإذا كنت واقف بالأسفل، فالتأجيل منّو عجز، هو حاجة للتحضير."},
+{t:"الباب",x:"الباب بيدل على فرصة أو قرار. باب مفتوح معناه فرصة موجودة بس بدها خطوة منك. وباب مقفول معناه إنك بتحس إن الطريق مسدود، والحقيقة إن في مفتاح ما دوّرت عليه."},
+{t:"المفتاح",x:"المفتاح بيعني حل قريب منك. إذا لقيته، فالوضوح جاي. وإذا ضاع، فالمشكلة مش نقص معلومات، هي إنك ما بدك تشوف الجواب."},
+{t:"المرآة",x:"المرآة بتحكي عن صورتك قدام حالك. إذا كانت صورتك واضحة، فأنت متصالح مع يلي صرت. وإذا كانت مشوّهة، ففي فرق بين كيف بتشوف حالك وكيف الناس بتشوفك."},
+{t:"الساعة",x:"الساعة بيدل على الخوف من الوقت أو انتظار شي. إذا كانت واقفة، فأنت حاسس إن حياتك متوقفة على قرار غيرك. وإذا كانت سريعة، فالضغط يلي حاسس فيه منّو أكبر من الوقت الحقيقي."},
+{t:"الطريق",x:"الطريق بيعني مسار حياتك. طريق واسع معناه وضوح وثقة. وطريق ضيق أو ملتوٍ معناه إنك عم تشك بخطوتك الجاي. والرجوع على نفس الطريق معناه إعادة نظر صحية."},
+{t:"السيارة",x:"السيارة بترمز لتحكمك بمسار حياتك. إذا كنت عم تسوق، فالقرار بيدك. وإذا كنت راكب حداً تاني، فأنت حاسس إن غيرك عم يحدد مصيرك. والفرامل ما بتمسك معناه خوف من فقدان السيطرة."},
+{t:"الحذاء",x:"الحذاء بيدل على موقعك بالحياة وطريقة مشيك. حذاء جديد معناه بداية بثقة. وحذاء ضايق معناه إنك بمكان مش مناسب إلك. وضيعان الحذاء معناه إحساس بفقدان الاتجاه."},
+{t:"الأسنان",x:"الأسنان بالحلم بترتبط بالثقة بالنفس وبالكلام. تساقط سن معناه خوف من فقدان تأثيرك. وألم بالأسنان معناه كلمة محبوسة بدها تطلع. والتنظيف معناه رغبة بترتيب صورة نفسك."},
+{t:"الشعر",x:"الشعر بيدل على صورة الشخص قدام الناس. طول الشعر معناه رغبة بالتغير. وقصّه معناه قرار بترك شي قديم. وتساقطه معناه خوف من فقدان جاذبيتك أو تأثيرك."},
+{t:"العين",x:"العين بترمز للمراقبة والوضوح. إذا حدا عم يراقبك، فأنت حاسس إنك محكوم برأي الناس. وإذا شفت عين كبيرة، ففي حقيقة عن حالك صرت جاهز تشوفها."},
+{t:"البيت",x:"البيت بيعكس حالتك الداخلية. غرفة جديدة معناه جزء من شخصيتك ما اكتشفته بعد. وبيت مهدّم معناه إنك عم تعيد بناء شي أساسي. وبيت الضياع معناه إنك بدك تحدد مكانك الحقيقي."}
+];
+window.DREAMS=window.DREAMS||{};
+window.DREAMS.en=[
+{t:"Water",x:"Water in a dream mirrors your emotional state. Clear, calm water means you have found relief from something that was pressing on you. Muddy or rising water points to feelings you have held down too long."},
+{t:"The sea",x:"The sea speaks about a space you fear and feel drawn to at the same time. Standing on the shore means you are weighing a step before taking it. Being pulled under means you feel surrounded by more than you can carry."},
+{t:"Rain",x:"Rain suggests relief arriving after a dry stretch. Light rain means the change comes quietly. A storm means the clearing will be loud and may disturb you before it settles you."},
+{t:"Fire",x:"Fire carries both enthusiasm and anger. A controlled flame means your energy is ready to produce. A fire that burns means anger that never found a way to speak."},
+{t:"Snow",x:"Snow means feelings or a decision have been frozen for a while. What you buried is surfacing again. Walking on thin ice means you feel one step could break something."},
+{t:"Flying",x:"Flying points to a wish to be free of a limit. Flying calmly and high shows real confidence. Fear of falling mid-flight means success is close, but the fear is larger than the actual risk."},
+{t:"Falling",x:"Falling reflects a sense of losing control over something that matters. It is rarely about a real fall, and more often about fear of the result of a decision you have not made. Naming what frightens you is the first step out."},
+{t:"Being chased",x:"If someone chases you, a pressure or duty is being avoided. If you are the one chasing, a goal matters to you but fear of refusal is holding you back. Turning around in the dream to face the pursuer usually stops the repetition."},
+{t:"Death",x:"Death in a dream is rarely about death itself. It usually marks the end of a phase and a feeling that change is necessary. A calm death means you are ready to leave something old behind."},
+{t:"A newborn",x:"A newborn points to a new project or idea that needs care. A crying baby means something new is asking for time you do not feel you have. Holding it calmly means you are ready for a new responsibility."},
+{t:"Marriage",x:"Marriage in a dream reflects commitment, not necessarily a wedding. It can also be two sides of your own character joining. A comfortable dream means you are at peace with your current commitments."},
+{t:"A snake",x:"The snake carries wisdom and fear together. A distant snake that does not harm means knowledge will reach you from an unexpected source. A close snake means something you avoid seeing clearly."},
+{t:"A dog",x:"A dog speaks about loyalty and boundaries. A calm dog means a steady friendship. An aggressive dog means a sense of betrayal, or that someone entered your space uninvited."},
+{t:"A cat",x:"A cat links to independence and intuition. A friendly cat nearby means you are comfortable with your freedom. A scratching cat means someone leans on you more than you want to give."},
+{t:"A bird",x:"A bird points to news and freedom. A bird flying high means release from pressure. A bird in a cage means a talent held back. A wounded bird means a word that hurt you."},
+{t:"Fish",x:"Fish points to abundance and intuition. Live fish in clear water means an opportunity from a place you did not expect. Dead fish means you neglected something that once worked for you."},
+{t:"A tree",x:"A tree stands for roots and growth. A strong tree means your foundations are solid. A bare tree means a waiting period that needs patience. Cutting it down means a hard decision about something old."},
+{t:"Roses",x:"Roses point to tender feelings and recognition. Open roses mean affection growing quietly. Wilted roses mean fear of losing something precious before you have said what it means to you."},
+{t:"A mountain",x:"A mountain means a large goal that asks for patience. Climbing means you are on the right road despite the effort. Standing at the bottom is not weakness, it is the need to prepare."},
+{t:"A door",x:"A door points to an opportunity or a decision. An open door means the chance exists but still needs your step. A locked door means you feel blocked, though the key is often somewhere you have not looked."},
+{t:"A key",x:"A key means a solution is closer than it feels. Finding it means clarity is coming. Losing it means the problem is not missing information, it is that you do not want to see the answer yet."},
+{t:"A mirror",x:"A mirror shows your picture of yourself. A clear reflection means you are at peace with who you have become. A distorted one means a gap between how you see yourself and how others see you."},
+{t:"A clock",x:"A clock points to fear of time or to waiting. A stopped clock means your life feels paused on someone else's decision. A fast clock means the pressure you feel is bigger than the actual time."},
+{t:"A road",x:"A road means the path of your life. A wide road means clarity and confidence. A narrow or winding road means doubt about your next step. Turning back along the same road is a healthy second look."},
+{t:"A car",x:"A car stands for control over your own path. If you are driving, the decision is yours. If you are a passenger, you feel someone else is deciding your direction. Brakes that fail mean fear of losing control."},
+{t:"Shoes",x:"Shoes point to your place in life and the way you walk. New shoes mean a confident beginning. Tight shoes mean you are in a place that does not fit you. Losing them means a sense of losing direction."},
+{t:"Teeth",x:"Teeth in a dream link to confidence and speech. A tooth falling out means fear of losing your influence. Pain means a word held back. Cleaning them means a wish to tidy your own image."},
+{t:"Hair",x:"Hair reflects how you present yourself to people. Long hair means a wish for change. Cutting it means a decision to leave something old. Losing it means fear of losing your appeal or influence."},
+{t:"An eye",x:"An eye stands for being watched and for clarity. Someone watching you means you feel judged by other people's opinions. A large eye means a truth about yourself you are finally ready to see."},
+{t:"A house",x:"A house reflects your inner state. A new room means a part of yourself you have not explored yet. A broken house means you are rebuilding something essential. Being lost in a house means you need to define where you truly belong."}
+];
+window.DREAMS=window.DREAMS||{};
+window.DREAMS.de=[
+{t:"Wasser",x:"Wasser im Traum spiegelt deinen Gefühlszustand. Klares, ruhiges Wasser heißt, du hast Erleichterung von etwas gefunden, das dich bedrückt hat. Trübes oder steigendes Wasser zeigt Gefühle, die du zu lange zurückgehalten hast."},
+{t:"Das Meer",x:"Das Meer spricht von einem Raum, den du fürchtest und der dich gleichzeitig anzieht. Am Ufer zu stehen heißt, du prüfst einen Schritt, bevor du ihn machst. Untergezogen zu werden heißt, du fühlst dich von mehr umgeben, als du tragen kannst."},
+{t:"Regen",x:"Regen deutet auf Erleichterung nach einer trockenen Zeit. Leichter Regen heißt, die Veränderung kommt leise. Ein Sturm heißt, die Klärung wird laut und stört dich vielleicht, bevor sie dich beruhigt."},
+{t:"Feuer",x:"Feuer trägt Begeisterung und Zorn zugleich. Eine kontrollierte Flamme heißt, deine Energie ist bereit zu wirken. Ein brennendes Feuer heißt Zorn, der nie einen Weg zum Sprechen fand."},
+{t:"Schnee",x:"Schnee heißt, Gefühle oder eine Entscheidung sind eine Zeit lang eingefroren. Was du begraben hast, kommt wieder hoch. Auf dünnem Eis zu gehen heißt, du fühlst, ein Schritt könnte etwas zerbrechen."},
+{t:"Fliegen",x:"Fliegen zeigt den Wunsch, frei von einer Grenze zu sein. Ruhig und hoch zu fliegen zeigt echtes Selbstvertrauen. Angst vor dem Absturz heißt, der Erfolg ist nah, aber die Angst ist größer als die echte Gefahr."},
+{t:"Fallen",x:"Fallen spiegelt das Gefühl, die Kontrolle über etwas Wichtiges zu verlieren. Es geht selten um einen echten Sturz, meist um die Angst vor dem Ergebnis einer offenen Entscheidung. Das Benennen der Angst ist der erste Schritt hinaus."},
+{t:"Verfolgt werden",x:"Wenn jemand dich verfolgt, wird Druck oder Pflicht vermieden. Wenn du jagst, ist dir ein Ziel wichtig, aber die Angst vor Ablehnung hält dich zurück. Sich im Traum umzudrehen und den Verfolger anzusehen beendet meist die Wiederholung."},
+{t:"Tod",x:"Tod im Traum handelt selten vom Tod selbst. Er markiert meist das Ende einer Phase und das Gefühl, dass Veränderung nötig ist. Ein ruhiger Tod heißt, du bist bereit, Altes zu lassen."},
+{t:"Ein Neugeborenes",x:"Ein Neugeborenes zeigt ein neues Projekt oder eine Idee, die Pflege braucht. Ein weinendes Baby heißt, etwas Neues verlangt Zeit, die du nicht zu haben glaubst. Es ruhig zu halten heißt, du bist bereit für neue Verantwortung."},
+{t:"Hochzeit",x:"Hochzeit im Traum spiegelt Bindung, nicht unbedingt eine Ehe. Es können auch zwei Seiten deiner eigenen Person zusammenkommen. Ein angenehmer Traum heißt, du bist im Frieden mit deinen jetzigen Verpflichtungen."},
+{t:"Eine Schlange",x:"Die Schlange trägt Weisheit und Angst zugleich. Eine ferne Schlange, die nicht schadet, heißt, Wissen erreicht dich aus unerwarteter Quelle. Eine nahe Schlange heißt, du vermeidest, etwas klar zu sehen."},
+{t:"Ein Hund",x:"Ein Hund spricht von Loyalität und Grenzen. Ein ruhiger Hund heißt eine stabile Freundschaft. Ein aggressiver Hund heißt ein Gefühl von Verrat oder dass jemand deinen Raum ungefragt betreten hat."},
+{t:"Eine Katze",x:"Eine Katze verbindet sich mit Unabhängigkeit und Intuition. Eine freundliche Katze in der Nähe heißt, du bist im Reinen mit deiner Freiheit. Eine kratzende Katze heißt, jemand lehnt sich stärker an dich, als du geben willst."},
+{t:"Ein Vogel",x:"Ein Vogel zeigt Nachrichten und Freiheit. Ein hoch fliegender Vogel heißt Befreiung von Druck. Ein Vogel im Käfig heißt ein zurückgehaltenes Talent. Ein verletzter Vogel heißt ein Wort, das dich getroffen hat."},
+{t:"Fische",x:"Fische zeigen Fülle und Intuition. Lebende Fische in klarem Wasser heißen eine Chance von einem Ort, den du nicht erwartet hast. Tote Fische heißen, du hast etwas vernachlässigt, das dir einmal gut tat."},
+{t:"Ein Baum",x:"Ein Baum steht für Wurzeln und Wachstum. Ein starker Baum heißt, dein Fundament ist fest. Ein kahler Baum heißt eine Wartezeit, die Geduld braucht. Ihn zu fällen heißt eine harte Entscheidung über etwas Altes."},
+{t:"Rosen",x:"Rosen zeigen zarte Gefühle und Anerkennung. Offene Rosen heißen Zuneigung, die leise wächst. Verwelkte Rosen heißen Angst, etwas Kostbares zu verlieren, bevor du gesagt hast, was es dir bedeutet."},
+{t:"Ein Berg",x:"Ein Berg bedeutet ein großes Ziel, das Geduld verlangt. Aufzusteigen heißt, du bist trotz Anstrengung auf dem richtigen Weg. Unten zu stehen ist keine Schwäche, sondern das Bedürfnis, sich vorzubereiten."},
+{t:"Eine Tür",x:"Eine Tür zeigt eine Gelegenheit oder eine Entscheidung. Eine offene Tür heißt, die Chance ist da, braucht aber deinen Schritt. Eine verschlossene Tür heißt, du fühlst dich blockiert, obwohl der Schlüssel oft dort liegt, wo du nicht gesucht hast."},
+{t:"Ein Schlüssel",x:"Ein Schlüssel heißt, eine Lösung ist näher, als es sich anfühlt. Ihn zu finden heißt, Klarheit kommt. Ihn zu verlieren heißt, das Problem ist nicht fehlende Information, sondern dass du die Antwort noch nicht sehen willst."},
+{t:"Ein Spiegel",x:"Ein Spiegel zeigt dein Bild von dir selbst. Ein klares Bild heißt, du bist im Reinen mit dem, was aus dir geworden ist. Ein verzerrtes Bild heißt eine Lücke zwischen deinem Bild und dem der anderen."},
+{t:"Eine Uhr",x:"Eine Uhr zeigt Angst vor der Zeit oder Warten. Eine stehende Uhr heißt, dein Leben scheint auf die Entscheidung eines anderen zu warten. Eine schnelle Uhr heißt, der Druck, den du fühlst, ist größer als die echte Zeit."},
+{t:"Eine Straße",x:"Eine Straße bedeutet den Weg deines Lebens. Eine breite Straße heißt Klarheit und Vertrauen. Eine enge oder kurvige Straße heißt Zweifel am nächsten Schritt. Auf demselben Weg zurückzugehen ist ein gesunder zweiter Blick."},
+{t:"Ein Auto",x:"Ein Auto steht für Kontrolle über deinen eigenen Weg. Wenn du fährst, liegt die Entscheidung bei dir. Wenn du mitfährst, fühlst du, dass ein anderer deine Richtung bestimmt. Versagende Bremsen heißen Angst vor Kontrollverlust."},
+{t:"Schuhe",x:"Schuhe zeigen deinen Platz im Leben und die Art, wie du gehst. Neue Schuhe heißen ein sicherer Anfang. Enge Schuhe heißen, du bist an einem Ort, der dir nicht passt. Sie zu verlieren heißt ein Gefühl von Richtungslosigkeit."},
+{t:"Zähne",x:"Zähne im Traum verbinden sich mit Selbstvertrauen und Sprache. Ein ausfallender Zahn heißt Angst, Einfluss zu verlieren. Schmerz heißt ein zurückgehaltenes Wort. Sie zu putzen heißt der Wunsch, dein Bild zu ordnen."},
+{t:"Haare",x:"Haare spiegeln, wie du dich Menschen zeigst. Langes Haar heißt ein Wunsch nach Veränderung. Sie zu schneiden heißt eine Entscheidung, Altes zu lassen. Sie zu verlieren heißt Angst, Wirkung zu verlieren."},
+{t:"Ein Auge",x:"Ein Auge steht für Beobachtetwerden und für Klarheit. Dass jemand dich beobachtet heißt, du fühlst dich von Meinungen anderer beurteilt. Ein großes Auge heißt eine Wahrheit über dich, die du endlich sehen kannst."},
+{t:"Ein Haus",x:"Ein Haus spiegelt deinen inneren Zustand. Ein neues Zimmer heißt ein Teil von dir, den du noch nicht erforscht hast. Ein zerbrochenes Haus heißt, du baust etwas Wesentliches neu auf. Dich im Haus zu verlaufen heißt, du musst bestimmen, wohin du wirklich gehörst."}
+];
+window.NUMS={};
+window.NUMS.ar=[
+{n:1,x:"رقم البداية والقيادة. صاحبه بيمشي أول واحد وبيتحمّل مسؤولية قرارو. قوّتو بالمبادرة، وتحدّيه إنو يسمع لغيره قبل ما يقرر."},
+{n:2,x:"رقم الشراكة والتوازن. صاحبه بيفهم الناس بسرعة وبيقرا المزاج قبل الكلام. قوّتو بالوساطة، وتحدّيه إنو ما يذوب برأي غيره."},
+{n:3,x:"رقم التعبير والحضور. صاحبه بيحكي وبيوصل بسهولة وبيحب يفرح يلي حدّو. قوّتو بالكلمة، وتحدّيه إنو يكمّل يلي بلّشو بعد ما يخلص الحماس."},
+{n:4,x:"رقم البناء والنظام. صاحبه بيرتاح لما في ترتيب واضح وخطة ماشية. قوّتو بالصبر، وتحدّيه إنو يسمح بالتغيير قبل ما يشوف النتيجة كاملة."},
+{n:5,x:"رقم الحركة والتجربة. صاحبه بيتعلّم من التنقل والتجربة المباشرة مش من النصيحة. قوّتو بالمرونة، وتحدّيه إنو يختار التزام واحد ويكمّلو."},
+{n:6,x:"رقم الرعاية والمسؤولية. صاحبه بيهتم بالناس وبيحسّ إنو مسؤول عن راحتهم. قوّتو بالحنان، وتحدّيه إنو يحطّ حدود بلا شعور بالذنب."},
+{n:7,x:"رقم البحث والعمق. صاحبه بيسأل وبيحب يفهم السبب مش بس النتيجة. قوّتو بالتحليل، وتحدّيه إنو ما ينعزل كتير عن الناس."},
+{n:8,x:"رقم الطموح والإنجاز. صاحبه بيفكّر بالنتائج وبالبناء الطويل، وبيتحمّل ضغط المسؤولية. قوّتو بالتنظيم، وتحدّيه إنو ما يربط قيمتو بالإنجاز بس."},
+{n:9,x:"رقم العطاء والاكتمال. صاحبه بيحسّ بغيرو وبيفكّر بالصورة الكبيرة. قوّتو بالرحمة، وتحدّيه إنو يتعلم يقول لا بلا تفسير."},
+{n:11,x:"رقم الحدس العالي. صاحبه بيلقط الإشارات قبل ما حدا يشرحها، وعندو حساسية عالية للجو حولو. قوّتو بالرؤية، وتحدّيه إنو يهدّي أعصابو ويوثّق حدسو بالتجربة."},
+{n:22,x:"رقم البنّاء الكبير. صاحبه عندو قدرة يحوّل حلم كبير لشي ملموس، بس الضغط عليه عالي. قوّتو بالتنفيذ، وتحدّيه إنو يقسّم الحلم لخطوات صغيرة."}
+];
+window.NUMS.en=[
+{n:1,x:"The number of beginning and leadership. Its person moves first and carries responsibility for the decision. Strength is initiative, and the challenge is listening before deciding."},
+{n:2,x:"The number of partnership and balance. Its person reads people quickly and senses the mood before words. Strength is mediation, and the challenge is not melting into someone else's opinion."},
+{n:3,x:"The number of expression and presence. Its person speaks and reaches people easily and likes to lift the room. Strength is the word, and the challenge is finishing what was started after the excitement fades."},
+{n:4,x:"The number of building and order. Its person relaxes when there is a clear structure and a plan that moves. Strength is patience, and the challenge is allowing change before the full result appears."},
+{n:5,x:"The number of movement and experience. Its person learns from moving and trying, not from advice. Strength is flexibility, and the challenge is choosing one commitment and completing it."},
+{n:6,x:"The number of care and responsibility. Its person looks after people and feels responsible for their comfort. Strength is warmth, and the challenge is setting limits without guilt."},
+{n:7,x:"The number of research and depth. Its person asks why and wants the cause, not only the result. Strength is analysis, and the challenge is not withdrawing too far from people."},
+{n:8,x:"The number of ambition and achievement. Its person thinks in results and long building, and carries the pressure of responsibility. Strength is organisation, and the challenge is not tying self-worth to achievement alone."},
+{n:9,x:"The number of giving and completion. Its person feels for others and thinks in the big picture. Strength is compassion, and the challenge is learning to say no without explaining."},
+{n:11,x:"The number of high intuition. Its person catches signals before anyone explains them and is highly sensitive to the mood around. Strength is vision, and the challenge is calming the nerves and testing intuition against experience."},
+{n:22,x:"The number of the great builder. Its person can turn a large dream into something tangible, but the pressure is high. Strength is execution, and the challenge is splitting the dream into small steps."}
+];
+window.NUMS.de=[
+{n:1,x:"Die Zahl des Anfangs und der Führung. Ihr Mensch geht voran und trägt die Verantwortung für die Entscheidung. Stärke ist Initiative, und die Aufgabe ist, vor der Entscheidung zuzuhören."},
+{n:2,x:"Die Zahl der Partnerschaft und Balance. Ihr Mensch liest andere schnell und spürt die Stimmung vor den Worten. Stärke ist Vermittlung, und die Aufgabe ist, nicht in der Meinung anderer zu verschwinden."},
+{n:3,x:"Die Zahl des Ausdrucks und der Präsenz. Ihr Mensch spricht und erreicht Menschen leicht und hebt gern die Stimmung. Stärke ist das Wort, und die Aufgabe ist, zu beenden, was begonnen wurde, wenn die Begeisterung nachlässt."},
+{n:4,x:"Die Zahl des Bauens und der Ordnung. Ihr Mensch entspannt bei klarer Struktur und einem Plan, der läuft. Stärke ist Geduld, und die Aufgabe ist, Veränderung zuzulassen, bevor das ganze Ergebnis sichtbar ist."},
+{n:5,x:"Die Zahl der Bewegung und Erfahrung. Ihr Mensch lernt durch Gehen und Ausprobieren, nicht durch Rat. Stärke ist Flexibilität, und die Aufgabe ist, eine Verpflichtung zu wählen und zu beenden."},
+{n:6,x:"Die Zahl der Fürsorge und Verantwortung. Ihr Mensch kümmert sich und fühlt sich für das Wohl anderer zuständig. Stärke ist Wärme, und die Aufgabe ist, Grenzen ohne Schuldgefühl zu setzen."},
+{n:7,x:"Die Zahl der Suche und Tiefe. Ihr Mensch fragt nach dem Warum und will die Ursache, nicht nur das Ergebnis. Stärke ist Analyse, und die Aufgabe ist, sich nicht zu weit von Menschen zurückzuziehen."},
+{n:8,x:"Die Zahl des Ehrgeizes und der Leistung. Ihr Mensch denkt in Ergebnissen und langem Aufbau und trägt den Druck der Verantwortung. Stärke ist Organisation, und die Aufgabe ist, den eigenen Wert nicht nur an Leistung zu binden."},
+{n:9,x:"Die Zahl des Gebens und der Vollendung. Ihr Mensch fühlt mit anderen und denkt im großen Bild. Stärke ist Mitgefühl, und die Aufgabe ist, Nein zu sagen, ohne es zu erklären."},
+{n:11,x:"Die Zahl der hohen Intuition. Ihr Mensch nimmt Signale wahr, bevor sie erklärt werden, und ist sehr feinfühlig für die Stimmung. Stärke ist Weitblick, und die Aufgabe ist, die Nerven zu beruhigen und Intuition an Erfahrung zu prüfen."},
+{n:22,x:"Die Zahl des großen Baumeisters. Ihr Mensch kann einen großen Traum in etwas Greifbares verwandeln, doch der Druck ist hoch. Stärke ist Umsetzung, und die Aufgabe ist, den Traum in kleine Schritte zu teilen."}
+];
+window.NAMES={};
+window.NAMES.ar=[
+{t:"محمد",x:"اسم منتشر بمعنى المحمود والمُثنى عليه. صاحبه عادةً بيتحمّل مسؤولية الاسم وبيهتم بسمعتو، وهاد بيخلّيه قدوة لمن حولو."},
+{t:"أحمد",x:"من الحمد، أي الأكثر شكراً وثناءً. صاحبه بيلاحظ الخير الصغير وبيشكر عليه، وهاد بيريّح يلي حواليه."},
+{t:"علي",x:"بمعنى العالي والرفيع. صاحبه عندو كرامة طبيعية وبيرفض ينزل لمستوى النقاش الصغير."},
+{t:"عمر",x:"بمعنى العمر والحياة الطويلة. صاحبه بيفكّر بالمدى الطويل وبيحب يبني شي بيدوم."},
+{t:"يوسف",x:"اسم عبري قديم معناه \"الله يزيد\". صاحبه عندو صبر على الظلم وبيطلع من الأزمات أقوى."},
+{t:"إبراهيم",x:"اسم معناه \"الأب الرحيم\" في أصله السامي. صاحبه بيتحمّل مسؤولية العيلة وبيفدّي اللي بيحبّو."},
+{t:"خالد",x:"بمعنى الباقي والدائم. صاحبه بيثبت بموقفو وبيحافظ على كلمتو، وهاد بيخلّيه مرجع لغيره."},
+{t:"سامي",x:"بمعنى الرفيع والعالي المقام. صاحبه بيميّزو هدوءو وطريقة كلامو المهذّبة."},
+{t:"كريم",x:"من الكرم والعطاء. صاحبه بيعطي بلا منّة وبيحسّ بالفرح لما يساعد، بس لازم يحسب طاقتو."},
+{t:"طارق",x:"بمعنى الداخل ليلاً أو القارع للباب. صاحبه بيوصل بالأوقات الصعبة أكتر ما بيوصل بالراحة."},
+{t:"ليلى",x:"بمعنى الليل وشدّة سواده. صاحبه عندها عمق عاطفي وحساسية عالية للجو حولها."},
+{t:"مريم",x:"اسم قديم منتشر بمعنى المحبوبة أو المرتفعة. صاحبه عندها هدوء وكرامة، وبتلتهب داخلياً لما تنكسر الثقة."},
+{t:"سارة",x:"بمعنى الأميرة أو السيدة في أصله العبري. صاحبه بتحب الاستقلال وبتحسّ إنها مسؤولة عن ترتيب الأمور."},
+{t:"نور",x:"بمعنى الضوء والإشراق. صاحبه بتفتح الجو حوالها وبتريّح الناس بوجودها."},
+{t:"هدى",x:"بمعنى الهداية والطريق الصحيح. صاحبه عندها حسّ اتجاه قوي وبتلاقي طريقها لما يتسدّ غيرها."},
+{t:"رنا",x:"اسم بمعنى النظر الجميل أو الإشراق. صاحبه بتحب الجمال وبتلاحظ التفاصيل يلي غيرها بيمرقها."},
+{t:"سلمى",x:"بمعنى السلامة والهدوء. صاحبه بتحب الحياة الهادية وبتتجنّب الصراع بلا داعي."},
+{t:"دينا",x:"اسم بمعنى الحكم أو الدين في أصله القديم. صاحبه عندها حسّ عدل قوي وبتوقف مع يلي بتشوفو صح."},
+{t:"ياسمين",x:"اسم زهرة عطرها بيوصل قبل ما تشوفها. صاحبه بتحضر بوجودها الهادئ وبتأثر بلا كلام كتير."},
+{t:"لينا",x:"اسم بمعنى النعومة واللين. صاحبه بتحب السلام وبتحلّ الخلاف بطريقة ما بتجرح حدا."}
+];
+window.NAMES.en=[
+{t:"Muhammad",x:"A widely used name meaning the praised one. Its bearer usually carries the weight of the name and guards his reputation, which makes him a reference for people around him."},
+{t:"Ahmad",x:"From praise, meaning the one who gives thanks most. Its bearer notices small good things and thanks for them, which puts people at ease."},
+{t:"Ali",x:"Meaning high and elevated. Its bearer has a natural dignity and refuses to descend into small arguments."},
+{t:"Omar",x:"Meaning life and long duration. Its bearer thinks in long spans and likes to build something that lasts."},
+{t:"Yusuf",x:"An ancient name meaning God increases. Its bearer has patience under unfairness and comes out of crises stronger."},
+{t:"Ibrahim",x:"A Semitic name meaning merciful father. Its bearer carries family responsibility and gives up things for the people he loves."},
+{t:"Khalid",x:"Meaning lasting and enduring. Its bearer holds his position, keeps his word, and becomes a reference for others."},
+{t:"Sami",x:"Meaning elevated and high in standing. Its bearer is known for calm and a courteous way of speaking."},
+{t:"Karim",x:"From generosity. Its bearer gives without reminding anyone and feels joy in helping, though he must watch his energy."},
+{t:"Tariq",x:"Meaning one who comes at night or knocks at the door. Its bearer arrives in hard times more than in easy ones."},
+{t:"Layla",x:"Meaning night and its deep darkness. Its bearer has emotional depth and high sensitivity to the mood around her."},
+{t:"Mariam",x:"An old and widespread name meaning beloved or exalted. Its bearer is calm and dignified, and burns quietly when trust breaks."},
+{t:"Sarah",x:"Meaning princess or lady in its Hebrew origin. Its bearer values independence and feels responsible for keeping things in order."},
+{t:"Nour",x:"Meaning light and radiance. Its bearer opens the mood around her and puts people at ease by being there."},
+{t:"Huda",x:"Meaning guidance and the right road. Its bearer has a strong sense of direction and finds a way when others are blocked."},
+{t:"Rana",x:"A name meaning a beautiful gaze or radiance. Its bearer loves beauty and notices details others pass by."},
+{t:"Salma",x:"Meaning safety and calm. Its bearer prefers a quiet life and avoids conflict without a reason."},
+{t:"Dina",x:"A name meaning judgement or faith in its old root. Its bearer has a strong sense of fairness and stands with what she sees as right."},
+{t:"Yasmin",x:"The name of a flower whose scent arrives before it is seen. Its bearer is present through calm and influences without many words."},
+{t:"Lina",x:"A name meaning softness and tenderness. Its bearer loves peace and resolves disagreement without wounding anyone."}
+];
+window.NAMES.de=[
+{t:"Elias",x:"Ein Name mit biblischem Ursprung, getragen von Elias Spirit selbst. Sein Träger wirkt ruhig nach außen und trägt innerlich viel Verantwortung für Menschen, die ihm nahestehen."},
+{t:"Anna",x:"Ein klassischer Name mit der Bedeutung Gnade. Seine Trägerin ist verlässlich, aufmerksam und merkt sich, was andere brauchen, bevor sie fragen."},
+{t:"David",x:"Ein alter Name mit der Bedeutung der Geliebte. Sein Träger hat eine stille Stärke und verteidigt Menschen, die ihm wichtig sind, ohne viel Aufhebens."},
+{t:"Maria",x:"Ein weltweit verbreiteter Name mit der Bedeutung die Geliebte oder die Erhabene. Seine Trägerin hat Würde und eine ruhige Wärme, die Menschen Vertrauen gibt."},
+{t:"Jonas",x:"Ein Name mit der Bedeutung Taube. Sein Träger ist friedlich im Auftreten und unterschätzt oft, wie deutlich er Position bezieht, wenn es zählt."},
+{t:"Lena",x:"Ein Name mit der Bedeutung die Leuchtende. Seine Trägerin bringt Helligkeit in einen Raum und sagt öfter die Wahrheit, als Menschen erwarten."},
+{t:"Michael",x:"Ein Name mit der Bedeutung wer ist wie Gott. Sein Träger hat ein starkes Gerechtigkeitsgefühl und tritt für andere ein, manchmal zu früh."},
+{t:"Sophie",x:"Ein Name mit der Bedeutung Weisheit. Seine Trägerin denkt erst und spricht dann, und ihr Rat ist oft besser als der lautere im Raum."},
+{t:"Daniel",x:"Ein Name mit der Bedeutung Gott ist mein Richter. Sein Träger ist fair, ruhig unter Druck und lässt sich von Stimmung nicht leicht bewegen."},
+{t:"Julia",x:"Ein Name mit der Bedeutung die Junge oder die aus dem Geschlecht des Julus. Seine Trägerin ist lebendig, direkt und schnell bereit, Neues zu beginnen."},
+{t:"Karim",x:"Ein Name, der Großzügigkeit bedeutet. Sein Träger gibt, ohne es zu erwähnen, und muss lernen, die eigene Kraft mitzuzählen."},
+{t:"Layla",x:"Ein Name, der Nacht bedeutet. Seine Trägerin hat emotionale Tiefe und ein feines Gespür für die Stimmung um sie herum."},
+{t:"Sarah",x:"Ein Name mit der Bedeutung Fürstin. Seine Trägerin schätzt Unabhängigkeit und fühlt sich zuständig, Ordnung in die Dinge zu bringen."},
+{t:"Nour",x:"Ein Name, der Licht bedeutet. Seine Trägerin öffnet die Stimmung im Raum und beruhigt Menschen durch ihre Anwesenheit."},
+{t:"Yasmin",x:"Der Name einer Blume, deren Duft vor ihr ankommt. Seine Trägerin wirkt durch Ruhe und beeinflusst, ohne viele Worte zu machen."},
+{t:"Omar",x:"Ein Name, der Leben und lange Dauer bedeutet. Sein Träger denkt in langen Zeiträumen und baut gern etwas, das bleibt."},
+{t:"Ali",x:"Ein Name, der hoch und erhaben bedeutet. Sein Träger hat eine natürliche Würde und steigt nicht in kleine Streitigkeiten hinab."},
+{t:"Yusuf",x:"Ein alter Name mit der Bedeutung Gott vermehrt. Sein Träger hat Geduld unter Ungerechtigkeit und kommt stärker aus Krisen heraus."},
+{t:"Salma",x:"Ein Name, der Sicherheit und Ruhe bedeutet. Seine Trägerin mag ein ruhiges Leben und vermeidet Streit ohne Grund."},
+{t:"Lina",x:"Ein Name, der Sanftheit bedeutet. Seine Trägerin liebt Frieden und löst Konflikte, ohne jemanden zu verletzen."}
+];
+window.FACTS={
+ar:{
+aries:{stone:"العقيق الأحمر",color:"الأحمر",day:"الثلاثاء",num:"9",compat:["leo","sagittarius"],symx:"رمزو الكبش، وبيعبّر عن البداية والاندفاع: أول واحد بيبلّش، وبيحب يمشي قدام الكل."},
+taurus:{stone:"الزمرد",color:"الأخضر",day:"الجمعة",num:"6",compat:["virgo","capricorn"],symx:"رمزو الثور، وبيعبّر عن الثبات والقوة الهادية: ما بيستعجل، بس ما بينكسر بسهولة."},
+gemini:{stone:"حجر القمر",color:"الأصفر",day:"الأربعاء",num:"5",compat:["libra","aquarius"],symx:"رمزو التوأم، وبيعبّر عن العقل يلي بيشوف الجهتين: فضول وحوار وتنقّل بين الأفكار."},
+cancer:{stone:"اللؤلؤ",color:"الفضي",day:"الاثنين",num:"2",compat:["scorpio","pisces"],symx:"رمزو السلطعون، وبيعبّر عن الحماية والعمق: بيتقدّم بالحياة بمهارة، وبيحمي بيتو بشراسة."},
+leo:{stone:"الياقوت",color:"الذهبي",day:"الأحد",num:"1",compat:["aries","sagittarius"],symx:"رمزو الأسد، وبيعبّر عن الكرامة والحضور: بيقود بطبيعتو، وبيحتاج احترام متبادل."},
+virgo:{stone:"السافير",color:"البيج",day:"الأربعاء",num:"5",compat:["taurus","capricorn"],symx:"رمزو العذراء، وبيعبّر عن الدقة والنقاء: بيلاحظ التفصيل يلي غيرو بيمرقو، وبيحب يصلّح."},
+libra:{stone:"الأوبال",color:"الوردي",day:"الجمعة",num:"6",compat:["gemini","aquarius"],symx:"رمزو الميزان، وبيعبّر عن العدل والتوازن: بيوزن الكلمة قبل ما يحكيها، وبيحب الإنصاف."},
+scorpio:{stone:"التوباز",color:"العنابي",day:"الثلاثاء",num:"9",compat:["cancer","pisces"],symx:"رمزو العقرب، وبيعبّر عن العمق والتجدّد: بيمرق بمراحل صعبة وبيطلع منها أقوى."},
+sagittarius:{stone:"الفيروز",color:"الأزرق",day:"الخميس",num:"3",compat:["aries","leo"],symx:"رمزو القوس والسهم، وبيعبّر عن البحث والحرية: عينو على الأفق البعيد، وبيحب يكتشف."},
+capricorn:{stone:"الأونيكس",color:"الرمادي",day:"السبت",num:"8",compat:["taurus","virgo"],symx:"رمزو الجدي، وبيعبّر عن الطموح والصبر: بيطلع الجبل خطوة خطوة بلا ضجة."},
+aquarius:{stone:"الأميثيست",color:"البنفسجي",day:"السبت",num:"4",compat:["gemini","libra"],symx:"رمزو حامل الماء، وبيعبّر عن الأفكار الجديدة: بيجيب المطر لفكرة يابسة، وبيحب يشارك."},
+pisces:{stone:"الأكوامارين",color:"الأزرق الفاتح",day:"الخميس",num:"7",compat:["cancer","scorpio"],symx:"رمزو السمكتين، وبيعبّر عن الحس والحدس: بيسبح بين عالمين، وبيفهم يلي ما انحكى."}
+},
+en:{
+aries:{stone:"Red agate",color:"Red",day:"Tuesday",num:"9",compat:["leo","sagittarius"],symx:"Its symbol is the ram, standing for beginning and drive: first to start, and happy to walk ahead of everyone."},
+taurus:{stone:"Emerald",color:"Green",day:"Friday",num:"6",compat:["virgo","capricorn"],symx:"Its symbol is the bull, standing for steadiness and quiet strength: never in a hurry, and hard to break."},
+gemini:{stone:"Moonstone",color:"Yellow",day:"Wednesday",num:"5",compat:["libra","aquarius"],symx:"Its symbol is the twins, standing for a mind that sees both sides: curiosity, conversation, movement between ideas."},
+cancer:{stone:"Pearl",color:"Silver",day:"Monday",num:"2",compat:["scorpio","pisces"],symx:"Its symbol is the crab, standing for protection and depth: it moves sideways through life and defends home fiercely."},
+leo:{stone:"Ruby",color:"Gold",day:"Sunday",num:"1",compat:["aries","sagittarius"],symx:"Its symbol is the lion, standing for dignity and presence: a natural leader who needs mutual respect."},
+virgo:{stone:"Sapphire",color:"Beige",day:"Wednesday",num:"5",compat:["taurus","capricorn"],symx:"Its symbol is the maiden, standing for precision and purity: it notices the detail others pass and likes to fix things."},
+libra:{stone:"Opal",color:"Pink",day:"Friday",num:"6",compat:["gemini","aquarius"],symx:"Its symbol is the scales, standing for justice and balance: it weighs the word before saying it, and loves fairness."},
+scorpio:{stone:"Topaz",color:"Deep red",day:"Tuesday",num:"9",compat:["cancer","pisces"],symx:"Its symbol is the scorpion, standing for depth and renewal: it passes through hard phases and comes out stronger."},
+sagittarius:{stone:"Turquoise",color:"Blue",day:"Thursday",num:"3",compat:["aries","leo"],symx:"Its symbol is the bow and arrow, standing for search and freedom: its eye is on the far horizon and it loves discovery."},
+capricorn:{stone:"Onyx",color:"Grey",day:"Saturday",num:"8",compat:["taurus","virgo"],symx:"Its symbol is the goat, standing for ambition and patience: it climbs the mountain step by step, without noise."},
+aquarius:{stone:"Amethyst",color:"Violet",day:"Saturday",num:"4",compat:["gemini","libra"],symx:"Its symbol is the water bearer, standing for new ideas: it brings rain to a dry idea and likes to share."},
+pisces:{stone:"Aquamarine",color:"Light blue",day:"Thursday",num:"7",compat:["cancer","scorpio"],symx:"Its symbol is the two fish, standing for feeling and intuition: it swims between two worlds and understands what was not said."}
+},
+de:{
+aries:{stone:"Roter Achat",color:"Rot",day:"Dienstag",num:"9",compat:["leo","sagittarius"],symx:"Sein Symbol ist der Widder und steht für Anfang und Antrieb: er beginnt zuerst und geht gern voran."},
+taurus:{stone:"Smaragd",color:"Grün",day:"Freitag",num:"6",compat:["virgo","capricorn"],symx:"Sein Symbol ist der Stier und steht für Beständigkeit und ruhige Kraft: nie in Eile und schwer zu brechen."},
+gemini:{stone:"Mondstein",color:"Gelb",day:"Mittwoch",num:"5",compat:["libra","aquarius"],symx:"Sein Symbol sind die Zwillinge und stehen für einen Geist, der beide Seiten sieht: Neugier, Gespräch, Bewegung zwischen Ideen."},
+cancer:{stone:"Perle",color:"Silber",day:"Montag",num:"2",compat:["scorpio","pisces"],symx:"Sein Symbol ist der Krebs und steht für Schutz und Tiefe: er bewegt sich seitwärts durchs Leben und verteidigt sein Zuhause."},
+leo:{stone:"Rubin",color:"Gold",day:"Sonntag",num:"1",compat:["aries","sagittarius"],symx:"Sein Symbol ist der Löwe und steht für Würde und Präsenz: eine natürliche Führung, die gegenseitigen Respekt braucht."},
+virgo:{stone:"Saphir",color:"Beige",day:"Mittwoch",num:"5",compat:["taurus","capricorn"],symx:"Sein Symbol ist die Jungfrau und steht für Genauigkeit und Klarheit: er sieht das Detail, das andere übersehen, und repariert gern."},
+libra:{stone:"Opal",color:"Rosé",day:"Freitag",num:"6",compat:["gemini","aquarius"],symx:"Sein Symbol ist die Waage und steht für Gerechtigkeit und Balance: er wiegt das Wort, bevor er es sagt, und liebt Fairness."},
+scorpio:{stone:"Topas",color:"Dunkelrot",day:"Dienstag",num:"9",compat:["cancer","pisces"],symx:"Sein Symbol ist der Skorpion und steht für Tiefe und Erneuerung: er geht durch schwere Phasen und kommt stärker heraus."},
+sagittarius:{stone:"Türkis",color:"Blau",day:"Donnerstag",num:"3",compat:["aries","leo"],symx:"Sein Symbol sind Bogen und Pfeil und stehen für Suche und Freiheit: sein Blick liegt am fernen Horizont, und er liebt Entdeckung."},
+capricorn:{stone:"Onyx",color:"Grau",day:"Samstag",num:"8",compat:["taurus","virgo"],symx:"Sein Symbol ist der Steinbock und steht für Ehrgeiz und Geduld: er steigt den Berg Schritt für Schritt, ohne Lärm."},
+aquarius:{stone:"Amethyst",color:"Violett",day:"Samstag",num:"4",compat:["gemini","libra"],symx:"Sein Symbol ist der Wassermann und steht für neue Ideen: er bringt Regen zu einer trockenen Idee und teilt gern."},
+pisces:{stone:"Aquamarin",color:"Hellblau",day:"Donnerstag",num:"7",compat:["cancer","scorpio"],symx:"Sein Symbol sind die zwei Fische und stehen für Gefühl und Intuition: er schwimmt zwischen zwei Welten und versteht, was nicht gesagt wurde."}
+}
+};
+window.LONG=window.LONG||{};
+window.LONG.ar=window.LONG.ar||{intro:{},signs:{}};
+window.LONG.ar.intro={
+"2028":"سنة تثبيت: يلي بنيتو بالسنة الماضية بيحتاج ترتيب قبل ما يكبر.",
+"2029":"سنة توسّع: أبواب بتفتح بسرعة، والمطلوب تختار الباب الصح بسرعة كمان.",
+"2030":"سنة مواجهة: الشي يلي أجّلتو بيوقف قدامك، والحل بيبدأ بالصراحة.",
+"2031":"سنة تعاون: ما بتوصل لحالك، والشخص الصح بيفرق أكتر من الجهد الزيادة.",
+"2032":"سنة جذور: البيت والعيلة بيرجعوا أولوية، والقرار العائلي بيغيّر كتير.",
+"2033":"سنة صعود: تعبك بيبان، والتقدير بيجي من مكان رسمي أو مهني.",
+"2034":"سنة تحوّل هادئ: تغييرات صغيرة بتتراكم وبتغيّر الاتجاه كامل.",
+"2035":"سنة ربح: مشاريع قديمة بتبلّش تدفع، بس لازم تحافظ على يلي ربحتو.",
+"2036":"سنة مسافة: بتحتاج تبعد شوي لترتّب أولوياتك، والهدوء بيرجّعلك وضوحك.",
+"2037":"سنة انفتاح: ناس جدد وأفكار جديدة بتدخل حياتك، والقديم بياخد مكان تاني.",
+"2038":"سنة مسؤولية: دورك بيكبر، والقرار يلي بتاخدو هالسنة بيضل معك سنين.",
+"2039":"سنة حصاد: بتشوف نتيجة صبر طويل، وبتحس إن التعب كان مستحق.",
+"2040":"سنة استقرار: الدورة بتقفل، والمطلوب تحافظ على يلي وصلت إلو مش تبلّش من جديد."
+};
+window.LONG.ar.signs.aries={
+"2028":"شغلك بيتطلب منك ترتيب أوراق قديمة، وهاد بيفتحلك باب مالي صغير بس ثابت.",
+"2029":"مشروع جديد بيبلّش بسرعة، وأول شهرين بيرسّموا نتيجة السنة كلها.",
+"2030":"خلاف قديم بيرجع على الطاولة، ومواجهتك الواضحة بتنهيه لصالحك.",
+"2031":"شخص هادي بيكمّل نقص عندك، وتعاونك معو بيوفّر عليك سنة تعب.",
+"2032":"العيلة بتطلب منك قرار بخصوص مكان السكن أو مصروف كبير، وخيارك بيأثر على الكل.",
+"2033":"مسؤولية جديدة بتوصلك بلا ما تطلّبها، وهي يلي بتفتح ترقيتك.",
+"2034":"عاداتك اليومية بتتغير بهدوء، وبعد سنتين بتحس بالفرق بالصحة والمزاج.",
+"2035":"دخل إضافي من شغل جانبي بيصير ثابت، وأول قرار مالي بتاخدو بيثبت هالربح.",
+"2036":"بتحس إنك بحاجة تسكت شوي وتسمع، والهدوء بيرجّعلك خطة واضحة.",
+"2037":"معرفة جديدة بتغيّر نظرتك لمهنتك، وبتحبّبك بشي ما كنت متوقعو.",
+"2038":"دور قيادي بيجي على كتفك، وناس بتبلّش تعتمد عليك بشكل يومي.",
+"2039":"مشروع بدأتو من سنين بيوصل لنتيجة ملموسة، والناس بتعترف بجهدك.",
+"2040":"وضعك بيستقر، والمطلوب تحمي يلي وصلت إلو بدل ما تفتح معركة جديدة."
+};
+window.LONG.ar.signs.taurus={
+"2028":"مصاريك بتحتاج ميزانية واضحة، وكتابتك للأرقام بتمنعك من خسارة صغيرة متكررة.",
+"2029":"فرصة بتحسّن دخل العيلة بتوصل من شخص قريب، وقبولك بيفرق.",
+"2030":"حدودك مع الناس صارت موضوع، ورفضك الهادئ بيحلّ خلاف طويل.",
+"2031":"شريك أو زميل بيكمّل نقطة ضعفك، وقبولك للمساعدة بيقصّر الطريق.",
+"2032":"البيت بياخد أغلب طاقتك، وترتيب صغير بالمكان بيرتّح راسك كتير.",
+"2033":"صبرك على شغل روتيني بينتج ترقية، وتقدير مسؤول بيوصلك بشكل رسمي.",
+"2034":"قرار بسيط بخصوص عادة يومية بيغيّر صحتك للسنين الجاي، فما تستصغرو.",
+"2035":"استثمار قديم بيبلّش يدفع، والمطلوب تحافظ على الربح بدل ما تصرفو كامل.",
+"2036":"بتحتاج وقت لحالك بلا ضجة، والراحة بترجّعلك حكمك على الأمور.",
+"2037":"ناس جدد بيدخلوا حياتك من باب العمل، وواحد فيهم بيصير صديق عمر.",
+"2038":"مسؤولية مالية أكبر بتوصل مع سيطرة أكبر، وتعلّمك كيف تدير بلا قلق.",
+"2039":"جهدك بالسنين الماضية بيصير واضح للكل، وهاد بيفتحلك استقرار مالي.",
+"2040":"حياتك بتميل للهدوء والثبات، والمطلوب ما تسمح لحدا يزعزع راحتك."
+};
+window.LONG.ar.signs.gemini={
+"2028":"أفكارك بتحتاج تنفيذ مش كلام، وكتابتك لخطة بتحوّل الفكرة لمشروع.",
+"2029":"سفر أو تنقّل بيفتحلك فرصة ما كانت بالحساب، وخفة حركتك بتنقذ الموقف.",
+"2030":"سكوتك بحدود معينة بيحميك من خلاف ما إلك فيه، وهاد قرار صح.",
+"2031":"تعاون مع فريق بيوصلك لنتيجة أسرع، وواحد من الفريق بيكشفلك نقطة عمياء.",
+"2032":"العيلة بتطلب حضورك أكتر، وحضورك القصير والمركّز بيكفي.",
+"2033":"كلمة قلتها بجلسة بتوصل لأذن مهمة، وهاد بيفتحلك باب مهني.",
+"2034":"اهتمامك بيتوزع على كتير أشياء، وتقليل الالتزامات بيرجّعلك إنتاجك.",
+"2035":"مهارة تعلمتها من سنين بتبلّش تجيب دخل، فاستثمر فيها شوي جدّ.",
+"2036":"بتحسّ إنك بحاجة تسافر أو تغيّر جو، والتغيير الصغير بيرجّعلك حماسك.",
+"2037":"ناس جدد بيفتحولك أفق فكري، وواحد فيهم بيصير شريك بمشروع.",
+"2038":"مسؤولية تواصل أكبر بتوصلك، وكلامك بيمثّل ناس غيرك، فانتبه للدقة.",
+"2039":"مشروع تواصل أو محتوى بيوصل لجمهور أوسع، وتعبك بياخد اعتراف واضح.",
+"2040":"حياتك بتستقر بلا ما تفقد حركتك، والمطلوب تختار مكان واحد ترتاح فيه."
+};
+window.LONG.ar.signs.cancer={
+"2028":"بيتك بياخد ترتيب جديد، وهاد الترتيب بيريّح ناس كتير حدك.",
+"2029":"دخل إضافي بيجي من مشروع بيتي أو عائلي، وبيثبت مع الوقت.",
+"2030":"مشاعر مؤجلة بتطلب منك تحكي، والصراحة بتحمي علاقة غالية.",
+"2031":"شخص من العيلة بيسندك بوقت تحتاجو، وردّك للجميل بيقوّي الرابط.",
+"2032":"قرار بخصوص البيت أو الأرض بياخد منك وقت، والاستعجال بيغلي الثمن.",
+"2033":"جهدك بالحفاظ على الناس حواليك بينتج تقدير، وبيوصلك اعتراف رسمي.",
+"2034":"تغيير صغير بالروتين اليومي بيحسّن نومك ومزاجك بشكل واضح.",
+"2035":"مشروع بدأتو بحنية على ناس بتعبك، بيبلّش يرجّع لك خير مادي.",
+"2036":"بتحتاج تبعد شوي عن ضجة العيلة لترتّب حالك، والرجوع بيكون أهدى.",
+"2037":"ناس جدد بيصيروا متل العيلة، وواحد فيهم بيعوّضك عن غياب قديم.",
+"2038":"دورك بالعيلة بيكبر، وقرارك بيحمي ناس ما بيقدروا يدافعوا عن حالهم.",
+"2039":"استقرار عائلي بتحسّو بعد سنين قلق، وهاد بيرجّعلك طاقتك.",
+"2040":"بيتك بيصير مركز راحتك، والمطلوب ما تحمّل حالك مسؤولية الكل."
+};
+window.LONG.ar.signs.leo={
+"2028":"شغلك بيعترف فيك بشكل علني، وهاد بيرفع ثقتك ويجيب طلبات جديدة.",
+"2029":"فرصة ظهور أو مشروع كبير بيفتحلك جمهور أوسع، واختيارك للتفاصيل بيفرق.",
+"2030":"خلاف على كرامة أو مكانة بيوقف قدامك، وحلّك الهادئ بيرفع قيمتك أكتر.",
+"2031":"شخص بيكمّل صورتك العامة، وتعاونك معو بيوصل لنتيجة ما بتوصلها لحالك.",
+"2032":"العيلة بتطلب منك وقت أكتر، ووجودك البسيط أهم من الهدايا.",
+"2033":"تعبك بياخد شكل ترقية أو لقب، والناس بتبلّش تحكي عنك باحترام.",
+"2034":"قرار بخصوص مظهرك أو أسلوب حياتك بيغيّر نظرتك لحالك، وهو قرار صح.",
+"2035":"دخل بيجي من موهبة قديمة رجعت تستعملها، وهاد بيفتح باب مالي جديد.",
+"2036":"بتحتاج تبعد عن الأضواء شوي، والهدوء بيرجّعلك حماسك الحقيقي.",
+"2037":"ناس جدد بيعجبوا فيك وبيدعموك، وواحد فيهم بيصير مرآة صادقة.",
+"2038":"مسؤولية قيادة بتوصل، والناس بتتوقع منك قرار صعب، فخدو بوقتو.",
+"2039":"مشروع ظهر علنيًا من سنين بيوصل لنتيجة كبيرة، والفضل بيرجع لك.",
+"2040":"مكانتك بتستقر، والمطلوب تحافظ على كرامتك بلا ما تخسر ناس حدك."
+};
+window.LONG.ar.signs.virgo={
+"2028":"تفاصيل صغيرة بشغلك بتفرق كتير، وانتباهك بيوفّر عليك خسارة.",
+"2029":"فرصة تحسين دخل بتوصل من مهارة دقيقة عندك، وتنظيمك بيرفع قيمتها.",
+"2030":"انتقادك لنفسك بيوقف قدامك، والمواجهة الصح هي إنك تقبل النقص.",
+"2031":"زميل دقيق بيكمّل شغلك، وقبولك للمساعدة بيقصّر وقت طويل.",
+"2032":"ترتيب البيت بياخد وقت، وهاد الترتيب بينعكس على راحة العيلة.",
+"2033":"دقتك بتنلاحظ من مسؤول كبير، وهاد بيفتحلك باب مسؤولية أوسع.",
+"2034":"تغيير بسيط بنظام أكلك أو نومك بيحسّن طاقتك بدون مجهود كبير.",
+"2035":"مشروع صغير بدأتو بتنظيم واضح بيبلّش يدفع، وربحو بيثبت.",
+"2036":"بتحتاج تسكّر شوي عن التفاصيل وتشوف الصورة الكبيرة، وهاد بيريّحك.",
+"2037":"ناس جدد بيدخلوا حياتك من باب التعلم، وواحد فيهم بيعلمك شي مهم.",
+"2038":"مسؤولية تنظيم أكبر بتوصل، وثقة الناس بترتكز على دقتك.",
+"2039":"صبرك على شغل ما حدا شافو بينتج نتيجة واضحة، والناس بتعترف.",
+"2040":"حياتك بتصير مرتبة، والمطلوب ما تخلي الترتيب يمنعك من العفوية."
+};
+window.LONG.ar.signs.libra={
+"2028":"ترتيب علاقاتك بياخد وقت، والوضوح مع الناس بيريّحك من حسابات كتير.",
+"2029":"شراكة بتبلّش بسرعة وبتفتحلك باب ربح، وشرطك الواضح بيحمي الاتفاق.",
+"2030":"قرار أجّلتو بخصوص شخص قريب بيوقف قدامك، والصمت بيغلي الثمن.",
+"2031":"وساطتك بين ناس بتفتحلك باب ثقة، وشخص منّهم بيردّلك الجميل بشغل.",
+"2032":"العيلة بتطلب منك توازن بين البيت والشغل، والتوازن قرار مش صدفة.",
+"2033":"حسّك بالعدل بينلاحظ من مسؤول، وهاد بيجيبلك مكانة مهنية أهدى.",
+"2034":"تغيير بسيط بديكور أو مكان جلوسك بيريّح أعصابك أكتر ما بتتوقع.",
+"2035":"اتفاق قديم بيبلّش يرجّع لك مبلغ، وترتيبك للمصاريف بيثبت هالربح.",
+"2036":"بتحتاج وقت بلا قرارات، والهدوء بيرجّعلك قدرتك على الاختيار.",
+"2037":"ناس جدد بحياتك بيجيبوا توازن ناقص، وواحد فيهم بيفهمك بلا شرح.",
+"2038":"مسؤولية قرار مشترك بتوصل، وخيارك بيثبت سمعتك كشخص عادل.",
+"2039":"علاقة تعبت عليها بتوصل لنتيجة مرضية، وبتشوف إن الصبر كان صح.",
+"2040":"حياتك بتميل للاستقرار، والمطلوب تختار براحتك بدل ما ترضي الكل."
+};
+window.LONG.ar.signs.scorpio={
+"2028":"موضوع قديم بيخلص بهالسنة، والراحة يلي بعدو بتحسّها بالجسم.",
+"2029":"فرصة مالية بتيجي من معلومة وصلك، واستعمالك الحكيم إلها بيفرق.",
+"2030":"مواجهة مع شخص مقرّب بتحسم علاقة، والصراحة بتنقذ يلي بيستاهل.",
+"2031":"شخص قوي بيسندك بوقت ضعف، وقبولك للمساعدة بيعتبر قوة مش ضعف.",
+"2032":"قرار بخصوص البيت أو العيلة بياخد طاقة، والصبر عليه بيرجّعلك استقرارك.",
+"2033":"جهدك بالظل بينلاحظ، وبيوصلك عرض أو ترقية بشكل رسمي.",
+"2034":"عادات قديمة بتتغير بهدوء، وبعد فترة بتحسّ إنك شخص تاني للأحسن.",
+"2035":"مشروع بدأتو بسرية بيبلّش يدفع، وربحو بيرتّب وضعك المالي.",
+"2036":"بتحتاج تسكت وتشوف، والمراقبة الهادية بتكشفلك نية شخص.",
+"2037":"ناس جدد بيدخلوا حياتك من باب الثقة، وواحد فيهم بيصير سند.",
+"2038":"دورك بيصير أكبر بمسؤولية صعبة، وقرارك بيحمي ناس كتير.",
+"2039":"صدبرك الطويل بينتج نتيجة قوية، والناس بتعترف بقيمتك.",
+"2040":"وضعك بيستقر بعد سنين تقلّب، والمطلوب تحافظ على يلي ربحتو."
+};
+window.LONG.ar.signs.sagittarius={
+"2028":"تثبيت خططك بيكشفلك أي وعد لازم تتركو، وقرارك بيوفّر وقت.",
+"2029":"سفر أو دراسة بيفتحلك باب مهني، واستغلالك للفرصة بيرسم سنين جاي.",
+"2030":"وعد قديم بيلزمك، والوفاء بو بيبني سمعتك أكتر من كلمة حلوة.",
+"2031":"شخص من ثقافة تانية بيكمّل طريقة تفكيرك، وتعاونك معو بيفتح سوق جديد.",
+"2032":"العيلة بتحتاج منك استقرار أكثر، وقرارك بالبقاء بمكان واحد بيريّحها.",
+"2033":"حريتك بالكلام بينلاحظ من مسؤول، وهاد بيجيبلك دعوة لمشروع كبير.",
+"2034":"تغيير بسيط بجدولك بيرجّعلك حماسك، وترتيب نومك بيفرق كتير.",
+"2035":"استثمار بالتعلم بيبلّش يدفع، ومهارة جديدة بتفتحلك دخل إضافي.",
+"2036":"بتحتاج تقلّل التنقّل شوي، والثبات بيرجّعلك تركيزك.",
+"2037":"ناس جدد بيفتحولك أفق، وواحد فيهم بيرافقك بمشروع طويل.",
+"2038":"مسؤولية تعليم أو إرشاد بتوصل، وكلامك بيأثر على مسار ناس تانيين.",
+"2039":"حلم قديم بيوصل لمرحلة ملموسة، وبتشوف إن السعي كان مستحق.",
+"2040":"حياتك بتستقر بمكان واحد، والمطلوب تختار الاستقرار بلا ما تحسّ إنك خسرت حريتك."
+};
+window.LONG.ar.signs.capricorn={
+"2028":"جهدك بيرتّب أساسات مالية، وقرارك بالتقليل من الصرف بيثبت هالترتيب.",
+"2029":"فرصة عمل أكبر بتوصل، ومسؤوليتك الزيادة بتبلّش تجيب نتيجة مالية.",
+"2030":"ضغط قديم من مسؤول بيوقف قدامك، وحدودك الواضحة بتحميك.",
+"2031":"شريك عمل بيكمّل نقص عندك، وتوزيع المهام بيوفّر عليك سنة.",
+"2032":"مسؤولية عائلية بتوصل، وقرارك بخصوص البيت بيأثر على سنين جاي.",
+"2033":"تعبك بينلاحظ من جهة رسمية، وترقية أو عقد جديد بيوصلك.",
+"2034":"تغيير بسيط بطريقة عملك بيرفع إنتاجك، وترتيب وقتك بيفرق.",
+"2035":"مشروع طويل بدأتو بصبر بيبلّش يدفع، والربح بيثبت مع الوقت.",
+"2036":"بتحتاج تستريح بلا شعور بالذنب، والراحة بترجّعلك قرارك الصح.",
+"2037":"ناس جدد بيدخلوا حياتك من باب مهني، وواحد فيهم بيصير شريك.",
+"2038":"دورك بيصير مرجع لناس كتير، وقرارك بيحدد مسار فريق كامل.",
+"2039":"صبرك الطويل بيوصل لنتيجة كبيرة، والناس بتعترف بثباتك.",
+"2040":"وضعك بيستقر، والمطلوب تستمتع فيه بدل ما تدور على هدف جديد فوراً."
+};
+window.LONG.ar.signs.aquarius={
+"2028":"أفكارك بتحتاج ترتيب، وخطة مكتوبة بتحوّل الفكرة لمشروع ملموس.",
+"2029":"فرصة من شبكة معارف بتفتحلك باب، وتعاونك مع فريق جديد بيفرق.",
+"2030":"خلاف على رأي بيوقف قدامك، وهدوئك بيخلي كلمتك أوصل.",
+"2031":"شخص مختلف عنك بيكمّل تفكيرك، وتقبّلك للاختلاف بيفتح نتيجة.",
+"2032":"العيلة بتطلب منك حضور، وحضورك المنتظم بيريّح ناس بتحبك.",
+"2033":"تفكيرك المختلف بينلاحظ، وعرض عمل غير تقليدي بيوصلك.",
+"2034":"تغيير بسيط بعاداتك بيحسّن علاقاتك، وهاد بيرجّعلك راحتك.",
+"2035":"مشروع تقني أو جماعي بيبلّش يدفع، ودخلك منو بيثبت.",
+"2036":"بتحتاج وقت بعيد عن الضجة، والهدوء بيرجّعلك وضوحك.",
+"2037":"ناس جدد بيدخلوا حياتك من باب الاهتمام المشترك، وواحد فيهم بيصير صديق.",
+"2038":"مسؤولية جماعية بتوصل، وقرارك بيأثر على مجموعة كاملة مش عليك بس.",
+"2039":"فكرة طرحتها من سنين بتصير واقع، والناس بتعترف إنك سبقت وقتك.",
+"2040":"حياتك بتستقر، والمطلوب تختار ناس بتفهمك بدل ما تشرح حالك دايمًا."
+};
+window.LONG.ar.signs.pisces={
+"2028":"حدودك مع الناس بتحتاج وضوح، ورفضك الهادئ بيحمي طاقتك.",
+"2029":"فرصة فنية أو إنسانية بتبلّش تكبر، وموهبتك بتبلّش تنلاحظ.",
+"2030":"حقيقة تجنّبتها بتوقف قدامك، ومواجهتك إلها بتحرّرك.",
+"2031":"شخص عملي بيكمّل حلمك، وتعاونك معو بيحوّل الفكرة لشي ملموس.",
+"2032":"العيلة بتطلب منك حنية أكتر، ووجودك بيفرق أكتر من أي حل مادي.",
+"2033":"حدسك بيوصلك لقرار صح، وهاد بينلاحظ ويجيبلك تقدير.",
+"2034":"تغيير بسيط بنومك بيرفع طاقتك، وهاد بيفرق بكل شي.",
+"2035":"مشروع حلمتو من سنين بيبلّش يدفع، ودخلك منو بيثبت.",
+"2036":"بتحتاج تبعد عن ناس بتستنزفك، والهدوء بيرجّعلك توازنك.",
+"2037":"ناس جدد بيدخلوا حياتك، وواحد فيهم بيفهمك بلا ما تحكي.",
+"2038":"مسؤولية إنسانية بتوصل، وعطاؤك بيأثر على ناس كتير.",
+"2039":"صبرك وحلمك بيوصلوا لنتيجة، وبتشوف إن الحدس كان دليلك الصح.",
+"2040":"حياتك بتستقر، والمطلوب تحمي حلمك بحدود واضحة."
+};
+window.LONG=window.LONG||{};
+window.LONG.en=window.LONG.en||{intro:{},signs:{}};
+window.LONG.en.intro={
+"2028":"A year of consolidation: what you built last year needs order before it grows.",
+"2029":"A year of expansion: doors open quickly, and you must choose the right one just as quickly.",
+"2030":"A year of confrontation: what you postponed stands in front of you, and the answer starts with honesty.",
+"2031":"A year of cooperation: you will not get there alone, and the right person matters more than extra effort.",
+"2032":"A year of roots: home and family return as priorities, and one family decision changes a lot.",
+"2033":"A year of rise: your effort becomes visible, and recognition arrives from an official or professional direction.",
+"2034":"A year of quiet shift: small changes accumulate and redirect the whole path.",
+"2035":"A year of return: old projects begin to pay, but you must protect what you gained.",
+"2036":"A year of distance: you need space to sort your priorities, and calm brings your clarity back.",
+"2037":"A year of opening: new people and new ideas enter your life, and the old takes a different place.",
+"2038":"A year of responsibility: your role grows, and the decision you make now stays with you for years.",
+"2039":"A year of harvest: you see the result of long patience and feel the effort was deserved.",
+"2040":"A year of stability: the cycle closes, and you are asked to protect what you reached rather than start again."
+};
+window.LONG.en.signs.aries={
+"2028":"Work asks you to settle old paperwork, and that opens a small but steady financial door.",
+"2029":"A new project starts fast, and the first two months set the result for the whole year.",
+"2030":"An old dispute returns to the table, and your clear confrontation ends it in your favour.",
+"2031":"A calm person covers a gap you have, and working with them saves you a year of strain.",
+"2032":"Family asks for a decision about where you live or a large expense, and your choice affects everyone.",
+"2033":"A new responsibility arrives unrequested, and it is the one that opens your promotion.",
+"2034":"Your daily habits shift quietly, and two years later you feel the difference in health and mood.",
+"2035":"Extra income from a side project becomes steady, and your first financial decision locks that gain in.",
+"2036":"You feel the need to stay quiet and listen, and the calm returns a clear plan to you.",
+"2037":"A new contact changes how you see your profession and interests you in something unexpected.",
+"2038":"A leadership role lands on you, and people begin to rely on you daily.",
+"2039":"A project you started years ago reaches a tangible result, and people acknowledge your effort.",
+"2040":"Your position settles, and you are asked to protect what you reached instead of opening a new fight."
+};
+window.LONG.en.signs.taurus={
+"2028":"Your money needs a clear budget, and writing the numbers down saves you repeated small losses.",
+"2029":"An opportunity that improves household income arrives through someone close, and your yes matters.",
+"2030":"Your boundaries with people become the topic, and a calm refusal ends a long disagreement.",
+"2031":"A partner or colleague covers your weak point, and accepting help shortens the road.",
+"2032":"Home takes most of your energy, and one small change in the space settles your head.",
+"2033":"Patience with routine work produces a promotion, and official recognition reaches you.",
+"2034":"A simple decision about one daily habit changes your health for years, so do not dismiss it.",
+"2035":"An old investment begins to pay, and you must keep the gain instead of spending it all.",
+"2036":"You need time alone without noise, and rest returns your judgement to you.",
+"2037":"New people enter through work, and one of them becomes a lifelong friend.",
+"2038":"A larger financial responsibility arrives with more control, and it teaches you to manage without fear.",
+"2039":"Your effort over past years becomes visible to everyone, and it opens financial stability.",
+"2040":"Your life leans toward calm and steadiness, and you must not let anyone disturb that peace."
+};
+window.LONG.en.signs.gemini={
+"2028":"Your ideas need execution rather than talk, and a written plan turns the idea into a project.",
+"2029":"Travel or movement opens an opportunity you did not calculate, and your flexibility saves the moment.",
+"2030":"Your silence in one specific place protects you from a dispute that is not yours, and that is the right call.",
+"2031":"Working with a team gets you a faster result, and one member reveals a blind spot.",
+"2032":"Family asks for more of your presence, and short focused time is enough.",
+"2033":"A word you said in a meeting reaches the right ear, and it opens a professional door.",
+"2034":"Your attention spreads across too much, and cutting commitments restores your output.",
+"2035":"A skill you learned years ago starts earning, so invest in it seriously for a while.",
+"2036":"You feel the need to travel or change the atmosphere, and a small change restores your enthusiasm.",
+"2037":"New people open a wider horizon for you, and one of them becomes a project partner.",
+"2038":"A larger communication responsibility arrives, and your words represent other people, so stay precise.",
+"2039":"A content or communication project reaches a wider audience, and your effort gets clear recognition.",
+"2040":"Your life settles without losing its movement, and you are asked to choose one place that feels like home."
+};
+window.LONG.en.signs.cancer={
+"2028":"Your home takes a new order, and that order eases several people around you.",
+"2029":"Extra income arrives from a home or family project, and it becomes steady over time.",
+"2030":"Delayed feelings ask to be spoken, and honesty protects a relationship you value.",
+"2031":"Someone in the family supports you when you need it, and your thanks strengthens the bond.",
+"2032":"A decision about the house or land takes time, and rushing raises the price.",
+"2033":"Your effort in holding people together produces appreciation, and official recognition reaches you.",
+"2034":"A small change in your daily routine improves sleep and mood clearly.",
+"2035":"A project you began with care for people starts returning material good to you.",
+"2036":"You need distance from family noise to sort yourself, and coming back is calmer.",
+"2037":"New people become like family, and one of them fills an old absence.",
+"2038":"Your role in the family grows, and your decision protects people who cannot defend themselves.",
+"2039":"Family stability arrives after years of worry, and it returns your energy.",
+"2040":"Your home becomes your centre of rest, and you must stop carrying responsibility for everyone."
+};
+window.LONG.en.signs.leo={
+"2028":"Work acknowledges you publicly, and that lifts your confidence and brings new requests.",
+"2029":"A visibility opportunity or a large project opens a wider audience, and your choice of details matters.",
+"2030":"A dispute about dignity or position stands in front of you, and your calm handling raises your value more.",
+"2031":"Someone complements your public image, and working together reaches a result you cannot reach alone.",
+"2032":"Family asks for more of your time, and your simple presence matters more than gifts.",
+"2033":"Your effort takes the shape of a promotion or a title, and people begin to speak of you with respect.",
+"2034":"A decision about your appearance or lifestyle changes how you see yourself, and it is the right one.",
+"2035":"Income comes from an old talent you started using again, and it opens a new financial door.",
+"2036":"You need distance from the spotlight for a while, and quiet restores your real enthusiasm.",
+"2037":"New people admire you and support you, and one of them becomes an honest mirror.",
+"2038":"A leadership responsibility arrives, and people expect a hard decision from you, so take your time.",
+"2039":"A project you made public years ago reaches a large result, and the credit belongs to you.",
+"2040":"Your standing settles, and you are asked to keep your dignity without losing the people around you."
+};
+window.LONG.en.signs.virgo={
+"2028":"Small details at work make a large difference, and your attention saves you a loss.",
+"2029":"A chance to improve income arrives through a precise skill of yours, and organising it raises its value.",
+"2030":"Your self-criticism stands in your way, and the real confrontation is accepting the gap.",
+"2031":"A precise colleague completes your work, and accepting help shortens a long stretch.",
+"2032":"Ordering the house takes time, and that order reflects on the family's comfort.",
+"2033":"Your precision is noticed by a senior person, and it opens a wider responsibility.",
+"2034":"A small change in eating or sleep improves your energy without great effort.",
+"2035":"A small project you began with clear organisation starts to pay, and its profit holds.",
+"2036":"You need to step back from details and see the big picture, and that eases you.",
+"2037":"New people enter through learning, and one of them teaches you something important.",
+"2038":"A larger organisational responsibility arrives, and people's trust rests on your precision.",
+"2039":"Patience with work nobody saw produces a clear result, and people acknowledge it.",
+"2040":"Your life becomes ordered, and you must not let order block spontaneity."
+};
+window.LONG.en.signs.libra={
+"2028":"Sorting your relationships takes time, and clarity with people frees you from many calculations.",
+"2029":"A partnership starts fast and opens an income door, and your clear condition protects the agreement.",
+"2030":"A decision you postponed about someone close stands in front of you, and silence raises the price.",
+"2031":"Your mediation between people opens a door of trust, and one of them repays you through work.",
+"2032":"Family asks you to balance home and work, and balance is a decision, not luck.",
+"2033":"Your sense of fairness is noticed by a senior person, and it brings you a calmer professional place.",
+"2034":"A small change in your space or where you sit settles your nerves more than you expect.",
+"2035":"An old agreement starts returning money, and your budgeting locks that gain in.",
+"2036":"You need time without decisions, and calm restores your ability to choose.",
+"2037":"New people bring a missing balance into your life, and one of them understands you without explanation.",
+"2038":"A shared decision becomes your responsibility, and your choice confirms your reputation as fair.",
+"2039":"A relationship you worked on reaches a satisfying result, and you see the patience was right.",
+"2040":"Your life leans toward stability, and you must choose for your own comfort rather than pleasing everyone."
+};
+window.LONG.en.signs.scorpio={
+"2028":"An old matter closes this year, and the relief after it is felt in your body.",
+"2029":"A financial opportunity comes from information that reaches you, and using it wisely matters.",
+"2030":"A confrontation with someone close settles a relationship, and honesty saves what deserves saving.",
+"2031":"A strong person supports you in a weak moment, and accepting help counts as strength.",
+"2032":"A decision about home or family takes energy, and patience with it returns your stability.",
+"2033":"Effort you made quietly is noticed, and an offer or promotion reaches you officially.",
+"2034":"Old habits change quietly, and after a while you feel like a better version of yourself.",
+"2035":"A project you began privately starts to pay, and its profit orders your finances.",
+"2036":"You need to stay quiet and watch, and calm observation reveals someone's intention.",
+"2037":"New people enter through trust, and one of them becomes real support.",
+"2038":"Your role becomes larger with a hard responsibility, and your decision protects many people.",
+"2039":"Your long patience produces a strong result, and people acknowledge your value.",
+"2040":"Your situation settles after years of shifting, and you must protect what you gained."
+};
+window.LONG.en.signs.sagittarius={
+"2028":"Fixing your plans shows you which promise to drop, and that decision saves time.",
+"2029":"Travel or study opens a professional door, and how you use the chance shapes the coming years.",
+"2030":"An old promise binds you, and keeping it builds your reputation more than a pleasant word.",
+"2031":"Someone from another culture completes your way of thinking, and working together opens a new market.",
+"2032":"Family needs more stability from you, and deciding to stay in one place eases them.",
+"2033":"Your freedom of speech is noticed by a senior person, and it brings an invitation to a large project.",
+"2034":"A small change in your schedule restores your enthusiasm, and fixing your sleep matters a lot.",
+"2035":"An investment in learning starts to pay, and a new skill opens extra income.",
+"2036":"You need to reduce movement for a while, and stillness returns your focus.",
+"2037":"New people widen your horizon, and one of them accompanies you on a long project.",
+"2038":"A teaching or guiding responsibility arrives, and your words affect other people's paths.",
+"2039":"An old dream reaches a tangible stage, and you see the pursuit was worth it.",
+"2040":"Your life settles in one place, and you must choose stability without feeling you lost your freedom."
+};
+window.LONG.en.signs.capricorn={
+"2028":"Your effort orders your financial foundations, and your decision to spend less locks that order in.",
+"2029":"A larger work opportunity arrives, and your added responsibility begins to produce money.",
+"2030":"Old pressure from a superior stands in front of you, and your clear boundaries protect you.",
+"2031":"A business partner covers a gap of yours, and dividing tasks saves you a year.",
+"2032":"A family responsibility arrives, and your decision about the house affects coming years.",
+"2033":"Your effort is noticed by an official body, and a promotion or new contract reaches you.",
+"2034":"A small change in how you work raises your output, and organising your time matters.",
+"2035":"A long project you began with patience starts to pay, and the profit holds with time.",
+"2036":"You need rest without guilt, and rest returns your right decision to you.",
+"2037":"New people enter through professional circles, and one of them becomes a partner.",
+"2038":"Your role becomes a reference for many people, and your decision sets a whole team's path.",
+"2039":"Your long patience reaches a large result, and people acknowledge your steadiness.",
+"2040":"Your position settles, and you must enjoy it instead of chasing a new goal immediately."
+};
+window.LONG.en.signs.aquarius={
+"2028":"Your ideas need order, and a written plan turns the idea into something tangible.",
+"2029":"An opportunity through your network opens a door, and working with a new team makes the difference.",
+"2030":"A dispute over an opinion stands in front of you, and your calm lets your word arrive.",
+"2031":"Someone unlike you completes your thinking, and accepting the difference opens a result.",
+"2032":"Family asks for your presence, and regular presence eases people who love you.",
+"2033":"Your different thinking is noticed, and an unconventional work offer reaches you.",
+"2034":"A small change in your habits improves your relationships, and that restores your comfort.",
+"2035":"A technical or collective project starts to pay, and your income from it holds.",
+"2036":"You need time away from noise, and quiet restores your clarity.",
+"2037":"New people enter through a shared interest, and one of them becomes a friend.",
+"2038":"A collective responsibility arrives, and your decision affects a whole group, not only you.",
+"2039":"An idea you raised years ago becomes real, and people admit you were ahead of your time.",
+"2040":"Your life settles, and you must choose people who understand you instead of always explaining yourself."
+};
+window.LONG.en.signs.pisces={
+"2028":"Your boundaries with people need clarity, and a calm refusal protects your energy.",
+"2029":"An artistic or human opportunity begins to grow, and your talent starts to be noticed.",
+"2030":"A truth you avoided stands in front of you, and facing it sets you free.",
+"2031":"A practical person completes your dream, and working together turns the idea into something real.",
+"2032":"Family asks for more tenderness, and your presence matters more than any material solution.",
+"2033":"Your intuition leads you to the right decision, and that is noticed and brings appreciation.",
+"2034":"A small change in sleep raises your energy, and that changes everything.",
+"2035":"A project you dreamed of for years starts to pay, and income from it holds.",
+"2036":"You need distance from people who drain you, and calm restores your balance.",
+"2037":"New people enter your life, and one of them understands you without words.",
+"2038":"A human responsibility arrives, and your giving affects many people.",
+"2039":"Your patience and your dream reach a result, and you see intuition was the right guide.",
+"2040":"Your life settles, and you must protect your dream with clear boundaries."
+};
+window.LONG=window.LONG||{};
+window.LONG.de=window.LONG.de||{intro:{},signs:{}};
+window.LONG.de.intro={
+"2028":"Ein Jahr der Festigung: Was du letztes Jahr gebaut hast, braucht Ordnung, bevor es wächst.",
+"2029":"Ein Jahr der Ausweitung: Türen öffnen sich schnell, und du musst genauso schnell die richtige wählen.",
+"2030":"Ein Jahr der Konfrontation: Was du aufgeschoben hast, steht vor dir, und die Antwort beginnt mit Ehrlichkeit.",
+"2031":"Ein Jahr der Zusammenarbeit: Allein kommst du nicht hin, und der richtige Mensch zählt mehr als mehr Anstrengung.",
+"2032":"Ein Jahr der Wurzeln: Haus und Familie werden wieder wichtig, und eine Familienentscheidung verändert viel.",
+"2033":"Ein Jahr des Aufstiegs: Deine Anstrengung wird sichtbar, und Anerkennung kommt von offizieller oder beruflicher Seite.",
+"2034":"Ein Jahr der leisen Wende: Kleine Veränderungen sammeln sich und richten den ganzen Weg neu aus.",
+"2035":"Ein Jahr des Ertrags: Alte Projekte beginnen zu zahlen, aber du musst schützen, was du gewonnen hast.",
+"2036":"Ein Jahr der Distanz: Du brauchst Abstand, um deine Prioritäten zu ordnen, und Ruhe bringt dir Klarheit zurück.",
+"2037":"Ein Jahr der Öffnung: Neue Menschen und Ideen kommen in dein Leben, und das Alte bekommt einen anderen Platz.",
+"2038":"Ein Jahr der Verantwortung: Deine Rolle wächst, und die Entscheidung von jetzt bleibt Jahre bei dir.",
+"2039":"Ein Jahr der Ernte: Du siehst das Ergebnis langer Geduld und fühlst, dass die Mühe verdient war.",
+"2040":"Ein Jahr der Stabilität: Der Kreis schließt sich, und du sollst bewahren, was du erreicht hast, statt neu zu beginnen."
+};
+window.LONG.de.signs.aries={
+"2028":"Die Arbeit verlangt, alte Papiere zu ordnen, und das öffnet eine kleine, aber stabile finanzielle Tür.",
+"2029":"Ein neues Projekt startet schnell, und die ersten zwei Monate bestimmen das Ergebnis des Jahres.",
+"2030":"Ein alter Streit kommt zurück auf den Tisch, und deine klare Konfrontation beendet ihn zu deinen Gunsten.",
+"2031":"Ein ruhiger Mensch füllt eine Lücke bei dir, und die Zusammenarbeit spart dir ein Jahr Anstrengung.",
+"2032":"Die Familie will eine Entscheidung über Wohnort oder eine große Ausgabe, und deine Wahl betrifft alle.",
+"2033":"Eine neue Verantwortung kommt ungefragt, und genau sie öffnet deine Beförderung.",
+"2034":"Deine täglichen Gewohnheiten ändern sich leise, und zwei Jahre später spürst du den Unterschied.",
+"2035":"Zusätzliches Einkommen aus einem Nebenprojekt wird stabil, und deine erste Finanzentscheidung sichert es.",
+"2036":"Du spürst das Bedürfnis, still zu sein und zuzuhören, und die Ruhe bringt dir einen klaren Plan zurück.",
+"2037":"Ein neuer Kontakt verändert deinen Blick auf den Beruf und weckt Interesse an etwas Unerwartetem.",
+"2038":"Eine Führungsrolle landet bei dir, und Menschen beginnen, täglich auf dich zu bauen.",
+"2039":"Ein Projekt von vor Jahren erreicht ein greifbares Ergebnis, und man erkennt deine Mühe an.",
+"2040":"Deine Lage festigt sich, und du sollst bewahren, was du erreicht hast, statt einen neuen Kampf zu beginnen."
+};
+window.LONG.de.signs.taurus={
+"2028":"Dein Geld braucht ein klares Budget, und das Aufschreiben der Zahlen erspart dir kleine Wiederholungsverluste.",
+"2029":"Eine Chance für das Haushaltseinkommen kommt über einen nahen Menschen, und dein Ja ist entscheidend.",
+"2030":"Deine Grenzen gegenüber Menschen werden zum Thema, und ein ruhiges Nein beendet einen langen Streit.",
+"2031":"Ein Partner oder Kollege deckt deine schwache Stelle, und Hilfe anzunehmen verkürzt den Weg.",
+"2032":"Das Zuhause nimmt fast deine ganze Kraft, und eine kleine Veränderung im Raum beruhigt deinen Kopf.",
+"2033":"Geduld mit Routinearbeit bringt eine Beförderung, und offizielle Anerkennung erreicht dich.",
+"2034":"Eine einfache Entscheidung über eine tägliche Gewohnheit verändert deine Gesundheit für Jahre.",
+"2035":"Eine alte Investition beginnt zu zahlen, und du musst den Gewinn behalten statt alles auszugeben.",
+"2036":"Du brauchst Zeit allein ohne Lärm, und Ruhe gibt dir dein Urteil zurück.",
+"2037":"Neue Menschen kommen über die Arbeit, und einer wird ein Freund fürs Leben.",
+"2038":"Eine größere finanzielle Verantwortung kommt mit mehr Kontrolle und lehrt dich, ohne Angst zu führen.",
+"2039":"Deine Mühe der letzten Jahre wird für alle sichtbar, und sie öffnet finanzielle Stabilität.",
+"2040":"Dein Leben neigt zu Ruhe und Beständigkeit, und du darfst niemanden diesen Frieden stören lassen."
+};
+window.LONG.de.signs.gemini={
+"2028":"Deine Ideen brauchen Umsetzung statt Rede, und ein geschriebener Plan macht aus der Idee ein Projekt.",
+"2029":"Reise oder Bewegung öffnet eine Chance, die du nicht eingeplant hast, und deine Flexibilität rettet den Moment.",
+"2030":"Dein Schweigen an einer bestimmten Stelle schützt dich vor einem Streit, der nicht deiner ist.",
+"2031":"Die Arbeit im Team bringt ein schnelleres Ergebnis, und ein Mitglied zeigt dir einen blinden Fleck.",
+"2032":"Die Familie will mehr von deiner Anwesenheit, und kurze, konzentrierte Zeit reicht.",
+"2033":"Ein Wort in einer Sitzung erreicht das richtige Ohr, und es öffnet eine berufliche Tür.",
+"2034":"Deine Aufmerksamkeit verteilt sich zu weit, und weniger Verpflichtungen bringen deine Leistung zurück.",
+"2035":"Eine Fähigkeit von vor Jahren beginnt zu verdienen, also investiere eine Zeit lang ernsthaft.",
+"2036":"Du spürst den Wunsch zu reisen oder die Umgebung zu wechseln, und eine kleine Änderung bringt Schwung zurück.",
+"2037":"Neue Menschen öffnen dir einen weiteren Horizont, und einer wird Projektpartner.",
+"2038":"Eine größere Verantwortung für Kommunikation kommt, und deine Worte vertreten andere, also bleib genau.",
+"2039":"Ein Projekt in Inhalt oder Kommunikation erreicht ein größeres Publikum, und deine Mühe wird anerkannt.",
+"2040":"Dein Leben festigt sich ohne seine Bewegung zu verlieren, und du sollst einen Ort wählen, der sich wie Heimat anfühlt."
+};
+window.LONG.de.signs.cancer={
+"2028":"Dein Zuhause bekommt eine neue Ordnung, und diese Ordnung entlastet mehrere Menschen um dich.",
+"2029":"Zusätzliches Einkommen kommt aus einem Haus- oder Familienprojekt und wird mit der Zeit stabil.",
+"2030":"Aufgeschobene Gefühle wollen ausgesprochen werden, und Ehrlichkeit schützt eine wertvolle Beziehung.",
+"2031":"Jemand aus der Familie stützt dich, wenn du es brauchst, und dein Dank stärkt die Bindung.",
+"2032":"Eine Entscheidung über Haus oder Grundstück braucht Zeit, und Eile erhöht den Preis.",
+"2033":"Deine Mühe, Menschen zusammenzuhalten, bringt Anerkennung, und sie erreicht dich offiziell.",
+"2034":"Eine kleine Änderung im Tagesablauf verbessert Schlaf und Stimmung deutlich.",
+"2035":"Ein Projekt, das du mit Fürsorge begonnen hast, beginnt dir materiell zurückzugeben.",
+"2036":"Du brauchst Abstand vom Familientrubel, um dich zu ordnen, und die Rückkehr ist ruhiger.",
+"2037":"Neue Menschen werden wie Familie, und einer füllt eine alte Lücke.",
+"2038":"Deine Rolle in der Familie wächst, und deine Entscheidung schützt Menschen, die sich nicht wehren können.",
+"2039":"Familiäre Stabilität kommt nach Jahren der Sorge und gibt dir deine Kraft zurück.",
+"2040":"Dein Zuhause wird dein Zentrum der Ruhe, und du musst aufhören, Verantwortung für alle zu tragen."
+};
+window.LONG.de.signs.leo={
+"2028":"Die Arbeit erkennt dich öffentlich an, und das hebt dein Vertrauen und bringt neue Anfragen.",
+"2029":"Eine Gelegenheit für Sichtbarkeit oder ein großes Projekt öffnet ein größeres Publikum.",
+"2030":"Ein Streit über Würde oder Position steht vor dir, und dein ruhiger Umgang hebt deinen Wert stärker.",
+"2031":"Jemand ergänzt dein öffentliches Bild, und gemeinsam erreicht ihr ein Ergebnis, das allein nicht möglich wäre.",
+"2032":"Die Familie will mehr Zeit von dir, und deine schlichte Anwesenheit zählt mehr als Geschenke.",
+"2033":"Deine Mühe nimmt die Form einer Beförderung oder eines Titels an, und man spricht mit Respekt von dir.",
+"2034":"Eine Entscheidung über Aussehen oder Lebensstil verändert dein Bild von dir, und sie ist richtig.",
+"2035":"Einkommen kommt aus einem alten Talent, das du wieder nutzt, und es öffnet eine neue Tür.",
+"2036":"Du brauchst eine Zeit ohne Scheinwerfer, und Ruhe bringt deine echte Begeisterung zurück.",
+"2037":"Neue Menschen bewundern und unterstützen dich, und einer wird ein ehrlicher Spiegel.",
+"2038":"Eine Führungsverantwortung kommt, und man erwartet eine harte Entscheidung, also nimm dir Zeit.",
+"2039":"Ein Projekt, das du vor Jahren öffentlich gemacht hast, erreicht ein großes Ergebnis, und der Verdienst ist deiner.",
+"2040":"Dein Ansehen festigt sich, und du sollst Würde halten, ohne Menschen um dich zu verlieren."
+};
+window.LONG.de.signs.virgo={
+"2028":"Kleine Details in der Arbeit machen einen großen Unterschied, und deine Aufmerksamkeit erspart dir Verlust.",
+"2029":"Eine Chance auf mehr Einkommen kommt über eine genaue Fähigkeit von dir, und Ordnung erhöht ihren Wert.",
+"2030":"Deine Selbstkritik steht dir im Weg, und die echte Konfrontation ist, die Lücke anzunehmen.",
+"2031":"Ein genauer Kollege ergänzt deine Arbeit, und Hilfe anzunehmen verkürzt eine lange Strecke.",
+"2032":"Das Ordnen des Hauses braucht Zeit, und diese Ordnung wirkt auf den Komfort der Familie.",
+"2033":"Deine Genauigkeit fällt einer leitenden Person auf, und sie öffnet dir größere Verantwortung.",
+"2034":"Eine kleine Änderung bei Essen oder Schlaf verbessert deine Energie ohne große Mühe.",
+"2035":"Ein kleines Projekt, das du klar organisiert begonnen hast, beginnt zu zahlen, und der Gewinn hält.",
+"2036":"Du musst von Details zurücktreten und das große Bild sehen, und das entlastet dich.",
+"2037":"Neue Menschen kommen über Lernen, und einer lehrt dich etwas Wichtiges.",
+"2038":"Eine größere organisatorische Verantwortung kommt, und das Vertrauen der Menschen ruht auf deiner Genauigkeit.",
+"2039":"Geduld mit Arbeit, die niemand sah, bringt ein klares Ergebnis, und man erkennt es an.",
+"2040":"Dein Leben wird geordnet, und du darfst nicht zulassen, dass Ordnung Spontaneität blockiert."
+};
+window.LONG.de.signs.libra={
+"2028":"Das Ordnen deiner Beziehungen braucht Zeit, und Klarheit mit Menschen befreit dich von vielen Rechnungen.",
+"2029":"Eine Partnerschaft beginnt schnell und öffnet eine Einkommenstür, und deine klare Bedingung schützt den Vertrag.",
+"2030":"Eine aufgeschobene Entscheidung über einen nahen Menschen steht vor dir, und Schweigen erhöht den Preis.",
+"2031":"Deine Vermittlung zwischen Menschen öffnet eine Tür des Vertrauens, und einer dankt es dir beruflich.",
+"2032":"Die Familie verlangt Balance zwischen Haus und Arbeit, und Balance ist eine Entscheidung, kein Zufall.",
+"2033":"Dein Sinn für Fairness fällt einer leitenden Person auf, und er bringt dir einen ruhigeren beruflichen Platz.",
+"2034":"Eine kleine Veränderung im Raum oder am Sitzplatz beruhigt deine Nerven stärker als erwartet.",
+"2035":"Ein alter Vertrag beginnt Geld zurückzugeben, und deine Budgetplanung sichert diesen Gewinn.",
+"2036":"Du brauchst Zeit ohne Entscheidungen, und Ruhe gibt dir die Fähigkeit zu wählen zurück.",
+"2037":"Neue Menschen bringen eine fehlende Balance in dein Leben, und einer versteht dich ohne Erklärung.",
+"2038":"Eine gemeinsame Entscheidung wird deine Verantwortung, und deine Wahl bestätigt deinen Ruf als fair.",
+"2039":"Eine Beziehung, an der du gearbeitet hast, erreicht ein gutes Ergebnis, und die Geduld war richtig.",
+"2040":"Dein Leben neigt zur Stabilität, und du sollst für deinen Komfort wählen statt alle zufriedenzustellen."
+};
+window.LONG.de.signs.scorpio={
+"2028":"Eine alte Sache schließt sich dieses Jahr, und die Erleichterung danach spürst du im Körper.",
+"2029":"Eine finanzielle Chance kommt aus einer Information, die dich erreicht, und ihr kluger Einsatz zählt.",
+"2030":"Eine Konfrontation mit einem nahen Menschen klärt eine Beziehung, und Ehrlichkeit rettet, was es wert ist.",
+"2031":"Ein starker Mensch stützt dich in einem schwachen Moment, und Hilfe anzunehmen ist Stärke.",
+"2032":"Eine Entscheidung über Haus oder Familie kostet Kraft, und Geduld bringt deine Stabilität zurück.",
+"2033":"Mühe, die du still geleistet hast, wird bemerkt, und ein Angebot oder eine Beförderung erreicht dich offiziell.",
+"2034":"Alte Gewohnheiten ändern sich leise, und nach einer Weile fühlst du dich wie eine bessere Version von dir.",
+"2035":"Ein Projekt, das du im Stillen begonnen hast, beginnt zu zahlen, und der Gewinn ordnet deine Finanzen.",
+"2036":"Du musst still sein und beobachten, und ruhiges Beobachten zeigt dir die Absicht eines Menschen.",
+"2037":"Neue Menschen kommen über Vertrauen, und einer wird echte Stütze.",
+"2038":"Deine Rolle wird größer mit einer harten Verantwortung, und deine Entscheidung schützt viele Menschen.",
+"2039":"Deine lange Geduld bringt ein starkes Ergebnis, und man erkennt deinen Wert an.",
+"2040":"Deine Lage festigt sich nach Jahren des Wechsels, und du sollst bewahren, was du gewonnen hast."
+};
+window.LONG.de.signs.sagittarius={
+"2028":"Das Ordnen deiner Pläne zeigt dir, welches Versprechen du lassen musst, und das spart Zeit.",
+"2029":"Reise oder Studium öffnet eine berufliche Tür, und wie du die Chance nutzt, prägt die nächsten Jahre.",
+"2030":"Ein altes Versprechen bindet dich, und es zu halten baut deinen Ruf stärker als ein schönes Wort.",
+"2031":"Jemand aus einer anderen Kultur ergänzt dein Denken, und die Zusammenarbeit öffnet einen neuen Markt.",
+"2032":"Die Familie braucht mehr Stabilität von dir, und der Entschluss zu bleiben entlastet sie.",
+"2033":"Deine freie Rede fällt einer leitenden Person auf, und sie bringt eine Einladung zu einem großen Projekt.",
+"2034":"Eine kleine Änderung im Zeitplan bringt deinen Schwung zurück, und dein Schlaf zählt dabei viel.",
+"2035":"Eine Investition ins Lernen beginnt zu zahlen, und eine neue Fähigkeit öffnet zusätzliches Einkommen.",
+"2036":"Du musst die Bewegung eine Zeit lang reduzieren, und Stille bringt deinen Fokus zurück.",
+"2037":"Neue Menschen erweitern deinen Horizont, und einer begleitet dich auf einem langen Projekt.",
+"2038":"Eine Verantwortung für Lehren oder Begleiten kommt, und deine Worte beeinflussen Wege anderer.",
+"2039":"Ein alter Traum erreicht eine greifbare Stufe, und du siehst, dass das Streben sich lohnte.",
+"2040":"Dein Leben festigt sich an einem Ort, und du sollst Stabilität wählen, ohne Freiheit verloren zu fühlen."
+};
+window.LONG.de.signs.capricorn={
+"2028":"Deine Mühe ordnet dein finanzielles Fundament, und die Entscheidung, weniger auszugeben, sichert es.",
+"2029":"Eine größere Arbeitsmöglichkeit kommt, und die zusätzliche Verantwortung beginnt Geld zu bringen.",
+"2030":"Alter Druck von einer vorgesetzten Person steht vor dir, und deine klaren Grenzen schützen dich.",
+"2031":"Ein Geschäftspartner füllt eine Lücke bei dir, und die Aufteilung der Aufgaben spart dir ein Jahr.",
+"2032":"Eine familiäre Verantwortung kommt, und deine Entscheidung über das Haus wirkt auf kommende Jahre.",
+"2033":"Deine Mühe wird von offizieller Stelle bemerkt, und eine Beförderung oder ein Vertrag erreicht dich.",
+"2034":"Eine kleine Änderung in deiner Arbeitsweise erhöht deine Leistung, und deine Zeitordnung zählt.",
+"2035":"Ein langes Projekt, das du geduldig begonnen hast, beginnt zu zahlen, und der Gewinn hält.",
+"2036":"Du brauchst Ruhe ohne Schuldgefühl, und Ruhe gibt dir deine richtige Entscheidung zurück.",
+"2037":"Neue Menschen kommen über berufliche Kreise, und einer wird Partner.",
+"2038":"Deine Rolle wird für viele zur Referenz, und deine Entscheidung bestimmt den Weg eines ganzen Teams.",
+"2039":"Deine lange Geduld erreicht ein großes Ergebnis, und man erkennt deine Beständigkeit an.",
+"2040":"Deine Position festigt sich, und du sollst sie genießen, statt sofort ein neues Ziel zu suchen."
+};
+window.LONG.de.signs.aquarius={
+"2028":"Deine Ideen brauchen Ordnung, und ein geschriebener Plan macht aus der Idee etwas Greifbares.",
+"2029":"Eine Chance über dein Netzwerk öffnet eine Tür, und die Arbeit mit einem neuen Team macht den Unterschied.",
+"2030":"Ein Streit über eine Meinung steht vor dir, und deine Ruhe lässt dein Wort ankommen.",
+"2031":"Jemand, der anders ist als du, ergänzt dein Denken, und die Annahme des Unterschieds öffnet ein Ergebnis.",
+"2032":"Die Familie will deine Anwesenheit, und regelmäßige Nähe entlastet Menschen, die dich lieben.",
+"2033":"Dein anderes Denken wird bemerkt, und ein ungewöhnliches Arbeitsangebot erreicht dich.",
+"2034":"Eine kleine Änderung deiner Gewohnheiten verbessert deine Beziehungen und gibt dir Ruhe zurück.",
+"2035":"Ein technisches oder gemeinsames Projekt beginnt zu zahlen, und dein Einkommen daraus hält.",
+"2036":"Du brauchst Zeit weg vom Lärm, und Ruhe bringt deine Klarheit zurück.",
+"2037":"Neue Menschen kommen über ein gemeinsames Interesse, und einer wird ein Freund.",
+"2038":"Eine gemeinsame Verantwortung kommt, und deine Entscheidung betrifft eine ganze Gruppe, nicht nur dich.",
+"2039":"Eine Idee, die du vor Jahren hattest, wird real, und man gibt zu, dass du deiner Zeit voraus warst.",
+"2040":"Dein Leben festigt sich, und du sollst Menschen wählen, die dich verstehen, statt dich immer zu erklären."
+};
+window.LONG.de.signs.pisces={
+"2028":"Deine Grenzen gegenüber Menschen brauchen Klarheit, und ein ruhiges Nein schützt deine Energie.",
+"2029":"Eine künstlerische oder menschliche Chance beginnt zu wachsen, und dein Talent wird bemerkt.",
+"2030":"Eine Wahrheit, die du gemieden hast, steht vor dir, und sie anzunehmen befreit dich.",
+"2031":"Ein praktischer Mensch ergänzt deinen Traum, und die Zusammenarbeit macht die Idee greifbar.",
+"2032":"Die Familie braucht mehr Zärtlichkeit, und deine Nähe zählt mehr als jede materielle Lösung.",
+"2033":"Deine Intuition führt dich zur richtigen Entscheidung, und das wird bemerkt und bringt Anerkennung.",
+"2034":"Eine kleine Änderung im Schlaf hebt deine Energie, und das verändert alles.",
+"2035":"Ein Projekt, von dem du Jahre geträumt hast, beginnt zu zahlen, und das Einkommen hält.",
+"2036":"Du brauchst Abstand von Menschen, die dich leeren, und Ruhe bringt dein Gleichgewicht zurück.",
+"2037":"Neue Menschen kommen in dein Leben, und einer versteht dich ohne Worte.",
+"2038":"Eine menschliche Verantwortung kommt, und dein Geben wirkt auf viele Menschen.",
+"2039":"Deine Geduld und dein Traum erreichen ein Ergebnis, und du siehst, dass Intuition der richtige Führer war.",
+"2040":"Dein Leben festigt sich, und du sollst deinen Traum mit klaren Grenzen schützen."
+};
+window.XUI={
+ar:{
+langNames:{ar:"العربية",en:"English",de:"Deutsch"},
+langLine:"الصفحة بثلاث لغات — العربية · Deutsch · English. بدّل اللغة من فوق بأي وقت.",
+navForecast:"التوقعات",navMore:"أقسام تانية",
+tabs2:{long:"٢٠٢٨ – ٢٠٤٠",dreams:"تفسير الأحلام",nums:"علم الأرقام",names:"معاني الأسماء",facts:"رموز وعناصر"},
+longTitle:"توقعات {s} من ٢٠٢٨ لحد ٢٠٤٠",
+longSub:"كل سنة إلها طبعها. اختار السنة وشوف شو بيخص برجك فيها، من غير تعقيد ومن غير وعود.",
+longPick:"اختار السنة",
+longNote:"التوقعات طويلة المدى قراءة عامة للتأمل، وما بتغني عن قرارك الشخصي.",
+dreamsTitle:"تفسير الأحلام",
+dreamsSub:"ثلاثين رمز منتشر بالأحلام، وكل واحد إلو معنى قريب من الحياة اليومية. دوّر على الرمز يلي شفتو.",
+dreamsSearch:"دوّر على رمز…",
+dreamsEmpty:"ما لقيت هالرمز. جرّب كلمة تانية متل ماء، بحر، طيران.",
+dreamsNote:"تفسير الأحلام بيعكس حالة الشخص وما في تفسير واحد ثابت لكل الناس، خدو كتأمل.",
+numsTitle:"علم الأرقام — رقم مسار حياتك",
+numsSub:"رقمك بيطلع من تاريخ ميلادك بالجمع، وهو بيعطي فكرة عن طبعك وطريقة قرارك.",
+numsBtn:"احسب رقمي",
+numsNeed:"اختار يوم وشهر وسنة الميلاد أول.",
+numsYour:"رقم مسار حياتك",
+numsHow:"طريقة الحساب: بنجمع أرقام التاريخ كلها، وبعدين منرجع نجمع الناتج لحد ما نوصل لرقم واحد، إلا إذا طلع ١١ أو ٢٢ فبيضلوا متل ما هنّي.",
+numsNote:"الأرقام للتأمل والترفيه، وما بتتخذ قرار مكانك.",
+namesTitle:"معاني الأسماء",
+namesSub:"أسماء شائعة بمعانيها وأصلها القريب، مع طبع بيرتبط فيها بالعادة. اختار اسم أو دوّر عليه.",
+namesSearch:"دوّر على اسم…",
+namesEmpty:"ما لقيت هالاسم بهاد القائمة. جرّب اسم تاني.",
+namesNote:"معاني الأسماء مبنية على الاستعمال الشائع، والطبع المذكور عادة اجتماعية مش حكم أكيد.",
+factsTitle:"رموز الأبراج والعناصر",
+factsSub:"لكل برج رمزو وعنصرو وحجرو ولونو، ومعاه توافقو مع الأبراج التانية. اختار برجك من فوق وشوف تفاصيلو.",
+lStone:"الحجر",lColor:"اللون",lDay:"اليوم",lNum:"الرقم",lCompat:"التوافق",lSym:"معنى الرمز",
+factsNote:"الأحجار والألوان تقاليد متوارثة بالثقافة الشعبية، وما إلها أثر علمي مثبت.",
+chartWheel:"خريطة البرج",
+chartWheelNote:"الدائرة بتبيّن مواقع الأبراج الاثني عشر وموقع الشمس التقريبي وقت ميلادك. الخريطة الكاملة بتحتاج ساعة ومكان الميلاد بدقة.",
+chartWheelSun:"الشمس",
+chartApprox:"تقريبي",
+backNote:"زر الرجوع بيرجّعك للقسم يلي كنت فيه قبل، وما بيطلعك من الصفحة."
+},
+en:{
+langNames:{ar:"العربية",en:"English",de:"Deutsch"},
+langLine:"This page is in three languages — العربية · Deutsch · English. Switch any time from the top.",
+navForecast:"Forecasts",navMore:"More sections",
+tabs2:{long:"2028 – 2040",dreams:"Dream meanings",nums:"Numerology",names:"Name meanings",facts:"Symbols & elements"},
+longTitle:"{s} from 2028 to 2040",
+longSub:"Every year has its own character. Pick a year and see what it brings your sign, without complications or promises.",
+longPick:"Choose a year",
+longNote:"Long-range reading is a general reflection and does not replace your own decision.",
+dreamsTitle:"Dream meanings",
+dreamsSub:"Thirty common dream symbols, each with a meaning close to daily life. Look up the one you saw.",
+dreamsSearch:"Search a symbol…",
+dreamsEmpty:"No symbol found. Try another word, such as water, sea or flying.",
+dreamsNote:"Dream meanings reflect a person's state, and no single reading fits everyone. Take it as reflection.",
+numsTitle:"Numerology — your life path number",
+numsSub:"Your number comes from adding your birth date, and it gives an idea of your character and how you decide.",
+numsBtn:"Calculate my number",
+numsNeed:"Choose your birth day, month and year first.",
+numsYour:"Your life path number",
+numsHow:"How it works: add all digits of the date, then keep adding the result until one digit remains, unless it is 11 or 22, which stay as they are.",
+numsNote:"Numbers are for reflection and entertainment and do not make decisions for you.",
+namesTitle:"Name meanings",
+namesSub:"Common names with their meaning and close origin, plus the character usually linked to them. Pick a name or search.",
+namesSearch:"Search a name…",
+namesEmpty:"That name is not on this list. Try another one.",
+namesNote:"Meanings follow common usage, and the character described is social habit, not a fixed rule.",
+factsTitle:"Zodiac symbols and elements",
+factsSub:"Every sign has its symbol, element, stone and colour, with its compatibility. Choose your sign above to see the details.",
+lStone:"Stone",lColor:"Colour",lDay:"Day",lNum:"Number",lCompat:"Compatible",lSym:"Symbol meaning",
+factsNote:"Stones and colours are inherited folk traditions without proven scientific effect.",
+chartWheel:"Your chart wheel",
+chartWheelNote:"The circle shows the twelve signs and the approximate position of the Sun at your birth. A full chart needs an exact birth time and place.",
+chartWheelSun:"Sun",
+chartApprox:"approximate",
+backNote:"The back button returns you to the section you were in before, without leaving the page."
+},
+de:{
+langNames:{ar:"العربية",en:"English",de:"Deutsch"},
+langLine:"Diese Seite gibt es in drei Sprachen — العربية · Deutsch · English. Wechsle jederzeit oben.",
+navForecast:"Prognosen",navMore:"Weitere Bereiche",
+tabs2:{long:"2028 – 2040",dreams:"Traumdeutung",nums:"Numerologie",names:"Namensbedeutung",facts:"Symbole & Elemente"},
+longTitle:"{s} von 2028 bis 2040",
+longSub:"Jedes Jahr hat seinen eigenen Charakter. Wähle ein Jahr und sieh, was es deinem Zeichen bringt, ohne Kompliziertes und ohne Versprechen.",
+longPick:"Jahr wählen",
+longNote:"Die Langzeitdeutung ist eine allgemeine Reflexion und ersetzt deine eigene Entscheidung nicht.",
+dreamsTitle:"Traumdeutung",
+dreamsSub:"Dreißig bekannte Traumsymbole, jedes mit einer Bedeutung nahe am Alltag. Suche das Symbol, das du gesehen hast.",
+dreamsSearch:"Symbol suchen…",
+dreamsEmpty:"Kein Symbol gefunden. Versuche ein anderes Wort, etwa Wasser, Meer oder Fliegen.",
+dreamsNote:"Traumbedeutungen spiegeln einen Zustand, und keine Deutung passt auf alle. Nimm es als Reflexion.",
+numsTitle:"Numerologie — deine Lebenszahl",
+numsSub:"Deine Zahl entsteht aus der Quersumme deines Geburtsdatums und gibt einen Hinweis auf Charakter und Entscheidungen.",
+numsBtn:"Meine Zahl berechnen",
+numsNeed:"Wähle zuerst Tag, Monat und Jahr der Geburt.",
+numsYour:"Deine Lebenszahl",
+numsHow:"So wird gerechnet: alle Ziffern des Datums addieren, dann die Summe erneut addieren, bis eine Ziffer bleibt, außer es ergibt 11 oder 22, die bleiben stehen.",
+numsNote:"Zahlen dienen der Reflexion und Unterhaltung und entscheiden nicht für dich.",
+namesTitle:"Namensbedeutungen",
+namesSub:"Häufige Namen mit Bedeutung und nächster Herkunft, dazu der oft verbundene Charakter. Wähle einen Namen oder suche.",
+namesSearch:"Namen suchen…",
+namesEmpty:"Dieser Name ist nicht in der Liste. Versuche einen anderen.",
+namesNote:"Bedeutungen folgen dem üblichen Gebrauch, und der genannte Charakter ist gesellschaftliche Gewohnheit, keine feste Regel.",
+factsTitle:"Tierkreiszeichen, Symbole und Elemente",
+factsSub:"Jedes Zeichen hat Symbol, Element, Stein und Farbe, dazu seine Kompatibilität. Wähle oben dein Zeichen für die Details.",
+lStone:"Stein",lColor:"Farbe",lDay:"Tag",lNum:"Zahl",lCompat:"Kompatibel",lSym:"Bedeutung des Symbols",
+factsNote:"Steine und Farben sind überlieferte Volkstraditionen ohne belegte wissenschaftliche Wirkung.",
+chartWheel:"Dein Horoskoprad",
+chartWheelNote:"Der Kreis zeigt die zwölf Zeichen und die ungefähre Position der Sonne zu deiner Geburt. Ein vollständiges Horoskop braucht genaue Geburtszeit und Ort.",
+chartWheelSun:"Sonne",
+chartApprox:"ungefähr",
+backNote:"Die Zurück-Taste bringt dich in den vorigen Bereich zurück, ohne die Seite zu verlassen."
+}
+};
 /* ===== app ===== */
 const SIGNS=[
 {id:"aries",sym:"♈\uFE0E",s:[3,21],e:[4,19]},
@@ -897,6 +1905,8 @@ const SIGNS=[
 {id:"pisces",sym:"♓\uFE0E",s:[2,19],e:[3,20]}
 ];
 const DATA={ar:window.AR,en:window.EN,de:window.DE};
+const ELC={fire:"#C8794E",earth:"#8FA36A",air:"#7E9AC8",water:"#5E93B0"};
+const ROUTES=["annual","monthly","weekly","daily","long","chart","dreams","nums","names","facts"];
 
 /* extra chart copy */
 const CHART={
@@ -926,11 +1936,11 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-let lang="ar", sign="aries", tab="annual", mSel=null, dSel=1, detected=null;
-let dVals=[null,null,null];
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,detected:null,year:2028,dq:"",nq:"",cres:null,nres:null};
 
 const $=s=>document.querySelector(s);
-const T=()=>DATA[lang], U=()=>DATA[lang].ui;
+const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
+const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang];
 
 function signIndex(id){return SIGNS.findIndex(s=>s.id===id)}
 function signFromDate(m,d){
@@ -943,9 +1953,10 @@ function signFromDate(m,d){
 }
 function h(a,b,c){let s=a+"|"+b+"|"+c,v=2166136261;for(let i=0;i<s.length;i++){v^=s.charCodeAt(i);v=Math.imul(v,16777619);}v^=v>>>13;v=Math.imul(v,2246822507);v^=v>>>16;return Math.abs(v)}
 function pick(arr,i){return arr[Math.abs(i)%arr.length]}
+function esc(s){return String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]))}
 
 function partsFor(kind,si,idx,seed){
-  const D=T(), S=D.signs[sign], core=S.core, O=D.openers, C=D.closers, n=core.length;
+  const D=T(), SS=D.signs[S.sign], core=SS.core, O=D.openers, C=D.closers, n=core.length;
   const K=kind.length+seed*11;
   const id=(k)=>h(si,idx,K+k)%n;
   const seen=[];
@@ -960,100 +1971,249 @@ function uniqText(kind,si,idx,used){
   do{ p=partsFor(kind,si,idx,seed); key=p.join("|"); seed++; }while(used.has(key)&&seed<60);
   used.add(key); return p;
 }
-function adviceOf(S){
-  const m={ar:"أهم نصيحة:",en:"Main advice:",de:"Wichtigster Rat:"}[lang];
-  const i=S.annual.indexOf(m);
-  return i>=0? S.annual.slice(i+m.length).trim() : S.core[3];
+function adviceOf(SS){
+  const m={ar:"أهم نصيحة:",en:"Main advice:",de:"Wichtigster Rat:"}[S.lang];
+  const i=SS.annual.indexOf(m);
+  return i>=0? SS.annual.slice(i+m.length).trim() : SS.core[3];
 }
-function esc(s){return String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]))}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7)}
 
+/* ---------- chrome ---------- */
 function renderChrome(){
-  const u=U(), D=T();
-  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.body.dir=lang==="ar"?"rtl":"ltr";
+  const u=U(), D=T(), x=X();
+  document.documentElement.lang=S.lang; document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
+  document.body.dir=S.lang==="ar"?"rtl":"ltr";
   $("#brandSub").textContent=u.brandSub; $("#kick").textContent=u.kick;
   $("#h1").textContent=u.h1; $("#sub").textContent=u.sub;
   $("#bdayLabel").textContent=u.bdayLabel; $("#dGo").textContent=u.dGo;
-  $("#footNote").innerHTML=esc(u.foot);
+  $("#footNote").innerHTML=esc(u.foot)+'<br><span style="opacity:.72">'+esc(x.backNote)+'</span>';
   $("#waBtn").textContent=u.wa+" ↗";
   document.title="Elias Spirit | "+u.h1;
-  // day / month selects
+  $("#langLine").textContent=x.langLine;
+  $("#heroLangs").innerHTML=["ar","en","de"].map(k=>`<button class="hl${k===S.lang?" on":""}" data-lang="${k}">${esc(x.langNames[k])}</button>`).join("");
+  document.querySelectorAll(".lb").forEach(b=>{b.classList.toggle("on",b.dataset.lang===S.lang);});
   const dSelEl=$("#dDay"), mSelEl=$("#dMonth");
   const keep=[dSelEl.value,mSelEl.value,$("#dYear").value];
   dSelEl.innerHTML="<option value=''>"+u.day+"</option>"+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
   mSelEl.innerHTML="<option value=''>"+u.month+"</option>"+u.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
   $("#dYear").placeholder="1995";
   if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
-  if(detected){ const u2=U(); $("#dRes").innerHTML=esc(u2.yourSign)+": <b>"+esc(D.signs[detected].n)+" "+SIGNS[signIndex(detected)].sym+"</b>"; }
-  // tabs
-  const tabs=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["chart",u.tabs.chart]];
-  $("#tabs").innerHTML=tabs.map(([k,l])=>`<button class="tb${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
-  // lang buttons
-  document.querySelectorAll(".lb").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
-  // sign grid
-  $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
+  if(S.detected){ $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(D.signs[S.detected].n)+" "+SIGNS[signIndex(S.detected)].sym+"</b>"; }
+  const t1=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily]];
+  const t2=[["long",x.tabs2.long],["chart",u.tabs.chart],["dreams",x.tabs2.dreams],["nums",x.tabs2.nums],["names",x.tabs2.names],["facts",x.tabs2.facts]];
+  $("#navLbl1").textContent=x.navForecast; $("#navLbl2").textContent=x.navMore;
+  $("#tabs1").innerHTML=t1.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+  $("#tabs2").innerHTML=t2.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+  $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===S.sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
 }
 
+/* ---------- forecast sections ---------- */
 function renderAnnual(){
-  const u=U(), D=T(), S=D.signs[sign], s=SIGNS[signIndex(sign)];
-  const title=u.annualTitle.replace("{s}",S.n);
+  const u=U(), D=T(), SS=D.signs[S.sign], s=SIGNS[signIndex(S.sign)];
+  const title=u.annualTitle.replace("{s}",SS.n);
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
-  <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(S.dates)} · ${esc(u.elems[S.el])} · ${esc(u.mods[S.mod])}</div>
-  <p style="margin-top:14px">${esc(S.annual)}</p><p>${esc(S.annual2||"")}</p></div>`;
+  <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
+  <p style="margin-top:14px">${esc(SS.annual)}</p><p>${esc(SS.annual2||"")}</p></div>`;
 }
-
 function renderMonthly(){
-  const u=U(), D=T(), S=D.signs[sign];
-  if(mSel===null) mSel=0;
-  const chips=u.months.map((m,i)=>`<button class="chip${i===mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
-  const _u=new Set(), si=signIndex(sign); let parts=[];
-  for(let i=0;i<12;i++){const p=uniqText("month",si,i,_u); if(i===mSel) parts=p;}
-  const title=u.monthTitle.replace("{s}",S.n).replace("{m}",u.months[mSel]);
+  const u=U(), D=T(), SS=D.signs[S.sign];
+  const chips=u.months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
+  const _u=new Set(), si=signIndex(S.sign); let parts=[];
+  for(let i=0;i<12;i++){const p=uniqText("month",si,i,_u); if(i===S.mSel) parts=p;}
+  const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]);
   $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
-
 function renderWeekly(){
-  const u=U(), D=T(), S=D.signs[sign];
+  const u=U(), D=T(), SS=D.signs[S.sign];
   const wk=isoWeek(new Date());
-  const _u=new Set(), si=signIndex(sign);
+  const _u=new Set(), si=signIndex(S.sign);
   const c1=uniqText("week",si,wk,_u), c2=uniqText("week",si,wk+1,_u);
-  const t1=u.weekTitle.replace("{s}",S.n);
-  const t2=u.nextWeek.replace("{s}",S.n);
+  const t1=u.weekTitle.replace("{s}",SS.n), t2=u.nextWeek.replace("{s}",SS.n);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
   <p style="margin-top:12px">${c1.map(esc).join(" ")}</p></div>
   <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>
   <div class="meta">${esc(u.weekNote)}</div></div>`;
 }
-
 function renderDaily(){
-  const u=U(), D=T(), S=D.signs[sign];
-  const chips=u.months.map((m,i)=>`<button class="chip${i===mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
-  const dmax=new Date(2027,mSel+1,0).getDate();
-  if(dSel>dmax) dSel=dmax;
-  const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===dSel?" on":""}" data-day="${i+1}">${i+1}</button>`).join("");
-  const _u=new Set(), si=signIndex(sign); let parts=[];
-  for(let m=0;m<=mSel;m++){const dm=new Date(2027,m+1,0).getDate();
-    for(let d=1;d<=dm;d++){ if(m<mSel||d<=dSel){ const p=uniqText("day",si,m*32+d,_u); if(m===mSel&&d===dSel) parts=p; } }}
-  const title=u.dayTitle.replace("{s}",S.n)+" · "+dSel+" "+u.months[mSel];
+  const u=U(), D=T(), SS=D.signs[S.sign];
+  const chips=u.months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
+  const dmax=new Date(2027,S.mSel+1,0).getDate();
+  if(S.dSel>dmax) S.dSel=dmax;
+  const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===S.dSel?" on":""}" data-day="${i+1}">${i+1}</button>`).join("");
+  const _u=new Set(), si=signIndex(S.sign); let parts=[];
+  for(let m=0;m<=S.mSel;m++){const dm=new Date(2027,m+1,0).getDate();
+    for(let d=1;d<=dm;d++){ if(m<S.mSel||d<=S.dSel){ const p=uniqText("day",si,m*32+d,_u); if(m===S.mSel&&d===S.dSel) parts=p; } }}
+  const title=u.dayTitle.replace("{s}",SS.n)+" · "+S.dSel+" "+u.months[S.mSel];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
   <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
 }
 
-function renderChart(reset){
-  const u=U(), D=T(), C=CHART[lang];
+/* ---------- long range ---------- */
+function renderLong(){
+  const x=X(), D=T(), SS=D.signs[S.sign], lg=L();
+  const years=Object.keys(lg.intro).sort();
+  const bar=years.map(y=>`<button class="yb${+y===S.year?" on":""}" data-year="${y}">${y}</button>`).join("");
+  const y=String(S.year);
+  const title=x.longTitle.replace("{s}",SS.n);
+  const body=(lg.intro[y]||"")+" "+(lg.signs[S.sign]?lg.signs[S.sign][y]:"");
+  $("#longBox").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.long)}</span><h2>${esc(title)}</h2>
+  <p class="meta">${esc(x.longSub)}</p>
+  <div class="meta">${esc(x.longPick)}</div><div class="yearbar">${bar}</div>
+  <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+  <h3 style="margin-top:0;color:var(--gold)">${y}</h3><p>${esc(body)}</p></div>
+  <div class="note" style="margin-top:12px">${esc(x.longNote)}</div></div>`;
+}
+
+/* ---------- dreams ---------- */
+function renderDreams(){
+  const x=X(), list=DR();
+  const tiles=list.map(d=>`<div class="tile" data-s="${esc((d.t+" "+d.x).toLowerCase())}"><h4>${esc(d.t)}</h4><p>${esc(d.x)}</p></div>`).join("");
+  $("#dreamsBox").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.dreams)}</span><h2>${esc(x.dreamsTitle)}</h2>
+  <p>${esc(x.dreamsSub)}</p>
+  <div class="searchbox"><input id="dQ" placeholder="${esc(x.dreamsSearch)}" value="${esc(S.dq)}"></div>
+  <div class="meta" id="dEmpty" style="display:none">${esc(x.dreamsEmpty)}</div>
+  <div class="g3" id="dGrid">${tiles}</div>
+  <div class="note" style="margin-top:16px">${esc(x.dreamsNote)}</div></div>`;
+  const inp=$("#dQ"), grid=$("#dGrid");
+  const filt=()=>{ const q=inp.value.trim().toLowerCase(); S.dq=inp.value; let n=0;
+    grid.querySelectorAll("[data-s]").forEach(el=>{const ok=!q||el.dataset.s.indexOf(q)>=0; el.style.display=ok?"":"none"; if(ok)n++;});
+    $("#dEmpty").style.display=n?"none":"block"; };
+  inp.addEventListener("input",filt); if(S.dq) filt();
+}
+
+/* ---------- numerology ---------- */
+function reduceNum(n){ while(n>9&&n!==11&&n!==22){ n=String(n).split("").reduce((a,b)=>a+ +b,0); } return n; }
+function lifePath(y,m,d){
+  const s=(String(y)+String(m).padStart(2,"0")+String(d).padStart(2,"0")).split("").reduce((a,b)=>a+ +b,0);
+  return reduceNum(s);
+}
+function renderNums(){
+  const x=X(), u=U(), list=NU();
+  const opts=u.months.map((m,i)=>`<option value="${i+1}">${esc(m)}</option>`).join("");
+  let res="";
+  if(S.nres){
+    const it=list.find(o=>o.n===S.nres)||list[0];
+    res=`<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+      <div class="meta">${esc(x.numsYour)}</div><div class="bignum">${S.nres}</div><p>${esc(it.x)}</p></div>`;
+  }
+  const ns=S.nsel||{};
+  $("#numsBox").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.nums)}</span><h2>${esc(x.numsTitle)}</h2>
+  <p>${esc(x.numsSub)}</p>
+  <div class="form2" style="margin-top:16px">
+    <select id="nDay"><option value="">${esc(u.day)}</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${ns.d===i+1?" selected":""}>${i+1}</option>`).join("")}</select>
+    <select id="nMonth"><option value="">${esc(u.month)}</option>${u.months.map((m,i)=>`<option value="${i+1}"${ns.m===i+1?" selected":""}>${esc(m)}</option>`).join("")}</select>
+    <input id="nYear" type="number" min="1930" max="2030" placeholder="${esc(u.year)}" value="${ns.y||""}">
+  </div>
+  <button class="bbtn" id="nGo" style="width:100%">${esc(x.numsBtn)}</button>
+  <div id="nOut">${res}</div>
+  <div class="note" style="margin-top:16px">${esc(x.numsHow)}<br>${esc(x.numsNote)}</div></div>`;
+  $("#nGo").addEventListener("click",()=>{
+    const d=+$("#nDay").value, m=+$("#nMonth").value, y=+$("#nYear").value;
+    if(!d||!m||!y){ $("#nOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(x.numsNeed)}</div>`; return; }
+    S.nsel={d,m,y}; S.nres=lifePath(y,m,d); renderNums();
+  });
+}
+
+/* ---------- names ---------- */
+function renderNames(){
+  const x=X(), list=NM();
+  const tiles=list.map(o=>`<div class="tile" data-s="${esc((o.t+" "+o.x).toLowerCase())}"><h4>${esc(o.t)}</h4><p>${esc(o.x)}</p></div>`).join("");
+  $("#namesBox").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.names)}</span><h2>${esc(x.namesTitle)}</h2>
+  <p>${esc(x.namesSub)}</p>
+  <div class="searchbox"><input id="nQ" placeholder="${esc(x.namesSearch)}" value="${esc(S.nq)}"></div>
+  <div class="meta" id="nEmpty" style="display:none">${esc(x.namesEmpty)}</div>
+  <div class="g3" id="nGrid">${tiles}</div>
+  <div class="note" style="margin-top:16px">${esc(x.namesNote)}</div></div>`;
+  const inp=$("#nQ"), grid=$("#nGrid");
+  const filt=()=>{ const q=inp.value.trim().toLowerCase(); S.nq=inp.value; let n=0;
+    grid.querySelectorAll("[data-s]").forEach(el=>{const ok=!q||el.dataset.s.indexOf(q)>=0; el.style.display=ok?"":"none"; if(ok)n++;});
+    $("#nEmpty").style.display=n?"none":"block"; };
+  inp.addEventListener("input",filt); if(S.nq) filt();
+}
+
+/* ---------- facts ---------- */
+function renderFacts(){
+  const x=X(), D=T(), u=U(), SS=D.signs[S.sign], f=FA()[S.sign];
+  const comp=f.compat.map(id=>esc(D.signs[id].n)+" "+SIGNS[signIndex(id)].sym).join(" · ");
+  $("#factsBox").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.facts)}</span><h2>${esc(x.factsTitle)} — ${esc(SS.n)}</h2>
+  <p>${esc(x.factsSub)}</p>
+  <div class="g2" style="margin-top:16px">
+    <div class="tile"><h4>${esc(SS.n)} ${SIGNS[signIndex(S.sign)].sym}</h4>
+      <div class="kv"><span>${esc(x.lStone)}</span><b>${esc(f.stone)}</b></div>
+      <div class="kv"><span>${esc(x.lColor)}</span><b>${esc(f.color)}</b></div>
+      <div class="kv"><span>${esc(x.lDay)}</span><b>${esc(f.day)}</b></div>
+      <div class="kv"><span>${esc(x.lNum)}</span><b>${esc(f.num)}</b></div>
+      <div class="kv"><span>${esc(x.lCompat)}</span><b>${comp}</b></div>
+      <div class="kv"><span>${esc(u.chartElem)}</span><b>${esc(u.elems[SS.el])}</b></div>
+      <div class="kv"><span>${esc(u.chartMod)}</span><b>${esc(u.mods[SS.mod])}</b></div>
+    </div>
+    <div class="tile"><h4>${esc(x.lSym)}</h4><p>${esc(f.symx)}</p>
+      <p style="margin-top:10px;color:var(--mut);font-size:12px">${esc(SS.dates)}</p></div>
+  </div>
+  <div class="note" style="margin-top:16px">${esc(x.factsNote)}</div></div>`;
+}
+
+/* ---------- wheel ---------- */
+function sunLongitude(y,m,d){
+  const jd=Date.UTC(y,m-1,d,12)/86400000+2440587.5;
+  const n=jd-2451545.0;
+  const Lm=(280.460+0.9856474*n)%360;
+  const g=((357.528+0.9856003*n)%360)*Math.PI/180;
+  let lam=Lm+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+  return ((lam%360)+360)%360;
+}
+function wheelSVG(y,m,d,signId){
+  const C=170, R=132, rIn=96, rGlyph=118, rHouse=80;
+  let lam=sunLongitude(y,m,d);
+  let si=Math.floor(lam/30)%12; const target=signIndex(signId);
+  if(si!==target) lam=target*30+15;
+  const ang=deg=>(deg-90)*Math.PI/180;
+  let secs="";
+  for(let i=0;i<12;i++){
+    const a0=ang(i*30), a1=ang((i+1)*30);
+    const x0=C+R*Math.cos(a0), y0=C+R*Math.sin(a0), x1=C+R*Math.cos(a1), y1=C+R*Math.sin(a1);
+    const xi1=C+rIn*Math.cos(a1), yi1=C+rIn*Math.sin(a1), xi0=C+rIn*Math.cos(a0), yi0=C+rIn*Math.sin(a0);
+    const el=SIGNS[i]?DATA[S.lang].signs[SIGNS[i].id].el:"fire";
+    const big=Math.abs(a1-a0)>Math.PI?1:0;
+    secs+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${xi1.toFixed(1)} ${yi1.toFixed(1)} A${rIn} ${rIn} 0 0 0 ${xi0.toFixed(1)} ${yi0.toFixed(1)} Z" fill="${ELC[el]}" fill-opacity="${i%2?0.12:0.2}" stroke="rgba(215,183,124,.28)" stroke-width="0.8"/>`;
+    const am=ang(i*30+15);
+    const gx=C+rGlyph*Math.cos(am), gy=C+rGlyph*Math.sin(am);
+    secs+=`<text x="${gx.toFixed(1)}" y="${(gy+5).toFixed(1)}" text-anchor="middle" font-size="15" fill="#D7B77C" font-family="Georgia,serif">${SIGNS[i].sym}</text>`;
+    const hx=C+rHouse*Math.cos(ang(i*30)), hy=C+rHouse*Math.sin(ang(i*30));
+    secs+=`<text x="${hx.toFixed(1)}" y="${(hy+3.5).toFixed(1)}" text-anchor="middle" font-size="8" fill="rgba(246,238,222,.35)" font-family="Inter,sans-serif">${i+1}</text>`;
+  }
+  const sa=ang(lam);
+  const sx=C+(rGlyph-30)*Math.cos(sa), sy=C+(rGlyph-30)*Math.sin(sa);
+  const rx0=C+10*Math.cos(sa), ry0=C+10*Math.sin(sa);
+  return `<svg viewBox="0 0 340 340" role="img" aria-label="zodiac wheel">
+    <circle cx="${C}" cy="${C}" r="${R}" fill="rgba(10,14,20,.55)" stroke="rgba(215,183,124,.4)" stroke-width="1"/>
+    ${secs}
+    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="rgba(215,183,124,.5)" stroke-width="1.2"/>
+    <circle cx="${C}" cy="${C}" r="${rIn}" fill="none" stroke="rgba(215,183,124,.35)" stroke-width="1"/>
+    <line x1="${rx0.toFixed(1)}" y1="${ry0.toFixed(1)}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#D7B77C" stroke-width="1" stroke-opacity=".7"/>
+    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="6" fill="#D7B77C"/>
+    <circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="11" fill="none" stroke="#D7B77C" stroke-opacity=".5"/>
+    <circle cx="${C}" cy="${C}" r="3" fill="#D7B77C" fill-opacity=".7"/>
+  </svg>`;
+}
+
+/* ---------- chart ---------- */
+function renderChart(){
+  const u=U(), D=T(), C=CHART[S.lang], x=X();
   const opts=(u.months||[]).map((m,i)=>`<option value="${i+1}">${esc(m)}</option>`).join("");
+  const st=S.cres||{};
   let out=`<div class="card"><span class="tag">${esc(u.tabs.chart)}</span><h2>${esc(u.chartTitle)}</h2><p>${esc(u.chartIntro)}</p>
   <div class="form2">
-   <input id="cName" placeholder="${esc(u.chartName)}">
-   <select id="cDay"><option value="">${esc(u.day)}</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}</select>
-   <select id="cMonth"><option value="">${esc(u.month)}</option>${opts}</select>
-   <input id="cYear" type="number" min="1930" max="2026" placeholder="${esc(u.year)}">
-   <input id="cTime" type="time" aria-label="${esc(u.chartTime)}">
-   <input id="cPlace" placeholder="${esc(u.chartPlace)}">
+   <input id="cName" placeholder="${esc(u.chartName)}" value="${esc(st.name||"")}">
+   <select id="cDay"><option value="">${esc(u.day)}</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${st.day===i+1?" selected":""}>${i+1}</option>`).join("")}</select>
+   <select id="cMonth"><option value="">${esc(u.month)}</option>${(u.months||[]).map((m,i)=>`<option value="${i+1}"${st.month===i+1?" selected":""}>${esc(m)}</option>`).join("")}</select>
+   <input id="cYear" type="number" min="1930" max="2026" placeholder="${esc(u.year)}" value="${st.year||""}">
+   <input id="cTime" type="time" aria-label="${esc(u.chartTime)}" value="${esc(st.time||"")}">
+   <input id="cPlace" placeholder="${esc(u.chartPlace)}" value="${esc(st.place||"")}">
   </div>
   <button class="bbtn" id="cGo" style="width:100%">${esc(u.chartBtn)}</button>
   <div id="cOut"></div></div>`;
@@ -1061,51 +2221,88 @@ function renderChart(reset){
   <div class="strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">${SIGNS.map(s=>`<div class="chip" style="text-align:center"><div style="font-size:17px;color:var(--gold)">${s.sym}</div><div style="margin-top:2px">${esc(D.signs[s.id].n)}</div><div style="font-size:9.5px;color:var(--mut)">${esc(D.signs[s.id].dates)}</div></div>`).join("")}</div></div>`;
   $("#chartBox").innerHTML=out;
   $("#cGo").addEventListener("click",()=>{
-    const d=+$("#cDay").value, m=+$("#cMonth").value;
-    if(!d||!m){ $("#cOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(u.chartNeed)}</div>`; return; }
-    const id=signFromDate(m,d), S=D.signs[id], sm=SIGNS[signIndex(id)];
-    const name=($("#cName").value||"").trim();
-    
-    $("#cOut").innerHTML=`<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
-      <h3 style="margin-top:0">${esc(u.chartSun)}: ${esc(S.n)} ${sm.sym}</h3>
-      <p>${esc(C.sign[id])}</p>
-      <div class="bars">
-        <div class="bar"><span>${esc(u.chartElem)}: <b style="color:var(--gold)">${esc(u.elems[S.el])}</b></span><i><b style="width:${S.el==="fire"?"88%":S.el==="water"?"76%":S.el==="air"?"70%":"64%"}"></b></i></div>
-        <div class="bar"><span>${esc(u.chartMod)}: <b style="color:var(--gold)">${esc(u.mods[S.mod])}</b></span><i><b style="width:${S.mod==="cardinal"?"82%":S.mod==="fixed"?"74%":"68%"}"></b></i></div>
-      </div>
-      <h3>${esc(u.chartRead)}${name?" — "+esc(name):""}</h3>
-      <p>${esc(C.el[S.el])}</p><p>${esc(C.mod[S.mod])}</p>
-      <h3>${esc(u.chartAdvice)}</h3><p>${esc(adviceOf(S))}</p>
-      <div class="note" style="margin-top:14px">${esc(u.chartHonest)}</div></div>`;
+    const d=+$("#cDay").value, m=+$("#cMonth").value, y=+$("#cYear").value||2000;
+    S.cres={name:($("#cName").value||"").trim(),day:d||null,month:m||null,year:y||null,time:$("#cTime").value,place:$("#cPlace").value};
+    if(!d||!m){ $("#cOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(u.chartNeed)}</div>`; S.cres.bad=true; return; }
+    S.cres.bad=false; drawChartResult();
   });
-  if(reset!==false) $("#cOut").innerHTML="";
+  if(S.cres) drawChartResult();
+  else $("#cOut").innerHTML="";
+}
+function drawChartResult(){
+  const u=U(), D=T(), C=CHART[S.lang], x=X(), st=S.cres;
+  if(!st) return;
+  if(st.bad||!st.day||!st.month){ $("#cOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(u.chartNeed)}</div>`; return; }
+  const id=signFromDate(st.month,st.day), SS=D.signs[id], sm=SIGNS[signIndex(id)];
+  const name=st.name||"";
+  $("#cOut").innerHTML=`<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+    <h3 style="margin-top:0">${esc(u.chartSun)}: ${esc(SS.n)} ${sm.sym}</h3>
+    <div class="wheelWrap">${wheelSVG(st.year||2000,st.month,st.day,id)}</div>
+    <div class="note" style="margin-bottom:14px">${esc(x.chartWheelNote)}</div>
+    <p>${esc(C.sign[id])}</p>
+    <div class="bars">
+      <div class="bar"><span>${esc(u.chartElem)}: <b style="color:var(--gold)">${esc(u.elems[SS.el])}</b></span><i><b style="width:${SS.el==="fire"?"88%":SS.el==="water"?"76%":SS.el==="air"?"70%":"64%"}"></b></i></div>
+      <div class="bar"><span>${esc(u.chartMod)}: <b style="color:var(--gold)">${esc(u.mods[SS.mod])}</b></span><i><b style="width:${SS.mod==="cardinal"?"82%":SS.mod==="fixed"?"74%":"68%"}"></b></i></div>
+    </div>
+    <h3>${esc(u.chartRead)}${name?" — "+esc(name):""}</h3>
+    <p>${esc(C.el[SS.el])}</p><p>${esc(C.mod[SS.mod])}</p>
+    <h3>${esc(u.chartAdvice)}</h3><p>${esc(adviceOf(SS))}</p>
+    <div class="note" style="margin-top:14px">${esc(u.chartHonest)}</div></div>`;
 }
 
-function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7)}
-
+/* ---------- routing ---------- */
+function hashOf(){ return "#/"+S.tab+"/"+S.sign+"/"+S.lang; }
+function applyState(st){
+  if(!st) return;
+  if(st.lang&&DATA[st.lang]) S.lang=st.lang;
+  if(st.sign&&DATA[S.lang].signs[st.sign]) S.sign=st.sign;
+  if(st.tab&&ROUTES.indexOf(st.tab)>=0) S.tab=st.tab;
+}
+function parseHash(){
+  const hsh=(location.hash||"").replace(/^#\/?/,"").split("/");
+  const o={}; if(hsh[0])o.tab=hsh[0]; if(hsh[1])o.sign=hsh[1]; if(hsh[2])o.lang=hsh[2]; return o;
+}
+function go(patch,push){
+  if(patch) Object.assign(S,patch);
+  if(push){ try{ history.pushState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){} }
+  renderAll();
+}
 function renderAll(){
   renderChrome();
-  renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderChart();
-  document.body.className="t-"+tab;
-  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="sec-"+tab));
-  document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderLong();
+  renderChart(); renderDreams(); renderNums(); renderNames(); renderFacts();
+  document.body.className="t-"+S.tab;
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="sec-"+S.tab));
+  document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
 }
 
 document.addEventListener("click",e=>{
-  const lb=e.target.closest(".lb"); if(lb){lang=lb.dataset.lang; renderAll(); return;}
-  const sg=e.target.closest("[data-sign]"); if(sg){e.preventDefault(); sign=sg.dataset.sign; renderAll(); window.scrollTo({top:document.querySelector(".tabs").offsetTop-70,behavior:"smooth"}); return;}
-  const tb=e.target.closest(".tb"); if(tb){tab=tb.dataset.tab; renderAll(); return;}
-  const mb=e.target.closest("[data-month]"); if(mb){mSel=+mb.dataset.month; renderAll(); return;}
-  const db=e.target.closest("[data-day]"); if(db){dSel=+db.dataset.day; renderAll(); return;}
+  const lb=e.target.closest("[data-lang]"); if(lb){ go({lang:lb.dataset.lang},true); return; }
+  const sg=e.target.closest("[data-sign]"); if(sg){ e.preventDefault(); go({sign:sg.dataset.sign},true);
+    const n=document.querySelector(".navg"); if(n) window.scrollTo({top:n.offsetTop-70,behavior:"smooth"}); return; }
+  const tb=e.target.closest("[data-tab]"); if(tb){ go({tab:tb.dataset.tab},true); return; }
+  const mb=e.target.closest("[data-month]"); if(mb){ go({mSel:+mb.dataset.month},false); return; }
+  const db=e.target.closest("[data-day]"); if(db){ go({dSel:+db.dataset.day},false); return; }
+  const yr=e.target.closest("[data-year]"); if(yr){ go({year:+yr.dataset.year},false); return; }
 });
 $("#dGo").addEventListener("click",()=>{
   const d=+$("#dDay").value, m=+$("#dMonth").value, u=U();
   if(!d||!m){ $("#dRes").innerHTML=esc(u.pickErr); return; }
-  const id=signFromDate(m,d); sign=id; detected=id;
+  const id=signFromDate(m,d); S.sign=id; S.detected=id;
   $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(T().signs[id].n)+" "+SIGNS[signIndex(id)].sym+"</b>";
+  go({sign:id},true);
+});
+window.addEventListener("popstate",e=>{ applyState(e.state||parseHash()); renderAll(); });
+window.addEventListener("DOMContentLoaded",()=>{
+  applyState(parseHash()); if(!ROUTES.includes(S.tab)) S.tab="annual";
+  S.mSel=0; S.dSel=1;
+  try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
   renderAll();
 });
-window.addEventListener("DOMContentLoaded",()=>{mSel=0;dSel=1;renderAll();});
+if(document.readyState!=="loading"){
+  applyState(parseHash()); S.mSel=0; S.dSel=1;
+  try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
+}
 renderAll();
 
 </script>
