@@ -1,859 +1,928 @@
-
 <!DOCTYPE html>
-<html lang="de" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>ELIAS SPIRIT – Astrologie & Namensbedeutung</title>
+<meta name="theme-color" content="#07090D">
+<title>Elias Spirit | الأبراج والتوقعات ٢٠٢٧</title>
+<meta name="description" content="توقعات الأبراج ٢٠٢٧: سنوية وشهرية وأسبوعية ويومية لكل برج، مع تحليل خريطة الأبراج. عربي، إنجليزي، ألماني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root{
- --gold:#d8b46a;--gold2:#f4d99a;--black:#08090d;--panel:#11131b;
- --muted:#a9a7a1;--line:rgba(216,180,106,.23);--white:#f7f3e9;
- --radius:20px;--shadow:0 18px 55px rgba(0,0,0,.38);
+--ink:#07090D;--ink2:#0E1218;--panel:#101520;--gold:#D7B77C;--gold2:#B98F4A;
+--cream:#F6EEDE;--mut:#9C9483;--line:rgba(215,183,124,.24);
+--r:16px;--shadow:0 18px 48px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:#08090d;color:var(--white);
- font-family:Inter,Arial,sans-serif;min-height:100vh;
- background-image:radial-gradient(ellipse at 15% 5%,rgba(89,65,112,.20),transparent 36%),
- radial-gradient(ellipse at 90% 30%,rgba(145,105,39,.12),transparent 35%),
- linear-gradient(140deg,#08090d,#11121a 55%,#090a0f);
-}
-body[dir="rtl"]{font-family:Cairo,Amiri,Arial,sans-serif}
-button,input,select{font:inherit}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:'Noto Kufi Arabic','Cairo',system-ui,Arial,sans-serif;
+background-image:radial-gradient(ellipse at 12% 0%,rgba(120,92,48,.16),transparent 40%),radial-gradient(ellipse at 88% 18%,rgba(60,74,120,.16),transparent 42%);
+background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
+body[dir="ltr"]{font-family:Inter,'Cairo',system-ui,Arial,sans-serif}
+h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;margin:0}
+body[dir="ltr"] h1,body[dir="ltr"] h2,body[dir="ltr"] h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+a{color:var(--gold);text-decoration:none}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:inherit}
-.topbar{
- position:sticky;top:0;z-index:50;display:flex;align-items:center;
- justify-content:space-between;gap:14px;padding:13px 5%;
- background:rgba(7,8,12,.91);backdrop-filter:blur(16px);
- border-bottom:1px solid var(--line)
-}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand-mark{
- width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;
- display:grid;place-items:center;color:var(--gold);font-size:23px;
- box-shadow:0 0 24px rgba(216,180,106,.15)
-}
-.brand-name{font-family:"Cormorant Garamond",serif;font-size:23px;letter-spacing:3px;color:var(--gold2)}
-.brand-sub{font-size:9px;letter-spacing:2px;color:#a8a29a}
-.header-actions{display:flex;align-items:center;gap:9px}
-.lang-btn,.menu-btn{
- background:#171820;color:var(--gold2);border:1px solid var(--line);
- border-radius:12px;padding:10px 13px
-}
-.lang-btn.active{background:var(--gold);color:#17120a}
-.menu-btn{width:44px;height:42px;font-size:23px;line-height:1}
-.hero{
- min-height:310px;padding:65px 20px 55px;text-align:center;
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- background:linear-gradient(120deg,rgba(16,16,25,.75),rgba(36,27,19,.52)),
- radial-gradient(circle at 50% 20%,rgba(218,180,106,.18),transparent 52%);
- border-bottom:1px solid var(--line)
-}
-.hero-symbol{font-size:42px;color:var(--gold);margin-bottom:8px}
-.hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(35px,6vw,65px);font-weight:600;letter-spacing:5px;margin:5px;color:var(--gold2)}
-body[dir="rtl"] .hero h1{font-family:Amiri,serif;letter-spacing:0}
-.hero p{max-width:680px;color:#c5c0b5;line-height:1.9;margin:10px auto}
-main{max-width:1160px;margin:0 auto;padding:30px 20px 80px}
-.page{display:none;animation:fade .35s ease}
-.page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.section-head{margin:0 0 23px}
-.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase}
-.section-head h2{font-family:"Cormorant Garamond",serif;color:var(--gold2);font-size:36px;margin:8px 0}
-body[dir="rtl"] .section-head h2{font-family:Amiri,serif}
-.section-head p{color:#bbb6ac;line-height:1.9;max-width:800px}
-.panel{
- background:linear-gradient(145deg,rgba(26,27,37,.96),rgba(14,15,21,.97));
- border:1px solid var(--line);border-radius:var(--radius);
- padding:24px;box-shadow:var(--shadow);margin-bottom:20px
-}
-.panel h3{color:var(--gold2);margin-top:0;font-size:21px}
-.panel p{line-height:1.95;color:#d4d0c7}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tile{
- min-height:145px;padding:22px;border:1px solid var(--line);border-radius:18px;
- background:linear-gradient(145deg,rgba(38,34,32,.92),rgba(15,17,25,.97));
- text-align:start;transition:.25s;position:relative;overflow:hidden
-}
-.tile:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px #0007}
-.tile:after{content:"";position:absolute;width:110px;height:110px;border:1px solid #d8b46a20;border-radius:50%;right:-35px;bottom:-48px}
-.tile .symbol{font-size:32px;color:var(--gold);display:block;margin-bottom:12px}
-.tile h3{color:var(--gold2);margin:0 0 7px;font-size:19px}
-.tile p{color:#bdb8ae;font-size:13px;line-height:1.7;margin:0}
-body[dir="rtl"] .tile:after{right:auto;left:-35px}
-.action{
- border:1px solid var(--gold);border-radius:12px;padding:12px 18px;
- background:linear-gradient(135deg,#d9b66f,#a77c35);color:#17120a;font-weight:700
-}
-.action.secondary{background:#191a22;color:var(--gold2)}
-.action:hover{filter:brightness(1.1)}
-input,select{
- width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;
- background:#0b0d13;color:var(--white);outline:none;margin:7px 0 15px
-}
-input:focus,select:focus{border-color:var(--gold)}
-label{display:block;color:#d9c99f;font-size:13px;margin-top:8px}
-.result{margin-top:18px;padding:22px;border-radius:16px;background:#0b0d13;border:1px solid var(--line);line-height:1.9}
-.result h3{color:var(--gold2)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}
-.tab{padding:10px 14px;border-radius:30px;background:#181922;border:1px solid var(--line);color:#ddd2b8}
-.tab.active{background:var(--gold);color:#17120a}
-.sign-card{cursor:pointer;text-align:center;min-height:170px}
-.sign-card .symbol{font-size:39px}
-.sign-card .dates{font-size:12px;color:#aaa;margin-top:8px}
-.sign-detail{border-left:3px solid var(--gold);padding:4px 0 4px 17px;margin:20px 0}
-body[dir="rtl"] .sign-detail{border-left:0;border-right:3px solid var(--gold);padding:4px 17px 4px 0}
-.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
-.stat{flex:1;min-width:130px;padding:16px;background:#0b0d13;border:1px solid var(--line);border-radius:14px}
-.stat strong{display:block;color:var(--gold2);font-size:25px;margin-top:5px}
-.meter{height:8px;border-radius:10px;background:#292a31;overflow:hidden;margin-top:10px}
-.meter span{height:100%;display:block;background:linear-gradient(90deg,#99702f,#f0d48e)}
-.menu-overlay{position:fixed;inset:0;background:#0009;z-index:70;display:none}
-.menu-overlay.open{display:block}
-.side-menu{
- position:fixed;z-index:80;top:0;right:0;width:min(360px,88vw);height:100vh;
- padding:25px;background:#101119;border-left:1px solid var(--line);
- transform:translateX(110%);transition:.3s;overflow:auto;box-shadow:var(--shadow)
-}
-body[dir="rtl"] .side-menu{right:auto;left:0;border-left:0;border-right:1px solid var(--line);transform:translateX(-110%)}
-.side-menu.open{transform:translateX(0)}
-.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-.menu-top strong{color:var(--gold2);font-family:"Cormorant Garamond",serif;font-size:25px}
-.close-menu{background:#20212a;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.nav-link{
- display:flex;align-items:center;gap:13px;width:100%;text-align:start;
- padding:13px 12px;margin:5px 0;border-radius:11px;border:1px solid transparent;
- color:#e4ded1;background:transparent
-}
-.nav-link:hover,.nav-link.active{background:#26232a;border-color:var(--line);color:var(--gold2)}
-.nav-link span:first-child{width:24px;text-align:center;color:var(--gold)}
-.menu-caption{font-size:10px;color:#8e887e;letter-spacing:2px;margin:20px 10px 8px}
-.page-background-love{background:radial-gradient(ellipse at 80% 10%,#57233c55,transparent 55%),linear-gradient(140deg,#171019,#10121b)}
-.page-background-career{background:radial-gradient(ellipse at 15% 15%,#80602b40,transparent 55%),linear-gradient(140deg,#17150f,#10121b)}
-.page-background-number{background:radial-gradient(ellipse at 80% 15%,#294d6a55,transparent 55%),linear-gradient(140deg,#101722,#10121b)}
-.page-background-name{background:radial-gradient(ellipse at 15% 15%,#60426d55,transparent 55%),linear-gradient(140deg,#1b1420,#10121b)}
-.page-background-chart{background:radial-gradient(ellipse at 50% 5%,#8d6a2f40,transparent 55%),linear-gradient(140deg,#17150f,#10121b)}
-.page-background-family{background:radial-gradient(ellipse at 80% 10%,#315d4c55,transparent 55%),linear-gradient(140deg,#101b19,#10121b)}
-.page-background-future{background:radial-gradient(ellipse at 50% 5%,#283e7455,transparent 55%),linear-gradient(140deg,#101421,#10121b)}
-.chart-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(260px,1fr);gap:22px;align-items:center}
-.zodiac-wheel{width:min(100%,390px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;border:2px solid #b99550;
- background:radial-gradient(circle,#151720 0 25%,#292319 25.5% 26%,#11131b 26.5% 62%,#8b682f 62.5% 63%,#171820 63.5%);
- box-shadow:0 0 35px #d8b46a20,inset 0 0 35px #000}
-.zodiac-wheel:before,.zodiac-wheel:after{content:"";position:absolute;inset:18%;border:1px solid #b9955066;border-radius:50%}
-.zodiac-wheel:after{inset:37%;border-color:#b9955099}
-.wheel-center{position:absolute;inset:40%;display:grid;place-items:center;text-align:center;color:var(--gold2);font-size:12px}
-.wheel-label{position:absolute;color:#f1d89e;font-size:19px;transform:translate(-50%,-50%)}
-.planet-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.planet{padding:12px;background:#0c0e15;border:1px solid var(--line);border-radius:11px;font-size:13px;color:#d9d3c8}
-.planet b{color:var(--gold2);display:block;margin-bottom:4px}
-footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#928c81;font-size:12px;line-height:1.8}
-.small-note{font-size:12px;color:#9e998f;line-height:1.8}
-.hidden{display:none!important}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-wrap{grid-template-columns:1fr}}
-@media(max-width:520px){.grid,.grid.two{grid-template-columns:1fr}.topbar{padding:10px 4%}.brand-name{font-size:19px}.hero{min-height:260px;padding:45px 18px}.panel{padding:18px}main{padding:23px 14px 60px}.section-head h2{font-size:30px}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* header */
+.top{position:sticky;top:0;z-index:60;background:rgba(7,9,13,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bm{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:19px;flex:0 0 auto}
+.bn{font-family:'Amiri',Georgia,serif;font-size:20px;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
+.bs{font-size:8.5px;letter-spacing:2.4px;color:var(--mut);text-transform:uppercase;display:block;margin-top:1px}
+.langs{display:flex;gap:6px;flex:0 0 auto}
+.lb{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:600;letter-spacing:.5px;transition:.18s}
+.lb:hover{border-color:var(--gold);background:rgba(215,183,124,.08)}
+.lb.on{background:var(--gold);color:#0B0906;border-color:var(--gold)}
+
+/* hero */
+.hero{padding:38px 0 26px;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -20%,rgba(215,183,124,.14),transparent 62%);pointer-events:none}
+.kick{font-size:10px;letter-spacing:3.4px;color:var(--gold);text-transform:uppercase;margin-bottom:10px;opacity:.9}
+.hero h1{font-size:clamp(28px,7vw,46px);color:var(--cream);line-height:1.25;letter-spacing:.5px}
+.hero p{margin:12px auto 0;max-width:620px;color:var(--mut);font-size:13.5px;line-height:2}
+.hero .rule{width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+
+/* birth box */
+.bday{margin:22px auto 0;max-width:560px;background:linear-gradient(160deg,rgba(20,26,36,.96),rgba(12,15,22,.97));border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.bday label{display:block;font-size:11px;color:var(--gold);letter-spacing:1.4px;margin-bottom:9px;text-transform:uppercase}
+.brow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}
+.brow select,.brow input{background:#0B0F16;border:1px solid rgba(215,183,124,.22);border-radius:10px;padding:10px;font-size:13px;color:var(--cream);width:100%;text-align:center;-webkit-appearance:none;appearance:none}
+.brow select:focus,.brow input:focus{outline:none;border-color:var(--gold)}
+.bbtn{background:var(--gold);color:#0B0906;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13px}
+.result{margin-top:12px;font-size:13px;color:var(--cream);min-height:1px;text-align:center}
+.result b{color:var(--gold)}
+@media(max-width:520px){.brow{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bbtn{grid-column:1/-1}.brow select,.brow input{padding:9px 4px;font-size:12.5px}}
+
+/* signs grid */
+.signs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:24px 0 6px}
+@media(max-width:760px){.signs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.signs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sg{background:linear-gradient(160deg,#121722,#0B0F16);border:1px solid rgba(215,183,124,.18);border-radius:12px;padding:10px 4px;text-align:center;color:var(--cream);transition:.18s;display:block}
+.sg:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sg.on{border-color:var(--gold);background:linear-gradient(160deg,rgba(215,183,124,.20),rgba(215,183,124,.05));box-shadow:0 6px 20px rgba(215,183,124,.14)}
+.sg .sy{display:block;font-size:20px;color:var(--gold);line-height:1.2;font-family:Georgia,"Times New Roman",serif}
+.sg .sn{display:block;font-size:10.5px;margin-top:3px;color:#CFC6B4;letter-spacing:.2px}
+
+/* tabs */
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tb{flex:0 0 auto;background:transparent;border:1px solid rgba(215,183,124,.22);color:#CFC6B4;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:600;letter-spacing:.3px;transition:.18s;white-space:nowrap}
+.tb:hover{border-color:var(--gold);color:var(--cream)}
+.tb.on{background:var(--gold);border-color:var(--gold);color:#0B0906}
+
+/* sections */
+.sec{display:none;padding:14px 0 70px;animation:fade .3s ease}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.t-annual .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(215,183,124,.10),transparent 55%)}
+body.t-monthly .sec.on{background:radial-gradient(ellipse at 20% 0%,rgba(120,96,190,.12),transparent 55%)}
+body.t-weekly .sec.on{background:radial-gradient(ellipse at 80% 0%,rgba(80,150,170,.11),transparent 55%)}
+body.t-daily .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(190,120,80,.11),transparent 55%)}
+body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,120,.10),transparent 55%)}
+.card{background:linear-gradient(160deg,rgba(22,28,38,.97),rgba(11,15,21,.98));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.card + .card{margin-top:14px}
+.card h2{font-size:25px;color:var(--cream);margin-bottom:4px;line-height:1.35}
+.card h3{font-size:17px;color:var(--gold);margin:20px 0 8px}
+.card p{color:#D9D2C4;font-size:14px;line-height:2.05;margin:0 0 12px;max-width:76ch}
+.card p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(215,183,124,.3);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.meta{color:var(--mut);font-size:12px;margin-top:6px}
+
+/* month + day chips */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:16px 0 4px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chip{background:#0B0F16;border:1px solid rgba(215,183,124,.18);border-radius:10px;padding:8px 4px;color:#CFC6B4;font-size:11.5px;text-align:center;transition:.16s;line-height:1.5}
+.chip:hover{border-color:var(--gold);color:var(--cream)}
+.chip.on{background:rgba(215,183,124,.16);border-color:var(--gold);color:var(--cream)}
+
+/* chart */
+.form2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:14px}
+@media(max-width:620px){.form2{grid-template-columns:1fr 1fr}}
+.form2 input,.form2 select{background:#0B0F16;border:1px solid rgba(215,183,124,.22);border-radius:10px;padding:11px;font-size:13px;color:var(--cream);width:100%}
+.form2 input:focus,.form2 select:focus{outline:none;border-color:var(--gold)}
+.note{background:rgba(215,183,124,.06);border:1px solid rgba(215,183,124,.18);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--mut);line-height:1.9}
+.bars{margin:14px 0}
+.bar{margin-bottom:9px}
+.bar span{font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:4px}
+.bar i{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 34px;text-align:center;color:var(--mut);font-size:11.5px;line-height:1.9}
+.foot a{color:var(--gold)}
+.foot a.cta{color:#0B0906}
+.cta{display:inline-block;margin-top:12px;background:var(--gold);color:#0B0906;font-weight:700;border-radius:11px;padding:11px 22px;font-size:13px}
 </style>
 </head>
-<body dir="ltr">
-<header class="topbar">
- <div class="brand">
-  <div class="brand-mark">✧</div>
-  <div><div class="brand-name">ELIAS SPIRIT</div><div class="brand-sub" id="brandSub">ASTROLOGY • SYMBOLS • SELF-KNOWLEDGE</div></div>
- </div>
- <div class="header-actions">
-  <button class="lang-btn active" id="deBtn" onclick="setLanguage('de')">DE</button>
-  <button class="lang-btn" id="arBtn" onclick="setLanguage('ar')">AR</button>
-  <button class="menu-btn" id="menuButton" aria-label="Menu" onclick="toggleMenu()">☰</button>
- </div>
+<body class="t-annual">
+<div class="top">
+<div class="top-in">
+<div class="brand">
+<span class="bm" id="bm">✦</span>
+<div><span class="bn" id="brandName">Elias Spirit</span><span class="bs" id="brandSub">Astrologie · Prognosen</span></div>
+</div>
+<div class="langs" id="langs">
+<button class="lb on" data-lang="ar">ع</button>
+<button class="lb" data-lang="en">EN</button>
+<button class="lb" data-lang="de">DE</button>
+</div>
+</div>
+</div>
+
+<header class="hero">
+<div class="wrap">
+<div class="kick" id="kick">Elias Spirit · 2027</div>
+<h1 id="h1">الأبراج والتوقعات ٢٠٢٧</h1>
+<p id="sub">اثنا عشر برجاً، وأربع نوافذ زمنية: سنة كاملة، شهر، أسبوع، ويوم. اختر برجك أو أدخل تاريخ ميلادك.</p>
+<div class="rule"></div>
+<div class="bday">
+<label id="bdayLabel">اعرف برجك من تاريخ ميلادك</label>
+<div class="brow">
+<select id="dDay"></select>
+<select id="dMonth"></select>
+<input id="dYear" type="number" min="1930" max="2026" placeholder="1995" inputmode="numeric">
+<button class="bbtn" id="dGo">اعرف برجي</button>
+</div>
+<div class="result" id="dRes"></div>
+</div>
+</div>
 </header>
 
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-<aside class="side-menu" id="sideMenu">
- <div class="menu-top"><strong>ELIAS SPIRIT</strong><button class="close-menu" onclick="closeMenu()" id="closeMenuText">✕</button></div>
- <div class="menu-caption" id="menuCaption">ENTDECKEN</div>
- <nav id="navigation"></nav>
-</aside>
+<main class="wrap">
+<div class="signs" id="signGrid"></div>
+<div class="tabs" id="tabs"></div>
 
-<section class="hero">
- <div class="hero-symbol">✧ ☾ ✧</div>
- <h1>ELIAS SPIRIT</h1>
- <p id="heroText">Entdecke die Symbolik der Sternzeichen, deine persönlichen Themen, die Bedeutung von Namen und Zahlen und neue Perspektiven für deinen Lebensweg.</p>
-</section>
-
-<main>
-<section class="page active" id="home">
- <div class="section-head"><div class="eyebrow" data-t="welcomeEyebrow">WILLKOMMEN</div><h2 data-t="welcomeTitle">Dein Weg durch die Sternenwelt</h2><p data-t="welcomeDesc">Wähle einen Bereich aus dem Menü. Jeder Bereich öffnet eine eigene Seite mit eigenen Inhalten und einer eigenen Gestaltung.</p></div>
- <div class="grid" id="homeTiles"></div>
- <div class="panel" style="margin-top:22px">
-  <h3 data-t="finderTitle">Finde dein Sternzeichen</h3>
-  <p data-t="finderDesc">Gib deinen Geburtstag ein. Du erhältst dein Sonnenzeichen und kannst anschließend das ausführliche Profil öffnen.</p>
-  <div class="grid two">
-   <div><label data-t="birthDate">Geburtsdatum</label><input type="date" id="finderDate"></div>
-   <div style="display:flex;align-items:end"><button class="action" onclick="findSign()" data-t="findButton">Sternzeichen finden</button></div>
-  </div>
-  <div id="finderResult" class="result hidden"></div>
- </div>
-</section>
-
-<section class="page" id="signs">
- <div class="section-head"><div class="eyebrow" data-t="signEyebrow">DIE ZWÖLF ZEICHEN</div><h2 data-t="signTitle">Sternzeichen im Detail</h2><p data-t="signDesc">Öffne ein Zeichen, um Persönlichkeit, Beziehungen, Arbeit, Familie, Entwicklung, Stärken, Herausforderungen und Glücksthemen ausführlich zu lesen.</p></div>
- <div class="grid" id="signGrid"></div>
- <div id="signDetail" class="panel hidden"></div>
-</section>
-
-<section class="page" id="daily">
- <div class="section-head"><div class="eyebrow" data-t="dailyEyebrow">PERSÖNLICHE IMPULSE</div><h2 data-t="dailyTitle">Horoskop nach Zeitraum</h2><p data-t="dailyDesc">Wähle Sternzeichen und Zeitraum. Jeder Zeitraum hat eine eigene Aussage und wird anhand des aktuellen Datums verändert.</p></div>
- <div class="panel">
-  <label data-t="chooseSign">Sternzeichen wählen</label><select id="forecastSign"></select>
-  <div class="tabs" id="forecastTabs"></div>
-  <div id="forecastResult" class="result"></div>
- </div>
-</section>
-
-<section class="page page-background-love" id="love">
- <div class="section-head"><div class="eyebrow" data-t="loveEyebrow">HERZ & VERBINDUNG</div><h2 data-t="loveTitle">Liebe, Partnerschaft & Ehe</h2><p data-t="loveDesc">Erkunde emotionale Bedürfnisse, Kommunikation, Nähe, Vertrauen und die Dynamik zwischen zwei Sternzeichen.</p></div>
- <div class="panel">
-  <h3 data-t="compatTitle">Zeichen-Kompatibilität</h3>
-  <div class="grid two">
-   <div><label data-t="firstSign">Erstes Sternzeichen</label><select id="compatOne"></select></div>
-   <div><label data-t="secondSign">Zweites Sternzeichen</label><select id="compatTwo"></select></div>
-  </div>
-  <button class="action" onclick="showCompatibility()" data-t="compatButton">Beziehung analysieren</button>
-  <div id="compatResult" class="result hidden"></div>
- </div>
- <div class="panel">
-  <h3 data-t="loveGuide">Was eine Beziehung stärken kann</h3>
-  <div id="loveGuidance"></div>
- </div>
-</section>
-
-<section class="page page-background-career" id="career">
- <div class="section-head"><div class="eyebrow" data-t="careerEyebrow">ZIELE & MÖGLICHKEITEN</div><h2 data-t="careerTitle">Beruf, Geld & Chancen</h2><p data-t="careerDesc">Ein eigener Blick auf Arbeitsstil, Entscheidungen, finanzielle Gewohnheiten und die Entwicklung beruflicher Ziele.</p></div>
- <div class="panel">
-  <label data-t="chooseSign">Sternzeichen wählen</label><select id="careerSign"></select>
-  <div class="tabs" id="careerTabs"></div>
-  <div id="careerResult" class="result"></div>
- </div>
-</section>
-
-<section class="page page-background-family" id="family">
- <div class="section-head"><div class="eyebrow" data-t="familyEyebrow">ZUGEHÖRIGKEIT & ZUHAUSE</div><h2 data-t="familyTitle">Familie, Freundschaft & Alltag</h2><p data-t="familyDesc">Lies über Nähe, Verantwortung, Grenzen, Freundschaften und das Gleichgewicht zwischen Geben und eigenen Bedürfnissen.</p></div>
- <div class="panel">
-  <label data-t="chooseSign">Sternzeichen wählen</label><select id="familySign"></select>
-  <div id="familyResult" class="result"></div>
- </div>
-</section>
-
-<section class="page page-background-name" id="name">
- <div class="section-head"><div class="eyebrow" data-t="nameEyebrow">IDENTITÄT & SPRACHE</div><h2 data-t="nameTitle">Namens- und Buchstabenbedeutung</h2><p data-t="nameDesc">Erkunde die Herkunft und symbolische Deutung eines Namens. Die Namensdeutung ist eine kulturelle und kreative Interpretation, keine wissenschaftliche Persönlichkeitsmessung.</p></div>
- <div class="panel">
-  <label data-t="nameInput">Vorname oder vollständiger Name</label><input id="nameInput" maxlength="60" placeholder="Name">
-  <label data-t="nameOrigin">Sprachraum</label>
-  <select id="nameLanguage"><option value="auto" data-t="autoDetect">Automatisch erkennen</option><option value="arabic" data-t="arabicAlphabet">Arabisches Alphabet</option><option value="latin" data-t="latinAlphabet">Lateinisches Alphabet</option></select>
-  <button class="action" onclick="interpretName()" data-t="interpretButton">Namen deuten</button>
-  <div id="nameResult" class="result hidden"></div>
- </div>
- <div class="panel"><h3 data-t="letterTitle">Buchstaben als Symbole</h3><div id="letterGuide"></div></div>
-</section>
-
-<section class="page page-background-number" id="numbers">
- <div class="section-head"><div class="eyebrow" data-t="numberEyebrow">ZAHLEN & MUSTER</div><h2 data-t="numberTitle">Zahlenbedeutung</h2><p data-t="numberDesc">Berechne eine symbolische Lebenszahl aus dem Geburtsdatum oder erkunde die Bedeutung einer Zahl von 1 bis 9.</p></div>
- <div class="panel">
-  <label data-t="birthDate">Geburtsdatum</label><input type="date" id="numberDate">
-  <button class="action" onclick="calculateLifeNumber()" data-t="calculateNumber">Lebenszahl berechnen</button>
-  <div id="numberResult" class="result hidden"></div>
- </div>
- <div class="panel">
-  <label data-t="numberInput">Zahl eingeben</label><input type="number" id="customNumber" min="0" max="999999999">
-  <button class="action secondary" onclick="explainNumber()" data-t="explainNumber">Zahl erklären</button>
-  <div id="customNumberResult" class="result hidden"></div>
- </div>
-</section>
-
-<section class="page page-background-chart" id="birthchart">
- <div class="section-head"><div class="eyebrow" data-t="chartEyebrow">GEBURTSDATEN & HIMMELSSYMBOLIK</div><h2 data-t="chartTitle">Deine astrologische Geburtskarte</h2><p data-t="chartDesc">Trage Datum, lokale Geburtszeit und Geburtsort ein. Die folgende Darstellung erklärt die Bestandteile einer Geburtskarte. Sie zeigt keine erfundenen Planetenpositionen.</p></div>
- <div class="panel">
-  <div class="grid two">
-   <div><label data-t="birthDate">Geburtsdatum</label><input type="date" id="chartDate"></div>
-   <div><label data-t="birthTime">Genaue lokale Geburtszeit</label><input type="time" id="chartTime"></div>
-   <div><label data-t="birthCity">Geburtsstadt</label><input id="chartCity" placeholder="z. B. Beirut"></div>
-   <div><label data-t="birthCountry">Geburtsland</label><input id="chartCountry" placeholder="z. B. Libanon"></div>
-  </div>
-  <button class="action" onclick="createChartView()" data-t="createChart">Geburtskarte anzeigen</button>
-  <div id="chartResult" class="result hidden"></div>
- </div>
- <div class="panel">
-  <h3 data-t="wheelTitle">Astrologischer Tierkreis – schematische Darstellung</h3>
-  <div class="chart-wrap">
-   <div class="zodiac-wheel">
-    <span class="wheel-label" style="top:8%;left:50%">♈</span>
-    <span class="wheel-label" style="top:18%;left:77%">♉</span>
-    <span class="wheel-label" style="top:40%;left:91%">♊</span>
-    <span class="wheel-label" style="top:65%;left:84%">♋</span>
-    <span class="wheel-label" style="top:84%;left:64%">♌</span>
-    <span class="wheel-label" style="top:90%;left:36%">♍</span>
-    <span class="wheel-label" style="top:76%;left:14%">♎</span>
-    <span class="wheel-label" style="top:51%;left:8%">♏</span>
-    <span class="wheel-label" style="top:27%;left:17%">♐</span>
-    <span class="wheel-label" style="top:13%;left:35%">♑</span>
-    <div class="wheel-center">ELIAS<br>SPIRIT</div>
-   </div>
-   <div>
-    <div class="planet-list" id="planetGuide"></div>
-    <p class="small-note" data-t="chartWarning">Diese Grafik ist eine symbolische Tierkreis-Darstellung, keine individuell berechnete Radix. Für echte Positionen werden Ephemeriden, Zeitzone, Koordinaten und ein gewähltes Häusersystem benötigt.</p>
-   </div>
-  </div>
- </div>
- <div class="grid two" id="houseGuide"></div>
-</section>
-
-<section class="page" id="chinese">
- <div class="section-head"><div class="eyebrow" data-t="chineseEyebrow">CHINESISCHER TIERKREIS</div><h2 data-t="chineseTitle">Dein chinesisches Tierzeichen</h2><p data-t="chineseDesc">Gib dein Geburtsdatum ein. Das Ergebnis berücksichtigt den Jahreszyklus näherungsweise; der Wechsel des chinesischen Neujahrs muss für eine exakte Zuordnung geprüft werden.</p></div>
- <div class="panel">
-  <label data-t="birthDate">Geburtsdatum</label><input type="date" id="chineseDate">
-  <button class="action" onclick="calculateChinese()" data-t="chineseButton">Tierzeichen finden</button>
-  <div id="chineseResult" class="result hidden"></div>
- </div>
-</section>
-
-<section class="page page-background-future" id="future">
- <div class="section-head"><div class="eyebrow" data-t="futureEyebrow">LANGFRISTIGE PERSPEKTIVE</div><h2 data-t="futureTitle">Jahresimpulse 2026–2040</h2><p data-t="futureDesc">Wähle ein Sternzeichen und ein Jahr. Die Texte sind symbolische Reflexionsimpulse und keine berechneten persönlichen Transite.</p></div>
- <div class="panel">
-  <label data-t="chooseSign">Sternzeichen wählen</label><select id="futureSign"></select>
-  <label data-t="chooseYear">Jahr auswählen</label><select id="futureYear"></select>
-  <button class="action" onclick="showFuture()" data-t="futureButton">Jahresvorschau öffnen</button>
-  <div id="futureResult" class="result hidden"></div>
- </div>
-</section>
-
-<section class="page" id="age">
- <div class="section-head"><div class="eyebrow" data-t="ageEyebrow">DEINE ZEIT</div><h2 data-t="ageTitle">Lebenszeit-Zähler</h2><p data-t="ageDesc">Er zeigt die verstrichene Zeit seit deinem Geburtsdatum. Für eine möglichst genaue Anzeige gib deine Geburtszeit ein.</p></div>
- <div class="panel">
-  <div class="grid two">
-   <div><label data-t="birthDate">Geburtsdatum</label><input type="date" id="ageDate"></div>
-   <div><label data-t="birthTime">Geburtszeit</label><input type="time" id="ageTime" value="00:00"></div>
-  </div>
-  <button class="action" onclick="startAgeCounter()" data-t="startCounter">Zähler starten</button>
-  <div id="ageResult" class="result hidden"></div>
- </div>
-</section>
-
-<section class="page" id="about">
- <div class="section-head"><div class="eyebrow" data-t="aboutEyebrow">ÜBER ELIAS SPIRIT</div><h2 data-t="aboutTitle">Astrologie als Sprache der Reflexion</h2></div>
- <div class="panel" id="aboutText"></div>
-</section>
+<section class="sec on" id="sec-annual"><div id="annualBox"></div></section>
+<section class="sec" id="sec-monthly"><div id="monthlyBox"></div></section>
+<section class="sec" id="sec-weekly"><div id="weeklyBox"></div></section>
+<section class="sec" id="sec-daily"><div id="dailyBox"></div></section>
+<section class="sec" id="sec-chart"><div id="chartBox"></div></section>
 </main>
 
-<footer>
- <div>✧ ELIAS SPIRIT ✧</div>
- <div id="footerText">Astrologische und numerologische Inhalte dienen der symbolischen Deutung, Inspiration und Selbstreflexion.</div>
+<footer class="foot">
+<div class="wrap">
+<div id="footNote"></div>
+<a class="cta" id="waBtn" href="https://wa.me/4924141212179" target="_blank" rel="noopener">واتساب ↗</a>
+</div>
 </footer>
-
 <script>
-"use strict";
-
-/* -------------------------------------------------------
-   SPRACHEN: Sämtliche Navigation und Oberflächentexte
-   werden vollständig in der gewählten Sprache dargestellt.
-------------------------------------------------------- */
-const UI={
-de:{
- menu:"MENÜ",discover:"ENTDECKEN",home:"Startseite",signs:"Sternzeichen",daily:"Tages- & Zeitraumhoroskop",
- love:"Liebe & Partnerschaft",career:"Beruf & Geld",family:"Familie & Alltag",name:"Namensbedeutung",
- numbers:"Zahlenbedeutung",birthchart:"Geburtshoroskop",chinese:"Chinesisches Tierzeichen",
- future:"Jahresvorschau 2026–2040",age:"Lebenszeit-Zähler",about:"Über ELIAS SPIRIT",
- welcomeEyebrow:"WILLKOMMEN",welcomeTitle:"Dein Weg durch die Sternenwelt",
- welcomeDesc:"Wähle einen Bereich aus dem Menü. Jeder Bereich öffnet eine eigene Seite mit eigenen Inhalten und einer eigenen Gestaltung.",
- finderTitle:"Finde dein Sternzeichen",finderDesc:"Gib deinen Geburtstag ein. Du erhältst dein Sonnenzeichen und kannst anschließend das ausführliche Profil öffnen.",
- birthDate:"Geburtsdatum",findButton:"Sternzeichen finden",signEyebrow:"DIE ZWÖLF ZEICHEN",signTitle:"Sternzeichen im Detail",
- signDesc:"Öffne ein Zeichen, um Persönlichkeit, Beziehungen, Arbeit, Familie, Entwicklung, Stärken, Herausforderungen und Glücksthemen ausführlich zu lesen.",
- dailyEyebrow:"PERSÖNLICHE IMPULSE",dailyTitle:"Horoskop nach Zeitraum",dailyDesc:"Wähle Sternzeichen und Zeitraum. Jeder Zeitraum hat eine eigene Aussage und wird anhand des aktuellen Datums verändert.",
- chooseSign:"Sternzeichen wählen",loveEyebrow:"HERZ & VERBINDUNG",loveTitle:"Liebe, Partnerschaft & Ehe",
- loveDesc:"Erkunde emotionale Bedürfnisse, Kommunikation, Nähe, Vertrauen und die Dynamik zwischen zwei Sternzeichen.",
- compatTitle:"Zeichen-Kompatibilität",firstSign:"Erstes Sternzeichen",secondSign:"Zweites Sternzeichen",compatButton:"Beziehung analysieren",
- loveGuide:"Was eine Beziehung stärken kann",careerEyebrow:"ZIELE & MÖGLICHKEITEN",careerTitle:"Beruf, Geld & Chancen",
- careerDesc:"Ein eigener Blick auf Arbeitsstil, Entscheidungen, finanzielle Gewohnheiten und die Entwicklung beruflicher Ziele.",
- familyEyebrow:"ZUGEHÖRIGKEIT & ZUHAUSE",familyTitle:"Familie, Freundschaft & Alltag",
- familyDesc:"Lies über Nähe, Verantwortung, Grenzen, Freundschaften und das Gleichgewicht zwischen Geben und eigenen Bedürfnissen.",
- nameEyebrow:"IDENTITÄT & SPRACHE",nameTitle:"Namens- und Buchstabenbedeutung",
- nameDesc:"Erkunde die Herkunft und symbolische Deutung eines Namens. Die Namensdeutung ist eine kulturelle und kreative Interpretation, keine wissenschaftliche Persönlichkeitsmessung.",
- nameInput:"Vorname oder vollständiger Name",nameOrigin:"Sprachraum",autoDetect:"Automatisch erkennen",arabicAlphabet:"Arabisches Alphabet",latinAlphabet:"Lateinisches Alphabet",
- interpretButton:"Namen deuten",letterTitle:"Buchstaben als Symbole",numberEyebrow:"ZAHLEN & MUSTER",numberTitle:"Zahlenbedeutung",
- numberDesc:"Berechne eine symbolische Lebenszahl aus dem Geburtsdatum oder erkunde die Bedeutung einer Zahl von 1 bis 9.",
- calculateNumber:"Lebenszahl berechnen",numberInput:"Zahl eingeben",explainNumber:"Zahl erklären",
- chartEyebrow:"GEBURTSDATEN & HIMMELSSYMBOLIK",chartTitle:"Deine astrologische Geburtskarte",
- chartDesc:"Trage Datum, lokale Geburtszeit und Geburtsort ein. Die folgende Darstellung erklärt die Bestandteile einer Geburtskarte. Sie zeigt keine erfundenen Planetenpositionen.",
- birthTime:"Genaue lokale Geburtszeit",birthCity:"Geburtsstadt",birthCountry:"Geburtsland",createChart:"Geburtskarte anzeigen",
- wheelTitle:"Astrologischer Tierkreis – schematische Darstellung",
- chartWarning:"Diese Grafik ist eine symbolische Tierkreis-Darstellung, keine individuell berechnete Radix. Für echte Positionen werden Ephemeriden, Zeitzone, Koordinaten und ein gewähltes Häusersystem benötigt.",
- chineseEyebrow:"CHINESISCHER TIERKREIS",chineseTitle:"Dein chinesisches Tierzeichen",
- chineseDesc:"Gib dein Geburtsdatum ein. Das Ergebnis berücksichtigt den Jahreszyklus näherungsweise; der Wechsel des chinesischen Neujahrs muss für eine exakte Zuordnung geprüft werden.",
- chineseButton:"Tierzeichen finden",futureEyebrow:"LANGFRISTIGE PERSPEKTIVE",futureTitle:"Jahresimpulse 2026–2040",
- futureDesc:"Wähle ein Sternzeichen und ein Jahr. Die Texte sind symbolische Reflexionsimpulse und keine berechneten persönlichen Transite.",
- chooseYear:"Jahr auswählen",futureButton:"Jahresvorschau öffnen",ageEyebrow:"DEINE ZEIT",ageTitle:"Lebenszeit-Zähler",
- ageDesc:"Er zeigt die verstrichene Zeit seit deinem Geburtsdatum. Für eine möglichst genaue Anzeige gib deine Geburtszeit ein.",
- startCounter:"Zähler starten",aboutEyebrow:"ÜBER ELIAS SPIRIT",aboutTitle:"Astrologie als Sprache der Reflexion",
- footer:"Astrologische und numerologische Inhalte dienen der symbolischen Deutung, Inspiration und Selbstreflexion.",
- periods:["Heute","Morgen","Übermorgen","Diese Woche","Dieser Monat","Dieses Jahr"],
- careerTabs:["Beruf","Geld","Chancen"],familyTabs:["Familie","Freundschaft","Alltag"],
- signLabels:["Widder","Stier","Zwillinge","Krebs","Löwe","Jungfrau","Waage","Skorpion","Schütze","Steinbock","Wassermann","Fische"],
- lucky:"Glückstendenz",luckyNumber:"Glückszahl",element:"Element",dates:"Zeitraum",strengths:"Stärken",challenges:"Herausforderungen",
- personality:"Persönlichkeit",loveArea:"Liebe",workArea:"Beruf",moneyArea:"Geld",familyArea:"Familie",growth:"Persönliche Entwicklung",
- wellbeing:"Wohlbefinden",advice:"Dein Impuls",today:"Aktueller Impuls",notFound:"Bitte gib ein gültiges Datum ein.",
- nameEmpty:"Bitte gib einen Namen ein.",nameMeaning:"Symbolische Namensdeutung",letterMeaning:"Buchstabenanalyse",
- lifeNumber:"Deine Lebenszahl",numberMeaning:"Bedeutung der Zahl",ageYears:"Jahre",ageMonths:"Monate",ageDays:"Tage",ageHours:"Stunden",ageMinutes:"Minuten",ageSeconds:"Sekunden",
- elapsedMonths:"Verstrichene Monate",elapsedMinutes:"Verstrichene Minuten",elapsedSeconds:"Verstrichene Sekunden",
- chartSaved:"Deine Angaben",chartExplain:"Die Geburtskarte besteht aus mehreren Ebenen. Das Sonnenzeichen beschreibt ein zentrales Identitätsthema. Der Mond wird traditionell mit emotionalen Bedürfnissen verbunden. Der Aszendent beschreibt die Art, wie man auf neue Situationen zugeht. Der Deszendent steht symbolisch für Beziehungserfahrungen. Das Medium Coeli (MC) wird mit Berufung und öffentlicher Rolle verbunden.",
- planets:["Sonne","Mond","Merkur","Venus","Mars","Jupiter","Saturn","Uranus","Neptun","Pluto"],
- planetMeanings:["Identität, Vitalität und bewusster Selbstausdruck.","Gefühle, Sicherheit, Erinnerungen und innere Bedürfnisse.","Denken, Sprache, Lernen und Austausch.","Zuneigung, Werte, Schönheit und Beziehung.","Antrieb, Mut, Durchsetzung und Initiative.","Wachstum, Sinn, Vertrauen und Möglichkeiten.","Verantwortung, Grenzen, Ausdauer und Reife.","Erneuerung, Freiheit und unkonventionelle Ideen.","Vorstellungskraft, Sehnsucht, Mitgefühl und Inspiration.","Wandlung, Intensität und tiefgreifende Entwicklung."],
- houses:["Selbstbild und Auftreten","Besitz, Werte und Selbstwert","Kommunikation und Lernen","Zuhause, Herkunft und innere Basis","Kreativität, Freude und Selbstausdruck","Alltag, Routinen und Fürsorge","Partnerschaft und Begegnung","Vertrauen, Teilen und Wandlung","Weltbild, Reisen und Bildung","Beruf, Verantwortung und Lebensrichtung","Freundschaften und Zukunftspläne","Rückzug, Intuition und inneres Loslassen"],
- about:"ELIAS SPIRIT verbindet astrologische Symbolik, kulturelle Namensdeutung und Zahlenmuster mit Fragen der persönlichen Entwicklung. Die Inhalte laden dazu ein, eigene Wünsche, Gewohnheiten und Möglichkeiten bewusster zu betrachten. Sie sind keine wissenschaftliche Vorhersage und ersetzen keine medizinische, rechtliche oder finanzielle Fachberatung."
+/* ===== بيانات عربية ===== */
+window.AR = {
+ui:{
+brandSub:"فلك · أبراج · توقعات",
+kick:"Elias Spirit · 2027",
+h1:"الأبراج والتوقعات ٢٠٢٧",
+sub:"اثنا عشر برجاً وأربع نوافذ زمنية: سنة كاملة، شهر، أسبوع، ويوم. اختر برجك أو أدخل تاريخ ميلادك.",
+bdayLabel:"اعرف برجك من تاريخ ميلادك",
+dGo:"اعرف برجي",
+day:"يوم",month:"شهر",year:"سنة",
+yourSign:"برجك هو",
+pickErr:"اختَر اليوم والشهر أولاً.",
+tabs:{annual:"سنوية ٢٠٢٧",monthly:"شهرية",weekly:"أسبوعية",daily:"يومية",chart:"خريطة الأبراج"},
+tagAnnual:"توقعات سنوية",tagMonthly:"توقعات شهرية",tagWeekly:"توقعات أسبوعية",tagDaily:"توقعات يومية",
+annualTitle:"توقعات {s} لسنة ٢٠٢٧",
+monthTitle:"توقعات {s} لشهر {m} ٢٠٢٧",
+weekTitle:"توقعات {s} لهذا الأسبوع",
+dayTitle:"توقعات {s} اليوم",
+months:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+chooseMonth:"اختر الشهر",
+chooseDay:"اختر اليوم",
+nextWeek:"الأسبوع القادم — {s}",
+weekNote:"التوقعات الأسبوعية تتجدد كل يوم أحد.",
+chartTitle:"تحليل خريطة الأبراج",
+chartIntro:"الخريطة الكاملة تُبنى من تاريخ الميلاد وساعته ومكانه. هون بتحصل على برجك الشمسي وتحليل شخصيتك بالتفصيل، مع قراءة العناصر والطباع.",
+chartBtn:"حلّل تاريخي",
+chartName:"الاسم (اختياري)",
+chartTime:"ساعة الميلاد (اختياري)",
+chartPlace:"مكان الميلاد (اختياري)",
+chartNeed:"أدخل تاريخ الميلاد أولاً.",
+chartSun:"برجك الشمسي",
+chartElem:"العنصر",
+chartMod:"الطبع",
+chartRead:"قراءة شخصيتك",
+chartAdvice:"نصيحة السنة",
+chartHonest:"ملاحظة صادقة: التحليل يلي فوق مبني على برجك الشمسي من تاريخ ميلادك، وهو دقيق بهذا الجزء. القراءة الكاملة للخريطة (البيت، الطالع، القمر) بتحتاج ساعة الميلاد ومكانه بالضبط، وما بنعطي أرقام ما منقدر نتحقق منها.",
+elems:{fire:"النار",earth:"التراب",air:"الهواء",water:"الماء"},
+mods:{cardinal:"قيادي",fixed:"ثابت",mutable:"متغيّر"},
+foot:"كل النصوص على هذه الصفحة مكتوبة خصيصاً لـ Elias Spirit، أصلية وغير منقولة من أي مصدر. الصفحة مجانية بالكامل وما فيها اشتراك ولا دفع. المحتوى للتسلية والتأمل الشخصي.",
+wa:"اسألني على واتساب",
+symTitle:"رموز الأبراج وتواريخها",
+symNote:"التواريخ الميلادية لكل برج، مع رمزه.",
+elLabel:"العنصر",modLabel:"الطبع",datesLabel:"التواريخ"
 },
-ar:{
- menu:"القائمة",discover:"اكتشف",home:"الصفحة الرئيسية",signs:"الأبراج",daily:"توقعات الأيام والفترات",
- love:"الحب والعلاقات",career:"العمل والمال",family:"العائلة والحياة اليومية",name:"معنى الاسم والحروف",
- numbers:"معاني الأرقام",birthchart:"الخريطة الفلكية",chinese:"البرج الصيني",
- future:"توقعات السنوات ٢٠٢٦–٢٠٤٠",age:"عداد العمر",about:"عن إلياس سبيريت",
- welcomeEyebrow:"أهلاً وسهلاً",welcomeTitle:"رحلتك بين رموز الأبراج",
- welcomeDesc:"اختار القسم من القائمة. كل قسم بيفتح صفحة خاصة فيه ومحتوى وتصميم مختلف.",
- finderTitle:"اكتشف برجك",finderDesc:"حط تاريخ ميلادك لتعرف برجك الشمسي، وبعدها افتح صفحته لتقرأ التفاصيل.",
- birthDate:"تاريخ الميلاد",findButton:"اعرف برجي",signEyebrow:"الأبراج الاثنا عشر",signTitle:"تفاصيل كل برج",
- signDesc:"افتح البرج لتقرأ عن الشخصية والحب والشغل والعيلة والتطور الشخصي ونقاط القوة والتحديات والحظ.",
- dailyEyebrow:"رسائل خاصة",dailyTitle:"توقعات حسب الفترة",dailyDesc:"اختار برجك والفترة. كل فترة إلها قراءة مختلفة وبتتغير حسب التاريخ الحالي.",
- chooseSign:"اختار البرج",loveEyebrow:"القلب والعلاقة",loveTitle:"الحب والشراكة والزواج",
- loveDesc:"اكتشف الاحتياجات العاطفية وطريقة التواصل والثقة والقرب بين برجين.",
- compatTitle:"توافق الأبراج",firstSign:"البرج الأول",secondSign:"البرج الثاني",compatButton:"حلّل العلاقة",
- loveGuide:"شو بيقوّي العلاقة",careerEyebrow:"الأهداف والفرص",careerTitle:"الشغل والمال والفرص",
- careerDesc:"نظرة خاصة على أسلوب العمل والقرارات والعادات المالية وتطوير الأهداف المهنية.",
- familyEyebrow:"الانتماء والبيت",familyTitle:"العيلة والصداقة والحياة اليومية",
- familyDesc:"اقرأ عن القرب والمسؤولية والحدود والصداقة والتوازن بين مساعدة غيرك والاهتمام بحالك.",
- nameEyebrow:"الهوية واللغة",nameTitle:"معنى الاسم والحروف",
- nameDesc:"اكتشف أصل الاسم ومعناه الرمزي. هالتفسير ثقافي وإبداعي، مش مقياس علمي للشخصية.",
- nameInput:"الاسم الأول أو الاسم الكامل",nameOrigin:"لغة الاسم",autoDetect:"تحديد تلقائي",arabicAlphabet:"الأبجدية العربية",latinAlphabet:"الأبجدية اللاتينية",
- interpretButton:"فسّر الاسم",letterTitle:"رموز الحروف",numberEyebrow:"الأرقام والأنماط",numberTitle:"معاني الأرقام",
- numberDesc:"احسب رقم مسار الحياة من تاريخ الميلاد أو اكتشف معنى رقم من واحد لتسعة.",
- calculateNumber:"احسب رقم مسار الحياة",numberInput:"اكتب الرقم",explainNumber:"اشرح الرقم",
- chartEyebrow:"بيانات الميلاد ورموز السماء",chartTitle:"خريطتك الفلكية",
- chartDesc:"اكتب تاريخ الميلاد والوقت المحلي الدقيق ومدينة وبلد الولادة. الصفحة بتشرح مكوّنات الخريطة وما بتعرض مواقع كواكب مخترعة.",
- birthTime:"وقت الولادة المحلي الدقيق",birthCity:"مدينة الولادة",birthCountry:"بلد الولادة",createChart:"اعرض معلومات الخريطة",
- wheelTitle:"دائرة الأبراج – رسم توضيحي",
- chartWarning:"هالرسم رمزي لدائرة الأبراج، مش خريطة ولادة محسوبة بشكل فردي. تحديد مواقع الكواكب الحقيقية بحاجة لجداول فلكية دقيقة والمنطقة الزمنية والإحداثيات ونظام البيوت.",
- chineseEyebrow:"الأبراج الصينية",chineseTitle:"برجك الصيني",
- chineseDesc:"اكتب تاريخ ميلادك. النتيجة تقريبية حسب السنة، ولازم ننتبه لتاريخ رأس السنة الصينية للتحديد الدقيق.",
- chineseButton:"اعرف برجك الصيني",futureEyebrow:"نظرة بعيدة المدى",futureTitle:"رسائل السنوات ٢٠٢٦–٢٠٤٠",
- futureDesc:"اختار البرج والسنة. النصوص رمزية للتأمل، ومش حساب لعبور الكواكب الشخصي.",
- chooseYear:"اختار السنة",futureButton:"اعرض قراءة السنة",ageEyebrow:"وقتك",ageTitle:"عداد العمر",
- ageDesc:"العداد بيحسب الوقت اللي مرق من تاريخ ميلادك. ضيف وقت الولادة لتحصل على نتيجة أدق.",
- startCounter:"شغّل العداد",aboutEyebrow:"عن إلياس سبيريت",aboutTitle:"الفلك كلغة للتأمل وفهم الذات",
- footer:"المحتوى الفلكي والرقمي للتأمل والإلهام وفهم الذات من خلال الرموز.",
- periods:["اليوم","بكرا","بعد بكرا","هالأسبوع","هالشهر","هالسنة"],
- careerTabs:["الشغل","المال","الفرص"],familyTabs:["العيلة","الصداقة","الحياة اليومية"],
- signLabels:["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"],
- lucky:"نسبة الحظ",luckyNumber:"رقم الحظ",element:"العنصر",dates:"الفترة",strengths:"نقاط القوة",challenges:"التحديات",
- personality:"الشخصية",loveArea:"الحب",workArea:"الشغل",moneyArea:"المال",familyArea:"العيلة",growth:"التطور الشخصي",
- wellbeing:"العافية",advice:"نصيحتك",today:"رسالة هالفترة",notFound:"حط تاريخ صحيح لو سمحت.",
- nameEmpty:"اكتب اسمك أول شي.",nameMeaning:"المعنى الرمزي للاسم",letterMeaning:"تحليل الحروف",
- lifeNumber:"رقم مسار حياتك",numberMeaning:"معنى الرقم",ageYears:"سنة",ageMonths:"شهر",ageDays:"يوم",ageHours:"ساعة",ageMinutes:"دقيقة",ageSeconds:"ثانية",
- elapsedMonths:"الأشهر اللي مرقوا",elapsedMinutes:"الدقائق اللي مرقت",elapsedSeconds:"الثواني اللي مرقت",
- chartSaved:"المعلومات اللي دخلتها",chartExplain:"الخريطة الفلكية إلها أكتر من مستوى. الشمس بترمز للهوية والتعبير عن الذات. القمر بيرتبط بالمشاعر والحاجات الداخلية. عطارد بيرمز للتفكير والتواصل. الزهرة بترتبط بالمحبة والقيم. الطالع بيوصف طريقة استقبال التجارب الجديدة، والهابط بيرمز لديناميكية العلاقات. وسط السماء بيرتبط بالعمل والصورة العامة.",
- planets:["الشمس","القمر","عطارد","الزهرة","المريخ","المشتري","زحل","أورانوس","نبتون","بلوتو"],
- planetMeanings:["الهوية والحيوية والتعبير عن الذات.","المشاعر والأمان والذكريات والحاجات الداخلية.","التفكير والكلام والتعلّم والتواصل.","المحبة والقيم والجمال والعلاقات.","الحركة والشجاعة والإصرار والمبادرة.","النمو والمعنى والثقة والفرص.","المسؤولية والحدود والصبر والنضج.","التجديد والحرية والأفكار المختلفة.","الخيال والتعاطف والإلهام والأحلام.","التحوّل والعمق والتغيير الجذري."],
- houses:["الصورة الذاتية وطريقة الظهور","الممتلكات والقيم والثقة بالنفس","التواصل والتعلّم والأفكار","البيت والجذور والأمان الداخلي","الإبداع والفرح والتعبير","الروتين اليومي والعناية","الشراكة واللقاء","الثقة والمشاركة والتحوّل","السفر والتعليم ونظرة الحياة","العمل والمسؤولية والاتجاه","الأصدقاء والخطط المستقبلية","العزلة والحدس وترك الماضي"],
- about:"إلياس سبيريت بيجمع رموز الأبراج ومعاني الأسماء وأنماط الأرقام مع أسئلة عن التطور الشخصي. الهدف إنك تتأمل برغباتك وعاداتك والفرص اللي قدامك بطريقة أوعى. هالمحتوى رمزي، مش تنبؤ علمي، وما بيستبدل استشارة طبية أو قانونية أو مالية مختصة."
-}
+signs:{
+aries:{n:"الحمل",dates:"٢١ مارس – ١٩ أبريل",el:"fire",mod:"cardinal",
+annual:"سنة ٢٠٢٧ بتفتح باباً كنت خايف تدقّو. أشهرها الأولى مليانة طاقة وحركة، وبيندفع فيها شغل مؤجّل من السنة الماضية. بالشغل، فرصة تاخد مسؤولية أكبر بتجي من شخص ما كنت متوقعه، وبتفرق كتير إذا جاوبت بسرعة. بالمال، انتبه من قرارات سريعة بنهاية الربيع، لأنو الحماس بيكون أسرع من الحساب. بالحب، العلاقة القائمة بتدخل مرحلة أوضح، والوحيد بيلتقي حدا بيشبهو بالجرأة. صحياً، جسمك بيطلب نوم أكثر ما بتعطيه. أهم نصيحة: اختر معركتين بالسنة، مو عشر.",
+core:[
+"طاقتك العالية بتفتح أبواب بالشغل، بس التركيز هو اللي بيخلّي الباب مفتوح.",
+"مصروف مفاجئ ممكن يزعجك، فخصّص مبلغ جانبي من أول الشهر.",
+"بالحب، الصراحة المباشرة بتنفعك هالفترة أكثر من اللف والدوران.",
+"جسمك بيتحسّن لما تنام بكير، ولو يومين بالأسبوع."
+]},
+taurus:{n:"الثور",dates:"٢٠ أبريل – ٢٠ مايو",el:"earth",mod:"fixed",
+annual:"٢٠٢٧ سنة بناء بطيء ومضمون. أنت ما بتحب التغيير السريع، والسنة هادي بتعطيك وقت كافي ترتّب أمورك ع راحتك. بالشغل، استقرار مالي بيجي من مشروع قديم بترجع تصلّحو، وربح صغير متكرر أفضل من ربح كبير مرة واحدة. بالمال، وقّف أي التزام ما إلك فيه مصلحة واضحة. بالحب، الحنية بتفتح قلب حدا قريب منك، وما لازم تستعجل الجواب. صحياً، انتبه من الرقبة والكتف، وحرّك جسمك كل ساعة. أهم نصيحة: لا تحمل مسؤولية غيرك بزيادة.",
+core:[
+"ثباتك هالفترة بيشتغل لمصلحتك، بس ما ترفض فكرة جديدة قبل ما تجرّبها.",
+"مبلغ صغير بتوفّرو اليوم بيكبر أكثر مما تتوقع.",
+"قربك من الناس بيظهر بالأفعال مو بالكلام، وهاد بيفرق كتير.",
+"الراحة الجسدية بتيجي من الروتين، فخلّي نومك ثابت."
+]},
+gemini:{n:"الجوزاء",dates:"٢١ مايو – ٢٠ يونيو",el:"air",mod:"mutable",
+annual:"سنة ٢٠٢٧ مليانة كلام وحركة وتواصل. عندك فرصة تثبت نفسك بمجال الإعلام أو التعليم أو البيع، لأن كلامك هالسنة بيوصل أسرع. بالشغل، مشروع جانبي بيصير جدّي أكثر مما كنت متوقع، فخصّصلو وقت حقيقي. بالمال، دخل إضافي بيجي من مهارة عندك وما بتستغلها. بالحب، شخص بيفهم نكتتك بيدخل حياتك، والمهم إنك ما تهرب من الجديّة أول ما تصير. صحياً، ريّح راسك من كتر التفكير، والمشي بيفيدك أكتر من أي شي. أهم نصيحة: خلّص شغلة وحدة قبل ما تبلش التانية.",
+core:[
+"كلامك هالفترة بيأثر أكثر من أي وقت، فاختار كلماتك بعناية.",
+"فرصة دخل إضافي بتبيّن من مهارة بتحبها.",
+"شخص بيضحك معك بنفس الطريقة بيقرّب كتير.",
+"راسك بيتعب من كتر التفكير، فخفّف الشاشات بالليل."
+]},
+cancer:{n:"السرطان",dates:"٢١ يونيو – ٢٢ يوليو",el:"water",mod:"cardinal",
+annual:"٢٠٢٧ سنة دفء عائلي وقرارات قلبية. البيت بيرجع مركز الأحداث، ويمكن تغيير بالسكن أو ترتيب جديد بين أهلك. بالشغل، حدا بيثق فيك بيوكلك مهمة حساسة، والثقة هادي بترفع مكانتك. بالمال، انتبه من مساعدة الناس على حساب أمانك. بالحب، العلاقة بتتعمّق إذا حكيت عن خوفك بدل ما تخبّيه، والقلب الحسّاس بيجذب حدا صادق. صحياً، معدتك بتترجم القلق، فاهتم بالأكل والهدوء. أهم نصيحة: حدودك مو قسوة، حدودك راحة.",
+core:[
+"حدودك الواضحة بتحمي طاقتك، وما لازم تعتذر عنها.",
+"مصروف العيلة بيكبر، فحطّ سقف واضح من هلأ.",
+"الحب بيكبر بالحكي الصادق، مو بالتخمين.",
+"معدتك بتتأثر بالمشاعر، فاختار أكلك بهدوء."
+]},
+leo:{n:"الأسد",dates:"٢٣ يوليو – ٢٢ أغسطس",el:"fire",mod:"fixed",
+annual:"سنة ٢٠٢٧ بتعطيك ضوء أكثر من أي سنة. الحضور القوي تبعك بيفتح لك منصب أو ظهور علني، فما تخبّي موهبتك. بالشغل، قيادة فريق أو مشروع بتبيّن قدرتك، والاعتراف بيجي متأخر شوي بس بيجي. بالمال، لا تصرف على المظاهر أكتر من قدرتك، لأن الكرم الزايد بيتعب جيبك. بالحب، شخص بيعجب بشخصيتك القوية، بس بدو يشوف الجانب الهادئ كمان. صحياً، انتبه من القلب والضغط، وخد راحة حقيقية. أهم نصيحة: القائد يلي بيسمع أقوى من يلي بيصرخ.",
+core:[
+"حضورك القوي بيفتح لك باب، بس التواضع بيخلّيه يضل مفتوح.",
+"الكرم حلو، بس خلّي عندك سقف للمصروف.",
+"حدا معجب بشخصيتك، وبدو يشوف الجانب الهادئ منك.",
+"قلبك بيطلب راحة، فخفّف السرعة شوي."
+]},
+virgo:{n:"العذراء",dates:"٢٣ أغسطس – ٢٢ سبتمبر",el:"earth",mod:"mutable",
+annual:"٢٠٢٧ سنة ترتيب وتنظيف، بكل معنى الكلمة. بتتخلّص من أشياء وعلاقات وأعمال ما بتشبهك، وهاد بيفرّغ لك مساحة كبيرة. بالشغل، دقة شغلك بيلاحظها حدا مسؤول، وترقية أو عقد أحسن بيجي بعد تدقيق. بالمال، ميزانية واضحة بتحلّلك مشكلة قديمة. بالحب، النقد الزايد بيبرّد العلاقة، فجامل شوي. صحياً، جهازك الهضمي بيهدأ لما تاكل ع وقت. أهم نصيحة: الكمال مو شرط، الإنجاز هو المطلوب.",
+core:[
+"تنظيمك هالفترة بيلاحظو الناس المسؤولين، فورّيهم التفاصيل.",
+"ميزانية بسيطة بتحلّلك ضغط قديم.",
+"خفّف النقد مع الناس القريبين، الحنية بتبلّغ أكتر.",
+"أكلك ع وقت بيهدّي جسمك أكثر من أي دواء."
+]},
+libra:{n:"الميزان",dates:"٢٣ سبتمبر – ٢٢ أكتوبر",el:"air",mod:"cardinal",
+annual:"سنة ٢٠٢٧ بتخصّ العلاقات والشراكات. حدا بيقترب منك بنية واضحة، سواء شراكة عمل أو علاقة قلبية. بالشغل، تفاوض هالسنة بمصلحتك، لأن كلمتك مسموعة أكثر من قبل. بالمال، عقد أو اتفاق بيغيّر دخلك، وقراءتو منيح قبل التوقيع ضرورية. بالحب، لازم تختار بين راحة البال والتأجيل، والتأجيل صار مكلّف. صحياً، انتبه من ظهرك ومن الجلوس الطويل. أهم نصيحة: قول رأيك حتى لو خالف الجو العام.",
+core:[
+"كلمتك مسموعة هالفترة، فاستعملها بملف كنت ساكت عنو.",
+"قبل التوقيع، اقرأ التفاصيل الصغيرة.",
+"التردد بيتعبك أكثر من القرار نفسو.",
+"ظهرك بيتعب من الجلسة الطويلة، فقوم وتحرّك."
+]},
+scorpio:{n:"العقرب",dates:"٢٣ أكتوبر – ٢١ نوفمبر",el:"water",mod:"fixed",
+annual:"٢٠٢٧ سنة تحوّل عميق وهادئ. أشياء كانت مخبّية بتطلع عالسطح، وهاد بيريّحك أكتر ما بيخوّفك. بالشغل، تقصير أو سر بيرجع يزعجك، فحلّو من أول مرة بصراحة. بالمال، دَين أو مبلغ معلّق بينحلّ هالسنة، وارتياحك بيفرق. بالحب، علاقة قوية بتدخل مرحلة جدية، والخيانة ما إلها مكان بهاد البرج. صحياً، انتبه من الطاقة السلبية يلي بتحملها عن غيرك. أهم نصيحة: الغفران لنفسك أولاً.",
+core:[
+"حسم ملف قديم بيريّح راسك أكثر مما تتوقع.",
+"مبلغ معلّق بيرجع لك، بس بدو متابعة منك.",
+"قربك العميق حلو، بس لا تحمل أسرار غيرك.",
+"طاقتك بتتعب من الجدل، فاختار معاركك."
+]},
+sagittarius:{n:"القوس",dates:"٢٢ نوفمبر – ٢١ ديسمبر",el:"fire",mod:"mutable",
+annual:"سنة ٢٠٢٧ بتفتح لك خريطة أوسع: سفر، دراسة، أو مشروع بعيد عن مكانك. الحماس عندك عالي، والمهم إنك تخلّص يلي بلّشتو. بالشغل، فرصة خارج محيطك المعتاد بتجيك، ويمكن تغيير مجال. بالمال، صرف على السفر والتعليم ممكن يكون استثمار، بس حطّلو حدود. بالحب، شخص من ثقافة أو بيئة مختلفة بيلفتك، والصدق بينجح معك. صحياً، كبودك ورياضتك بيفيدوك، بس لا تهمل النوم. أهم نصيحة: التزام واحد قوي أفضل من عشر بدايات.",
+core:[
+"خطوة بعيدة عن مكانك المعتاد بتفتح لك باب.",
+"استثمر بمعرفة جديدة، بس حدّد المصروف.",
+"حدا من بيئة مختلفة بيلفت نظرك، والصدق مفتاحك.",
+"جسمك بيحب الحركة، بس النوم مو رفاهية."
+]},
+capricorn:{n:"الجدي",dates:"٢٢ ديسمبر – ١٩ يناير",el:"earth",mod:"cardinal",
+annual:"٢٠٢٧ سنة حصاد لتعّب قديم. تعبك بالسنين الماضية بيبلّش يعطي نتيجة ملموسة، وهاد بيعطيك ثقة كبيرة. بالشغل، مسؤولية أكبر وراتب أحسن بيجوا بعد صبر، والاعتراف بيجي من جهة رسمية. بالمال، استقرار تدريجي، والأفضل تحطّ خطة خمس سنين. بالحب، شخص جدي بيفهم طموحك، بس لازم تعطي وقت للعلاقة مو بس للشغل. صحياً، انتبه من الركب والعظام، والرياضة الخفيفة بتفيد. أهم نصيحة: خد استراحة قبل ما جسمك يفرضها عليك.",
+core:[
+"صبرك بيبلّش يعطي نتيجة، وحدا رسمي بيلاحظ تعبك.",
+"خطة مالية طويلة بتبني أمانك الحقيقي.",
+"العلاقة بتحتاج وقت، مو بس ترتيب.",
+"ركبك وعظامك بيتعبوا من الوقوف الطويل، فخفّف."
+]},
+aquarius:{n:"الدلو",dates:"٢٠ يناير – ١٨ فبراير",el:"air",mod:"fixed",
+annual:"سنة ٢٠٢٧ بتخصّ الأفكار الجديدة والأصدقاء. مشروع أو فكرة كانت غريبة صارت مقبولة، والناس بتبلّش تفهمك. بالشغل، تعاون مع فريق أو مجتمع بيوصلك لجمهور أوسع. بالمال، دخل من مصدر غير تقليدي بيظهر، بس ما تبني عليه كل شي. بالحب، شخص بيفهم حريتك وما بيحاصرك. صحياً، جهازك العصبي بيحتاج هدوء، والتأمل بيساعدك. أهم نصيحة: لا تعاند لمجرد العناد.",
+core:[
+"فكرة كنت تشوفها غريبة صارت مفهومة، فطبّقها.",
+"دخل من طريق غير معتاد بيظهر، بس ما تعتمد عليه كلياً.",
+"حدا بيحترم حريتك بيقرب منك.",
+"أعصابك بتحتاج هدوء، فخد دقايق صمت."
+]},
+pisces:{n:"الحوت",dates:"١٩ فبراير – ٢٠ مارس",el:"water",mod:"mutable",
+annual:"٢٠٢٧ سنة حدس قوي وإبداع. إحساسك بالناس بيصير أدق، وهاد بيساعدك بمجال الفن أو العلاج أو الإرشاد. بالشغل، خيالك بيجيب حلول ما حدا شافها، بس لازم حدا عملي يساعدك بالتنفيذ. بالمال، انتبه من الوعود الحلوة بلا ضمان. بالحب، قلبك رحب، والمهم ما تنسى حالك. صحياً، نومك وحدودك مع الناس بيفرقوا كتير. أهم نصيحة: حلمك بيحتاج خطة، مو بس إحساس.",
+core:[
+"حدسك دقيق هالفترة، فسمّع إحساسك قبل القرار.",
+"وعد حلو بلا ضمان ما بيكفي.",
+"قلبك كبير، بس خلّي نصيب لحالك كمان.",
+"نومك المنتظم بيغيّر مزاجك كلو."
+]}
+},
+openers:[
+"الأجواء من حولك بتتحرك بهدوء، والتفاصيل الصغيرة هي يلي بتفرق.",
+"هاي الفترة فيها فرصة تعيد ترتيب أولوياتك بلا ضجة.",
+"شي كان واقف من فترة بيبلّش يتحرّك من جديد.",
+"التوازن بين الراحة والطموح هو مفتاح هالفترة.",
+"حدا بيلاحظ تعبك أكثر مما بتتوقع.",
+"قرار صغير بتاخدو هلق بيفرّق بعد شهر.",
+"الطاقة عالية بس مو على وتيرة وحدة، فوزّع جهدك.",
+"الهدوء يلي بتحسّو مو فراغ، هو تحضير.",
+"كلمة قلتها بوقتها بترجع لك بنتيجة طيبة.",
+"الوقت مناسب تحسم موضوع كنت بتأجّلو.",
+"في باب بيفتح عالخفيف، بلا ما تحتاج تدفعو.",
+"الضغط يلي بتحسّو مؤقت، والنتيجة أبقى.",
+"حدا قريب منك بيمرّ بمرحلة مشابهة لمرحلتك.",
+"المبالغة بالتفكير بتستهلك أكثر من العمل نفسو."
+],
+closers:[
+"خطوة وحدة صغيرة اليوم أفضل من خطة كبيرة بلا تنفيذ.",
+"خلّي عندك وقت للراحة، جسمك بيسجّل كل شي.",
+"اسأل قبل ما تفترض، الجواب أقرب مما بتتوقع.",
+"لا تقارن مسارك بمسار غيرك، توقيتك مختلف.",
+"اكتب أفكارك، الكتابة بتوضّح أكثر من التفكير.",
+"المال يلي بتيجي بسهولة بيمشي بسهولة، فحافظ على يلي عندك.",
+"ابتسامة وموقف هادي بيفتحوا أبواب مسكّرة.",
+"الاعتراف بنقطة ضعفك قوة، مو ضعف.",
+"بكرة أحسن، بس لا تأجّل كل شي لبكرة.",
+"الثقة بتبني بالوقت، والصدق بيسرّعها.",
+"حافظ على وعدك لنفسك، هاد أهم وعد.",
+"خفّف الشاشات بالليل، راحة راسك من هون.",
+"لا تشرح قرارك لكل حدا، مش كل الناس بتفهم.",
+"الفرصة بتجي بشكل مرتب، فخلّي مكانك مرتّب."
+]
 };
-
+/* ===== English data ===== */
+window.EN = {
+ui:{
+brandSub:"Astrology · Forecasts",
+kick:"Elias Spirit · 2027",
+h1:"Zodiac Signs & 2027 Forecasts",
+sub:"Twelve signs and four windows in time: a full year, a month, a week, a day. Pick your sign or enter your birth date.",
+bdayLabel:"Find your sign from your birth date",
+dGo:"Find my sign",
+day:"Day",month:"Month",year:"Year",
+yourSign:"Your sign is",
+pickErr:"Choose the day and the month first.",
+tabs:{annual:"Annual 2027",monthly:"Monthly",weekly:"Weekly",daily:"Daily",chart:"Birth chart"},
+tagAnnual:"Annual forecast",tagMonthly:"Monthly forecast",tagWeekly:"Weekly forecast",tagDaily:"Daily forecast",
+annualTitle:"{s} — 2027 forecast",
+monthTitle:"{s} — {m} 2027",
+weekTitle:"{s} — this week",
+dayTitle:"{s} — today",
+months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+chooseMonth:"Choose a month",
+chooseDay:"Choose a day",
+nextWeek:"Next week — {s}",
+weekNote:"Weekly forecasts refresh every Sunday.",
+chartTitle:"Birth chart reading",
+chartIntro:"A full chart is built from your birth date, time and place. Here you get your sun sign and a detailed personality reading, with element and mode.",
+chartBtn:"Read my chart",
+chartName:"Name (optional)",
+chartTime:"Birth time (optional)",
+chartPlace:"Birth place (optional)",
+chartNeed:"Enter your birth date first.",
+chartSun:"Sun sign",
+chartElem:"Element",
+chartMod:"Mode",
+chartRead:"Personality reading",
+chartAdvice:"Advice for the year",
+chartHonest:"An honest note: the reading above is based on your sun sign from your birth date, and that part is accurate. A complete chart reading (houses, rising sign, moon) needs your exact birth time and place, and we will not invent numbers we cannot verify.",
+elems:{fire:"Fire",earth:"Earth",air:"Air",water:"Water"},
+mods:{cardinal:"Cardinal",fixed:"Fixed",mutable:"Mutable"},
+foot:"Every text on this page was written for Elias Spirit. Original content, not copied from any source. The page is completely free, with no subscription and no payment. Content is for entertainment and personal reflection.",
+wa:"Message me on WhatsApp",
+symTitle:"Sign symbols and dates",
+symNote:"Calendar dates for each sign, with its symbol.",
+elLabel:"Element",modLabel:"Mode",datesLabel:"Dates"
+},
+signs:{
+aries:{n:"Aries",dates:"21 March – 19 April",el:"fire",mod:"cardinal",
+annual:"2027 opens a door you had been avoiding. The first months carry momentum, and work that was postponed starts moving again. At work, a bigger responsibility arrives from someone you did not expect, and answering quickly changes the outcome. With money, avoid fast decisions in late spring, because enthusiasm runs ahead of the numbers. In love, an existing bond becomes clearer, and single Aries meets someone with the same courage. Your body asks for more sleep than you give it. Main advice: pick two battles this year, not ten.",
+core:[
+"Your drive opens doors at work, but focus is what keeps them open.",
+"An unexpected expense may sting, so set a small reserve aside early.",
+"In love, direct honesty works better for you now than circling around.",
+"Your body improves when you sleep early, even two nights a week."
+]},
+taurus:{n:"Taurus",dates:"20 April – 20 May",el:"earth",mod:"fixed",
+annual:"2027 is a year of slow, solid building. You dislike fast change, and this year gives you enough time to arrange things your way. At work, financial stability comes from fixing an older project, and a small repeatable gain beats one large win. With money, drop any commitment that has no clear benefit for you. In love, gentleness opens a heart close to you, and you need not rush the answer. Physically, watch your neck and shoulders, and move once every hour. Main advice: stop carrying other people's responsibilities.",
+core:[
+"Your steadiness works for you now, but do not refuse a new idea before testing it.",
+"A small amount saved today grows larger than you expect.",
+"Your closeness shows through actions rather than words, and it matters.",
+"Physical ease comes from routine, so keep your sleep steady."
+]},
+gemini:{n:"Gemini",dates:"21 May – 20 June",el:"air",mod:"mutable",
+annual:"2027 is full of words, movement and contact. You can prove yourself in media, teaching or sales, because your voice travels further this year. At work, a side project becomes more serious than expected, so give it real hours. With money, extra income arrives from a skill you have not been using. In love, someone who understands your humour enters your life, and the key is not running away once things get serious. For your head, cut down on overthinking, and walking helps more than anything. Main advice: finish one thing before starting the next.",
+core:[
+"Your words carry more weight now, so choose them carefully.",
+"An extra income path appears from a skill you enjoy.",
+"Someone who laughs at the same things moves closer.",
+"Your head tires from constant thinking, so cut screens at night."
+]},
+cancer:{n:"Cancer",dates:"21 June – 22 July",el:"water",mod:"cardinal",
+annual:"2027 centres on home and heart decisions. The house becomes the centre of events, possibly a move or a new arrangement with family. At work, someone who trusts you hands you a sensitive task, and that trust raises your standing. With money, be careful not to help others at the cost of your own safety. In love, a bond deepens when you speak about fear instead of hiding it. Your stomach translates anxiety, so watch food and calm. Main advice: your boundaries are not harshness, they are rest.",
+core:[
+"Clear boundaries protect your energy, and you owe no apology for them.",
+"Family costs rise, so set a firm limit now.",
+"Love grows through honest talk, not through guessing.",
+"Your stomach reacts to feelings, so eat calmly."
+]},
+leo:{n:"Leo",dates:"23 July – 22 August",el:"fire",mod:"fixed",
+annual:"2027 gives you more spotlight than any recent year. Your presence opens a role or a public moment, so do not hide your talent. At work, leading a team or a project shows what you can do, and recognition arrives a little late but it arrives. With money, do not spend for appearances beyond your means, because generosity without limits drains you. In love, someone is drawn to your strength but wants to see the quiet side too. Watch your heart and blood pressure, and take real rest. Main advice: a leader who listens is stronger than one who shouts.",
+core:[
+"Your presence opens a door, but humility keeps it open.",
+"Generosity is fine, as long as you set a spending ceiling.",
+"Someone admires your strength and wants to see your calmer side.",
+"Your heart asks for rest, so slow down a little."
+]},
+virgo:{n:"Virgo",dates:"23 August – 22 September",el:"earth",mod:"mutable",
+annual:"2027 is about order and clearing out, in every sense. You release objects, relationships and tasks that no longer fit, and that frees real space. At work, the precision of your output gets noticed by someone senior, and a promotion or better contract follows a review. With money, a clear budget solves an old problem. In love, too much criticism cools a bond, so soften your wording. Your digestion settles when you eat at regular hours. Main advice: perfection is not required, completion is.",
+core:[
+"Your organisation gets noticed by senior people, so show the details.",
+"A simple budget releases old pressure.",
+"Soften criticism with the people closest to you.",
+"Eating at regular hours calms your body more than anything."
+]},
+libra:{n:"Libra",dates:"23 September – 22 October",el:"air",mod:"cardinal",
+annual:"2027 is about relationships and partnerships. Someone approaches you with clear intent, whether a work partnership or a romantic one. At work, negotiate for yourself this year, because your voice is heard more than before. With money, a contract or agreement changes your income, and reading it carefully before signing matters. In love, you must choose between peace of mind and delay, and delay has become expensive. Watch your back and long sitting hours. Main advice: state your opinion even when it goes against the room.",
+core:[
+"Your voice carries weight now, so use it on a file you kept quiet about.",
+"Before signing, read the small details.",
+"Indecision tires you more than the decision itself.",
+"Your back suffers from long sitting, so stand and move."
+]},
+scorpio:{n:"Scorpio",dates:"23 October – 21 November",el:"water",mod:"fixed",
+annual:"2027 is a quiet, deep transformation. Things that were hidden surface, and that relieves you more than it frightens you. At work, an unfinished matter or a secret comes back to bother you, so resolve it honestly the first time. With money, a debt or a pending sum gets settled, and the relief matters. In love, a strong bond moves into a serious phase. Watch the negative energy you carry for other people. Main advice: forgive yourself first.",
+core:[
+"Closing an old file clears your mind more than you expect.",
+"A pending sum returns to you, but it needs follow-up.",
+"Your depth is a gift, as long as you do not carry other people's secrets.",
+"Arguments drain you, so choose your fights."
+]},
+sagittarius:{n:"Sagittarius",dates:"22 November – 21 December",el:"fire",mod:"mutable",
+annual:"2027 opens a wider map: travel, study, or a project far from where you are. Your enthusiasm is high, and the key is finishing what you start. At work, an opportunity outside your usual circle arrives, possibly a change of field. With money, spending on travel and learning can be an investment, but give it a ceiling. In love, someone from a different culture or background catches your eye, and honesty wins with you. Your liver and your exercise routine benefit you, but do not skip sleep. Main advice: one strong commitment beats ten beginnings.",
+core:[
+"A step outside your usual place opens a door.",
+"Invest in new knowledge, but set the spending limit.",
+"Someone from a different background catches your attention.",
+"Your body loves movement, but sleep is not a luxury."
+]},
+capricorn:{n:"Capricorn",dates:"22 December – 19 January",el:"earth",mod:"cardinal",
+annual:"2027 is the harvest of old effort. Work from previous years starts producing visible results, and that gives you real confidence. At work, more responsibility and better pay follow patience, and recognition comes from an official direction. With money, gradual stability, and a five-year plan serves you best. In love, a serious person understands your ambition, but the relationship needs time, not only scheduling. Watch your knees and bones, and light exercise helps. Main advice: rest before your body demands it.",
+core:[
+"Your patience starts paying, and someone official notices your effort.",
+"A long financial plan builds your real security.",
+"A relationship needs time, not just scheduling.",
+"Your knees and bones tire from standing long, so ease off."
+]},
+aquarius:{n:"Aquarius",dates:"20 January – 18 February",el:"air",mod:"fixed",
+annual:"2027 is about new ideas and friendship. A concept that once seemed strange becomes acceptable, and people begin to understand you. At work, collaboration with a team or community brings you a wider audience. With money, income from an unusual source appears, but do not build everything on it. In love, someone respects your freedom and does not corner you. Your nervous system needs calm, and quiet minutes help. Main advice: do not resist just to resist.",
+core:[
+"An idea you thought was strange now makes sense, so apply it.",
+"Income from an unusual route appears, but do not rely on it fully.",
+"Someone who respects your freedom comes closer.",
+"Your nerves need quiet, so take minutes of silence."
+]},
+pisces:{n:"Pisces",dates:"19 February – 20 March",el:"water",mod:"mutable",
+annual:"2027 brings strong intuition and creativity. Your read on people sharpens, which helps in art, healing or guidance work. At work, your imagination produces solutions nobody else saw, but you need a practical partner to execute. With money, be wary of sweet promises with no guarantee. In love, your heart is generous, and the key is not forgetting yourself. Sleep and boundaries change a great deal for you. Main advice: your dream needs a plan, not only a feeling.",
+core:[
+"Your intuition is sharp now, so listen to it before deciding.",
+"A lovely promise without a guarantee is not enough.",
+"Your heart is wide, but keep a share for yourself.",
+"Regular sleep changes your whole mood."
+]}
+},
+openers:[
+"The atmosphere around you shifts quietly, and small details make the difference.",
+"This stretch of time carries a chance to reorder your priorities without noise.",
+"Something that was stalled begins to move again.",
+"Balance between rest and ambition is the key right now.",
+"Someone notices your effort more than you think.",
+"A small decision made now matters a month from today.",
+"Energy is high but uneven, so spread your effort.",
+"The calm you feel is not emptiness, it is preparation.",
+"A word you said at the right moment comes back as a good result.",
+"This is a good moment to settle a matter you kept postponing.",
+"A door opens lightly, without you having to push it.",
+"The pressure you feel is temporary, the result lasts longer.",
+"Someone close to you is going through a similar phase.",
+"Overthinking costs more than the work itself."
+],
+closers:[
+"One small step today beats a large plan with no action.",
+"Leave room for rest, your body records everything.",
+"Ask before assuming, the answer is closer than you think.",
+"Do not compare your path with someone else's, your timing differs.",
+"Write your thoughts down, writing clarifies more than thinking.",
+"Money that arrives easily leaves easily, so protect what you have.",
+"A smile and a calm stance open closed doors.",
+"Admitting a weak point is strength, not weakness.",
+"Tomorrow is better, but do not postpone everything to tomorrow.",
+"Trust builds with time, and honesty speeds it up.",
+"Keep the promise you made to yourself, it matters most.",
+"Cut screens at night, your mind rests from there.",
+"You do not owe everyone an explanation of your choices.",
+"Opportunity arrives in tidy form, so keep your space tidy."
+]
+};
+/* ===== Deutsche Daten ===== */
+window.DE = {
+ui:{
+brandSub:"Astrologie · Prognosen",
+kick:"Elias Spirit · 2027",
+h1:"Sternzeichen & Prognosen 2027",
+sub:"Zwölf Zeichen und vier Zeitfenster: ein ganzes Jahr, ein Monat, eine Woche, ein Tag. Wähle dein Zeichen oder gib dein Geburtsdatum ein.",
+bdayLabel:"Finde dein Zeichen über dein Geburtsdatum",
+dGo:"Zeichen finden",
+day:"Tag",month:"Monat",year:"Jahr",
+yourSign:"Dein Zeichen ist",
+pickErr:"Wähle zuerst Tag und Monat.",
+tabs:{annual:"Jahr 2027",monthly:"Monatlich",weekly:"Wöchentlich",daily:"Täglich",chart:"Geburtshoroskop"},
+tagAnnual:"Jahresprognose",tagMonthly:"Monatsprognose",tagWeekly:"Wochenprognose",tagDaily:"Tagesprognose",
+annualTitle:"{s} — Prognose 2027",
+monthTitle:"{s} — {m} 2027",
+weekTitle:"{s} — diese Woche",
+dayTitle:"{s} — heute",
+months:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
+chooseMonth:"Wähle einen Monat",
+chooseDay:"Wähle einen Tag",
+nextWeek:"Nächste Woche — {s}",
+weekNote:"Die Wochenprognose wird jeden Sonntag erneuert.",
+chartTitle:"Deutung des Geburtshoroskops",
+chartIntro:"Ein vollständiges Horoskop entsteht aus Geburtsdatum, Uhrzeit und Ort. Hier bekommst du dein Sonnenzeichen und eine ausführliche Deutung deiner Persönlichkeit, mit Element und Modus.",
+chartBtn:"Mein Datum deuten",
+chartName:"Name (optional)",
+chartTime:"Geburtszeit (optional)",
+chartPlace:"Geburtsort (optional)",
+chartNeed:"Gib zuerst dein Geburtsdatum ein.",
+chartSun:"Sonnenzeichen",
+chartElem:"Element",
+chartMod:"Modus",
+chartRead:"Deutung deiner Persönlichkeit",
+chartAdvice:"Rat für das Jahr",
+chartHonest:"Ein ehrlicher Hinweis: Die Deutung oben beruht auf deinem Sonnenzeichen aus dem Geburtsdatum, und dieser Teil ist korrekt. Eine vollständige Horoskopdeutung (Häuser, Aszendent, Mond) braucht die genaue Geburtszeit und den Geburtsort, und wir erfinden keine Zahlen, die wir nicht prüfen können.",
+elems:{fire:"Feuer",earth:"Erde",air:"Luft",water:"Wasser"},
+mods:{cardinal:"Kardinal",fixed:"Fix",mutable:"Veränderlich"},
+foot:"Alle Texte auf dieser Seite wurden für Elias Spirit geschrieben. Eigene Inhalte, nicht aus fremden Quellen kopiert. Die Seite ist vollständig kostenlos, ohne Abo und ohne Zahlung. Die Inhalte dienen der Unterhaltung und der persönlichen Reflexion.",
+wa:"Schreib mir auf WhatsApp",
+symTitle:"Symbole und Daten der Zeichen",
+symNote:"Die Kalenderdaten jedes Zeichens mit seinem Symbol.",
+elLabel:"Element",modLabel:"Modus",datesLabel:"Daten"
+},
+signs:{
+aries:{n:"Widder",dates:"21. März – 19. April",el:"fire",mod:"cardinal",
+annual:"2027 öffnet eine Tür, die du lange gemieden hast. Die ersten Monate tragen Tempo, und aufgeschobene Arbeit kommt wieder in Bewegung. Im Beruf kommt eine größere Verantwortung von jemandem, mit dem du nicht gerechnet hast, und eine schnelle Antwort verändert das Ergebnis. Beim Geld meide schnelle Entscheidungen im späten Frühling, weil die Begeisterung den Zahlen vorausläuft. In der Liebe wird eine bestehende Bindung klarer, und alleinstehende Widder treffen jemanden mit demselben Mut. Dein Körper verlangt mehr Schlaf, als du ihm gibst. Wichtigster Rat: wähle dieses Jahr zwei Kämpfe, nicht zehn.",
+core:[
+"Dein Antrieb öffnet Türen im Beruf, doch Konzentration hält sie offen.",
+"Eine unerwartete Ausgabe tut weh, also lege früh eine kleine Reserve zurück.",
+"In der Liebe hilft dir jetzt direkte Ehrlichkeit mehr als Umwege.",
+"Dein Körper wird besser, wenn du früh schläfst, auch zwei Nächte pro Woche."
+]},
+taurus:{n:"Stier",dates:"20. April – 20. Mai",el:"earth",mod:"fixed",
+annual:"2027 ist ein Jahr des langsamen, soliden Aufbaus. Du magst keine schnellen Wechsel, und dieses Jahr gibt dir genug Zeit, alles nach deinem Rhythmus zu ordnen. Im Beruf kommt finanzielle Stabilität, wenn du ein älteres Projekt reparierst, und ein kleiner wiederkehrender Gewinn ist besser als ein großer einmaliger. Beim Geld lässt du Verpflichtungen los, die dir keinen klaren Nutzen bringen. In der Liebe öffnet Sanftheit ein Herz in deiner Nähe, und du musst die Antwort nicht überstürzen. Achte auf Nacken und Schultern und bewege dich jede Stunde. Wichtigster Rat: trage nicht die Verantwortung anderer mit.",
+core:[
+"Deine Beständigkeit arbeitet für dich, aber prüfe neue Ideen, bevor du sie ablehnst.",
+"Ein kleiner Betrag, heute gespart, wächst stärker als du denkst.",
+"Deine Nähe zeigt sich in Taten statt in Worten, und das zählt.",
+"Körperliche Ruhe kommt aus Routine, also halte deinen Schlaf stabil."
+]},
+gemini:{n:"Zwillinge",dates:"21. Mai – 20. Juni",el:"air",mod:"mutable",
+annual:"2027 ist voller Worte, Bewegung und Kontakt. Du kannst dich in Medien, Lehre oder Verkauf beweisen, weil deine Stimme dieses Jahr weiter trägt. Im Beruf wird ein Nebenprojekt ernster als erwartet, also gib ihm echte Stunden. Beim Geld kommt zusätzliches Einkommen aus einer Fähigkeit, die du bisher nicht nutzt. In der Liebe tritt jemand in dein Leben, der deinen Humor versteht, und der Schlüssel ist, nicht wegzulaufen, sobald es ernst wird. Für deinen Kopf reduziere das Grübeln, und Gehen hilft mehr als alles andere. Wichtigster Rat: beende eines, bevor du das nächste beginnst.",
+core:[
+"Deine Worte wiegen jetzt mehr, also wähle sie sorgfältig.",
+"Ein zusätzlicher Einkommensweg zeigt sich über eine Fähigkeit, die dir Freude macht.",
+"Jemand, der über dieselben Dinge lacht, kommt näher.",
+"Dein Kopf ermüdet vom vielen Denken, also reduziere Bildschirme am Abend."
+]},
+cancer:{n:"Krebs",dates:"21. Juni – 22. Juli",el:"water",mod:"cardinal",
+annual:"2027 dreht sich um Zuhause und Herzensentscheidungen. Das Haus wird zum Mittelpunkt der Ereignisse, vielleicht ein Umzug oder eine neue Regelung mit der Familie. Im Beruf überträgt dir jemand, der dir vertraut, eine heikle Aufgabe, und dieses Vertrauen hebt deinen Stand. Beim Geld hilf anderen nicht auf Kosten deiner eigenen Sicherheit. In der Liebe vertieft sich eine Bindung, wenn du über Angst sprichst, statt sie zu verstecken. Dein Magen übersetzt Anspannung, also achte auf Essen und Ruhe. Wichtigster Rat: deine Grenzen sind keine Härte, sie sind Erholung.",
+core:[
+"Klare Grenzen schützen deine Energie, und du schuldest dafür keine Entschuldigung.",
+"Familienkosten steigen, also setze jetzt eine klare Grenze.",
+"Liebe wächst durch ehrliches Reden, nicht durch Vermutungen.",
+"Dein Magen reagiert auf Gefühle, also iss in Ruhe."
+]},
+leo:{n:"Löwe",dates:"23. Juli – 22. August",el:"fire",mod:"fixed",
+annual:"2027 gibt dir mehr Scheinwerferlicht als jede andere Zeit. Deine Präsenz öffnet eine Rolle oder einen öffentlichen Moment, also verstecke dein Talent nicht. Im Beruf zeigt die Leitung eines Teams oder Projekts, was du kannst, und Anerkennung kommt etwas spät, aber sie kommt. Beim Geld gib nicht für den Schein mehr aus, als du hast, denn Großzügigkeit ohne Grenze leert dich. In der Liebe fühlt sich jemand von deiner Stärke angezogen, will aber auch die ruhige Seite sehen. Achte auf Herz und Blutdruck und nimm dir echte Ruhe. Wichtigster Rat: ein Leiter, der zuhört, ist stärker als einer, der schreit.",
+core:[
+"Deine Präsenz öffnet eine Tür, doch Bescheidenheit hält sie offen.",
+"Großzügigkeit ist schön, solange du eine Ausgabengrenze setzt.",
+"Jemand bewundert deine Stärke und möchte auch deine ruhige Seite sehen.",
+"Dein Herz verlangt Ruhe, also nimm etwas Tempo heraus."
+]},
+virgo:{n:"Jungfrau",dates:"23. August – 22. September",el:"earth",mod:"mutable",
+annual:"2027 geht es um Ordnung und Loslassen, in jedem Sinn. Du trennst dich von Dingen, Beziehungen und Aufgaben, die nicht mehr passen, und das schafft echten Raum. Im Beruf fällt deine Genauigkeit einer verantwortlichen Person auf, und eine Beförderung oder ein besserer Vertrag folgt einer Prüfung. Beim Geld löst ein klares Budget ein altes Problem. In der Liebe kühlt zu viel Kritik eine Bindung ab, also formuliere weicher. Deine Verdauung beruhigt sich, wenn du zu festen Zeiten isst. Wichtigster Rat: Perfektion ist keine Pflicht, Abschluss schon.",
+core:[
+"Deine Ordnung fällt Vorgesetzten auf, also zeig die Details.",
+"Ein einfaches Budget löst alten Druck.",
+"Bei den Menschen, die dir nahestehen, hilft Sanftheit mehr als Kritik.",
+"Essen zu festen Zeiten beruhigt deinen Körper mehr als alles andere."
+]},
+libra:{n:"Waage",dates:"23. September – 22. Oktober",el:"air",mod:"cardinal",
+annual:"2027 dreht sich um Beziehungen und Partnerschaften. Jemand kommt mit klarer Absicht auf dich zu, ob berufliche Partnerschaft oder Liebe. Im Beruf verhandle dieses Jahr für dich, weil deine Stimme mehr gehört wird als früher. Beim Geld verändert ein Vertrag dein Einkommen, und genaues Lesen vor der Unterschrift ist wichtig. In der Liebe musst du zwischen Ruhe und Aufschub wählen, und der Aufschub wird teuer. Achte auf den Rücken und langes Sitzen. Wichtigster Rat: sag deine Meinung, auch wenn sie gegen den Raum geht.",
+core:[
+"Deine Stimme hat jetzt Gewicht, also nutze sie bei einer Sache, die du verschwiegen hast.",
+"Lies vor der Unterschrift die kleinen Details.",
+"Das Zögern ermüdet dich mehr als die Entscheidung selbst.",
+"Dein Rücken leidet unter langem Sitzen, also steh auf und bewege dich."
+]},
+scorpio:{n:"Skorpion",dates:"23. Oktober – 21. November",el:"water",mod:"fixed",
+annual:"2027 ist eine stille, tiefe Verwandlung. Was verborgen war, kommt an die Oberfläche, und das erleichtert dich mehr, als es dich erschreckt. Im Beruf holt dich eine offene Sache oder ein Geheimnis wieder ein, also kläre es beim ersten Mal ehrlich. Beim Geld wird eine Schuld oder ein offener Betrag beglichen, und die Erleichterung zählt. In der Liebe geht eine starke Bindung in eine ernste Phase. Achte auf die negative Energie, die du für andere trägst. Wichtigster Rat: vergib dir selbst zuerst.",
+core:[
+"Eine alte Sache abzuschließen befreit deinen Kopf mehr als erwartet.",
+"Ein offener Betrag kommt zurück, braucht aber deine Nachverfolgung.",
+"Deine Tiefe ist eine Gabe, solange du nicht fremde Geheimnisse trägst.",
+"Streit kostet dich Kraft, also wähle deine Kämpfe."
+]},
+sagittarius:{n:"Schütze",dates:"22. November – 21. Dezember",el:"fire",mod:"mutable",
+annual:"2027 öffnet eine weitere Karte: Reisen, Studium oder ein Projekt weit von deinem Ort. Deine Begeisterung ist hoch, und der Schlüssel ist, zu beenden, was du beginnst. Im Beruf kommt eine Chance außerhalb deines gewohnten Kreises, vielleicht ein Feldwechsel. Beim Geld können Ausgaben für Reisen und Lernen eine Investition sein, aber setze eine Grenze. In der Liebe fällt dir jemand aus einem anderen Umfeld auf, und Ehrlichkeit gewinnt bei dir. Leber und Bewegung tun dir gut, aber den Schlaf nicht auslassen. Wichtigster Rat: eine starke Verpflichtung schlägt zehn Anfänge.",
+core:[
+"Ein Schritt aus deinem gewohnten Ort öffnet eine Tür.",
+"Investiere in neues Wissen, aber setze die Ausgabengrenze.",
+"Jemand aus einem anderen Umfeld weckt deine Aufmerksamkeit.",
+"Dein Körper liebt Bewegung, doch Schlaf ist kein Luxus."
+]},
+capricorn:{n:"Steinbock",dates:"22. Dezember – 19. Januar",el:"earth",mod:"cardinal",
+annual:"2027 ist die Ernte alter Arbeit. Was du in früheren Jahren geleistet hast, beginnt sichtbare Ergebnisse zu tragen, und das gibt dir echtes Vertrauen. Im Beruf folgen mehr Verantwortung und bessere Bezahlung der Geduld, und Anerkennung kommt von offizieller Seite. Beim Geld geht es schrittweise stabil aufwärts, und ein Plan über fünf Jahre passt am besten. In der Liebe versteht eine ernste Person deinen Ehrgeiz, doch die Beziehung braucht Zeit, nicht nur Termine. Achte auf Knie und Knochen, leichte Bewegung hilft. Wichtigster Rat: ruh dich aus, bevor dein Körper es fordert.",
+core:[
+"Deine Geduld zahlt sich aus, und eine offizielle Stelle bemerkt deinen Einsatz.",
+"Ein langfristiger Finanzplan baut deine echte Sicherheit.",
+"Eine Beziehung braucht Zeit, nicht nur Planung.",
+"Knie und Knochen ermüden beim langen Stehen, also entlaste sie."
+]},
+aquarius:{n:"Wassermann",dates:"20. Januar – 18. Februar",el:"air",mod:"fixed",
+annual:"2027 dreht sich um neue Ideen und Freundschaft. Was früher seltsam wirkte, wird akzeptabel, und die Menschen beginnen dich zu verstehen. Im Beruf bringt Zusammenarbeit mit einem Team oder einer Gemeinschaft dir ein größeres Publikum. Beim Geld zeigt sich Einkommen aus einer ungewöhnlichen Quelle, aber baue nicht alles darauf. In der Liebe respektiert jemand deine Freiheit und stellt dich nicht in die Ecke. Dein Nervensystem braucht Ruhe, und stille Minuten helfen. Wichtigster Rat: widersprich nicht nur, um zu widersprechen.",
+core:[
+"Eine Idee, die dir seltsam schien, ergibt jetzt Sinn, also setze sie um.",
+"Einkommen über einen ungewöhnlichen Weg erscheint, doch verlass dich nicht völlig darauf.",
+"Jemand, der deine Freiheit respektiert, kommt näher.",
+"Deine Nerven brauchen Ruhe, also nimm dir Minuten der Stille."
+]},
+pisces:{n:"Fische",dates:"19. Februar – 20. März",el:"water",mod:"mutable",
+annual:"2027 bringt starke Intuition und Kreativität. Dein Gespür für Menschen wird feiner, was in Kunst, Heilung oder Beratung hilft. Im Beruf bringt deine Fantasie Lösungen, die niemand sonst sah, doch du brauchst jemanden Praktisches für die Umsetzung. Beim Geld sei vorsichtig bei schönen Versprechen ohne Absicherung. In der Liebe ist dein Herz weit, und der Schlüssel ist, dich selbst nicht zu vergessen. Schlaf und Grenzen verändern bei dir sehr viel. Wichtigster Rat: dein Traum braucht einen Plan, nicht nur ein Gefühl.",
+core:[
+"Deine Intuition ist jetzt genau, also höre vor der Entscheidung auf dein Gefühl.",
+"Ein schönes Versprechen ohne Absicherung reicht nicht.",
+"Dein Herz ist weit, aber behalte einen Anteil für dich.",
+"Regelmäßiger Schlaf verändert deine ganze Stimmung."
+]}
+},
+openers:[
+"Die Stimmung um dich bewegt sich leise, und kleine Details machen den Unterschied.",
+"Dieser Zeitraum bietet die Chance, deine Prioritäten ohne Lärm zu ordnen.",
+"Etwas, das stockte, kommt wieder in Bewegung.",
+"Die Balance zwischen Ruhe und Ehrgeiz ist jetzt entscheidend.",
+"Jemand bemerkt deinen Einsatz mehr, als du denkst.",
+"Eine kleine Entscheidung von heute zählt in einem Monat.",
+"Die Energie ist hoch, aber ungleich, also verteile deine Kraft.",
+"Die Ruhe, die du spürst, ist keine Leere, sondern Vorbereitung.",
+"Ein Wort zur richtigen Zeit kommt als gutes Ergebnis zurück.",
+"Jetzt ist ein guter Moment, eine aufgeschobene Sache zu klären.",
+"Eine Tür öffnet sich leicht, ohne dass du drücken musst.",
+"Der Druck, den du spürst, ist vorübergehend, das Ergebnis bleibt.",
+"Jemand in deiner Nähe erlebt eine ähnliche Phase.",
+"Zu viel Nachdenken kostet mehr als die Arbeit selbst."
+],
+closers:[
+"Ein kleiner Schritt heute ist besser als ein großer Plan ohne Umsetzung.",
+"Lass Raum für Ruhe, dein Körper registriert alles.",
+"Frag, bevor du annimmst, die Antwort ist näher als gedacht.",
+"Vergleiche deinen Weg nicht mit dem eines anderen, dein Timing ist anders.",
+"Schreib deine Gedanken auf, Schreiben klärt mehr als Denken.",
+"Geld, das leicht kommt, geht leicht, also schütze, was du hast.",
+"Ein Lächeln und eine ruhige Haltung öffnen geschlossene Türen.",
+"Eine Schwäche zuzugeben ist Stärke, nicht Schwäche.",
+"Morgen ist besser, aber verschiebe nicht alles auf morgen.",
+"Vertrauen wächst mit Zeit, und Ehrlichkeit beschleunigt es.",
+"Halte das Versprechen, das du dir selbst gegeben hast.",
+"Reduziere am Abend die Bildschirme, dein Kopf ruht dabei.",
+"Du schuldest nicht jedem eine Erklärung für deine Entscheidungen.",
+"Gelegenheit kommt in ordentlicher Form, also halte deinen Raum ordentlich."
+]
+};
+/* ===== app ===== */
 const SIGNS=[
-{id:"aries",symbol:"♈",dates:"21.03 – 19.04",element:"Fire",planet:"Mars",
- de:{name:"Widder",personality:"Du gehst gern voran und möchtest Dinge nicht endlos zerdenken. Dein Wesen verbindet Initiative, Direktheit und den Wunsch, selbst Einfluss zu nehmen. Wenn dich etwas begeistert, entwickelst du schnell Energie und kannst andere mit deinem Mut anstecken. Deine Aufgabe besteht darin, nicht jede Verzögerung als Hindernis zu betrachten: Manchmal entsteht die beste Wirkung durch einen überlegten zweiten Schritt.",love:"In der Liebe brauchst du Lebendigkeit, ehrliche Worte und das Gefühl, dass zwischen euch etwas in Bewegung bleibt. Du zeigst Zuneigung oft durch Initiative und klare Signale. Achte darauf, auch die leiseren Bedürfnisse deines Gegenübers wahrzunehmen und nicht jede Meinungsverschiedenheit sofort lösen zu wollen.",work:"Beruflich liegen dir Aufgaben, bei denen Entscheidungen, Eigeninitiative und sichtbarer Fortschritt gefragt sind. Du kannst Projekte starten und Verantwortung übernehmen. Eine bewusste Planung hilft dir, begonnene Vorhaben ebenso konsequent abzuschließen wie du sie beginnst.",money:"Bei Geldentscheidungen kann deine spontane Seite schnell handeln. Ein festes Budget und eine kurze Bedenkzeit vor größeren Käufen geben dir mehr Kontrolle. Finanzielle Stärke entsteht für dich durch klare Ziele und regelmäßige Überprüfung.",family:"In der Familie bringst du Schwung und Offenheit ein. Du möchtest Probleme direkt ansprechen und Lösungen finden. Nicht jeder Mensch ist sofort bereit für eine klare Aussprache; Geduld und Zuhören können die Verbindung vertiefen.",growth:"Dein Entwicklungsschritt liegt darin, Mut mit Geduld zu verbinden. Übe, Pausen nicht als Stillstand zu sehen. Wenn du zuerst beobachtest und dann handelst, wird deine Entschlossenheit noch wirksamer.",wellbeing:"Bewegung und ein klarer Tagesrhythmus können dir helfen, überschüssige Spannung abzubauen. Achte auf Erholung nach intensiven Phasen und nimm körperliche Warnsignale ernst.",strength:"Mut, Initiative, Offenheit, Begeisterungsfähigkeit und die Bereitschaft, Verantwortung zu übernehmen.",challenge:"Ungeduld, vorschnelle Reaktionen und die Neigung, zu viele Dinge gleichzeitig anzufangen.",tip:"Wähle heute eine Sache, die wirklich wichtig ist, und bringe sie konzentriert zu Ende.",luck:78,number:9},
- ar:{name:"الحمل",personality:"إنت شخص بتحب تبادر وما بتحب تضل ناطر كتير. عندك طاقة واضحة وجرأة بتخليك تبلّش من جديد حتى لو الطريق مش مضمون. بتحب تكون صاحب قرارك وبتتحمّس لما تشوف نتيجة قدامك. التحدّي عندك إنك ما تعتبر كل تأخير عرقلة؛ أوقات الخطوة الهادية بتوصّلك أبعد من الاستعجال.",love:"بالحب بدك الصراحة والحركة والاهتمام الواضح. غالباً بتعبّر عن محبتك بالمبادرة وبإنك تكون موجود وقت الحاجة. بس انتبه تسمع مشاعر الطرف التاني للآخر، وما تحاول تحل كل خلاف بنفس اللحظة. القرب الحقيقي بده حماس وبده كمان مساحة وهدوء.",work:"بالشغل بتناسبك المهام اللي فيها مبادرة وقرار ومسؤولية. بتعرف تفتح طريق لمشروع جديد وتحرّك الفريق. حتى تستفيد من هالقوة، حط خطة للمتابعة والتفاصيل، لأن البداية القوية وحدها ما بتكفي إذا ما كملت التنفيذ.",money:"بموضوع المال، الحماس ممكن يخليك تقرر بسرعة. جرّب تحط ميزانية واضحة وتترك مهلة قبل المشتريات الكبيرة. الاستقرار المالي بيكبر لما تربط مصروفك بهدف محدد وتراجع خطواتك بانتظام.",family:"بالعيلة بتحب الوضوح وبتفضّل تنحل المشاكل بدل ما تضل معلّقة. عندك قدرة تحرّك الجو وتساعد وقت الشدة. بس مش كل شخص بيكون جاهز يحكي فوراً؛ أحياناً الإصغاء أهم من إعطاء الحل.",growth:"تطوّرك بيبلّش لما تجمع الجرأة مع الصبر. مش ضروري كل فكرة تتحوّل لفعل بنفس اللحظة. أعطي حالك وقت تفهم الصورة، وبعدها قرّر بثقة. هيك بتصير قوتك أعمق وأثبت.",wellbeing:"الحركة المنتظمة بتساعدك تفرّغ التوتر وتحافظ على توازنك. بعد الفترات المليانة نشاط، خصّص وقت للراحة والنوم الكافي، وانتبه لأي تعب مستمر.",strength:"الشجاعة والمبادرة والصراحة والحماس والقدرة على تحمّل المسؤولية.",challenge:"الاستعجال وردّات الفعل السريعة والبدء بأكتر من موضوع بنفس الوقت.",tip:"اختار اليوم شغلة أساسية وكمّلها بتركيز قبل ما تنتقل لغيرها.",luck:78,number:9}
-},
-{id:"taurus",symbol:"♉",dates:"20.04 – 20.05",element:"Earth",planet:"Venus",
-de:{name:"Stier",personality:"Du schätzt Verlässlichkeit, greifbare Ergebnisse und eine Umgebung, in der du dich sicher fühlst. Du entwickelst Vertrauen nicht über große Versprechen, sondern über Beständigkeit. Deine ruhige Art kann anderen Halt geben. Gleichzeitig darfst du prüfen, ob du an Gewohntem festhältst, obwohl eine Veränderung längst sinnvoll wäre.",love:"In Beziehungen zählen für dich Loyalität, Zärtlichkeit und ein verlässlicher Alltag. Du möchtest nicht ständig raten müssen, woran du bist. Zeige deine Bedürfnisse früh und verständlich, statt Enttäuschung lange mit dir herumzutragen. Gemeinsame Rituale können eure Bindung stärken.",work:"Du arbeitest am liebsten mit klaren Abläufen und realistischen Zielen. Qualität und Ausdauer sind deine Stärken. Wenn ein Projekt neue Methoden verlangt, gib dir Zeit zum Prüfen, aber verschließe dich nicht vor Verbesserungen, die dir langfristig Arbeit ersparen.",money:"Du hast ein Gespür für Sicherheit und langfristigen Wert. Das kann dir beim Sparen helfen. Achte darauf, nicht aus Gewohnheit an Ausgaben festzuhalten oder aus Sicherheitsbedürfnis jede neue Möglichkeit abzulehnen.",family:"Du bist oft eine verlässliche Person, auf die man sich im Alltag verlassen kann. Gemeinsames Essen, feste Zeiten und praktische Hilfe bedeuten dir viel. Vergiss dabei nicht, dass auch deine Wünsche Platz brauchen.",growth:"Deine Entwicklung beginnt dort, wo du Sicherheit nicht nur in festen Umständen suchst, sondern auch in deiner Fähigkeit, Veränderungen zu bewältigen. Kleine neue Schritte können dir zeigen, dass Stabilität und Wandel zusammenpassen.",wellbeing:"Regelmäßige Mahlzeiten, angenehme Bewegung und ausreichend Schlaf unterstützen einen ausgeglichenen Alltag. Gönn dir Erholung, ohne dich dafür rechtfertigen zu müssen.",strength:"Geduld, Treue, Ausdauer, Verantwortungsgefühl und Sinn für Qualität.",challenge:"Starrheit, Besitzdenken und das Festhalten an überholten Gewohnheiten.",tip:"Verändere diese Woche eine kleine Routine, die dir nicht mehr guttut.",luck:83,number:6},
-ar:{name:"الثور",personality:"إنت بتحب الاستقرار والنتائج الملموسة والجو اللي بتحس فيه بالأمان. ثقتك بالناس ما بتجي من الوعود الكبيرة، بتجي من الاستمرارية والتصرّفات. هدوءك بيعطي اللي حواليك إحساس بالثبات. بس أوقات لازم تسأل حالك إذا عم تتمسّك بشي مألوف مع إن التغيير صار ضروري.",love:"بالعلاقة بتهمّك الوفا والحنان والاهتمام اليومي. بتحب تعرف وين واقف وما بتحب الغموض الطويل. عبّر عن احتياجاتك من الأول بدل ما تترك الزعل يتراكم. التفاصيل الصغيرة والاهتمام المستمر ممكن يقوّوا الرابط بينك وبين الشريك.",work:"بتشتغل منيح لما تكون الخطوات واضحة والأهداف واقعية. عندك صبر واهتمام بالجودة، وبتعرف تكمل حتى لما الحماس الأول يخف. إذا ظهر أسلوب جديد بيسهّل الشغل، أعطيه فرصة تدرسه بدل ما ترفضه لمجرّد إنه مختلف.",money:"بتفهم قيمة الأمان والادخار وبتفضّل القرارات المدروسة. هالشي ممكن يكون نقطة قوة، بس انتبه ما تتحوّل الحيطة لخوف من كل فرصة أو تتمسّك بمصاريف قديمة ما عاد إلها فائدة.",family:"وجودك بالعيلة غالباً بيعطي إحساس بالاعتماد عليك. بتحب اللمة والتفاصيل اليومية والمساعدة العملية. تذكّر إنك كمان إلك حق تطلب المساندة وتحكي عن اللي بدك ياه.",growth:"تطوّرك بيكون لما تكتشف إن الأمان مش بس بالظروف الثابتة، كمان بقدرتك تتعامل مع التغيير. جرّب خطوة جديدة صغيرة وشوف كيف بتقدر تحافظ على توازنك.",wellbeing:"الروتين المريح والأكل المنتظم والحركة المناسبة والنوم الكافي بيساعدوك تحافظ على نشاطك. أعطي الراحة أهميتها وما تحس إنك لازم تبرّرها.",strength:"الصبر والوفا والثبات وتحمل المسؤولية وحب الجودة.",challenge:"العناد والتعلّق الزايد والعادات اللي بتضل موجودة حتى بعد ما تفقد فائدتها.",tip:"غيّر هالأسبوع عادة صغيرة ما عادت تناسبك.",luck:83,number:6}
-},
-{id:"gemini",symbol:"♊",dates:"21.05 – 20.06",element:"Air",planet:"Mercury",
-de:{name:"Zwillinge",personality:"Du bist neugierig, beobachtest schnell und findest oft mehrere Wege, eine Situation zu verstehen. Austausch und neue Informationen halten deinen Geist lebendig. Du kannst Themen miteinander verbinden und Gespräche in Bewegung bringen. Deine Herausforderung ist, aus vielen interessanten Möglichkeiten eine klare Priorität zu wählen.",love:"Du brauchst geistige Nähe, Humor und Gespräche, in denen beide Seiten neugierig bleiben. Eine Beziehung wird für dich lebendig, wenn ihr Gedanken teilt und einander Freiraum gebt. Achte darauf, wichtige Gefühle nicht nur mit Worten zu umkreisen, sondern auch klar zu zeigen.",work:"Kommunikation, Lernen, Vermittlung und abwechslungsreiche Aufgaben liegen dir. Du kannst Informationen schnell aufnehmen und verständlich weitergeben. Ein gutes Notizsystem hilft dir, Ideen nicht zu verlieren und Aufgaben zuverlässig abzuschließen.",money:"Du informierst dich gern und vergleichst Möglichkeiten. Das ist hilfreich, solange du nicht aus jeder neuen Idee eine spontane Ausgabe machst. Lege eine klare Grenze für Experimente fest und prüfe regelmäßig deine laufenden Kosten.",family:"Du bringst Gespräche, Humor und neue Perspektiven in dein Umfeld. Unterschiedliche Meinungen können dich interessieren, doch andere brauchen manchmal emotionale Bestätigung statt einer weiteren Diskussion. Frage nach, was gerade wirklich gebraucht wird.",growth:"Dein nächster Schritt ist Konzentration. Nicht jede Möglichkeit muss verfolgt werden. Wenn du einer Sache länger Aufmerksamkeit schenkst, kannst du aus deiner Vielseitigkeit echte Kompetenz entwickeln.",wellbeing:"Ein ausgewogener Wechsel zwischen geistiger Anregung und Ruhe tut dir gut. Spaziergänge ohne Bildschirm und feste Pausen können helfen, den Kopf zu entlasten.",strength:"Neugier, Anpassungsfähigkeit, Sprachgefühl, Humor und schnelle Auffassung.",challenge:"Zerstreuung, Unentschlossenheit und zu viele angefangene Projekte.",tip:"Schreibe drei Prioritäten auf und lass alles andere heute bewusst warten.",luck:74,number:5},
-ar:{name:"الجوزاء",personality:"إنت فضولي وبتلتقط التفاصيل بسرعة، وغالباً بتشوف أكتر من طريقة لفهم الموضوع. الحوار والمعلومات الجديدة بيحرّكوا تفكيرك وبيعطوك حيوية. بتعرف تربط أفكار ببعض وتفتح نقاشات مفيدة. التحدّي إنك تختار أولوية واضحة بدل ما تضل موزّع انتباهك بين احتمالات كتيرة.",love:"بالحب بدك تواصل فكري وضحك وحوار ما بيوقف عند المجاملات. العلاقة بتصير أقوى لما تتبادلوا الأفكار وتعطوا بعض مساحة. بس ما تكتفي بشرح مشاعرك بالكلام؛ أوقات الطرف التاني بحاجة يشوف اهتمامك بتصرّف واضح.",work:"التواصل والتعلّم وتبادل المعلومات والمهام المتنوعة بتناسبك. بتفهم بسرعة وبتعرف تشرح الأفكار بطريقة بسيطة. اعتمد طريقة تدوين ومتابعة حتى ما تضيع التفاصيل بين الأفكار الجديدة والمشاريع المختلفة.",money:"بتحب تبحث وتقارن قبل القرار، وهيدي نقطة مفيدة. بس كثرة الأفكار ممكن تفتح باب لمصاريف ما كنت مخطط إلها. حدد مبلغ للتجارب وراجع اشتراكاتك ومصاريفك بشكل منتظم.",family:"بتضيف للعيلة حوار وخفة دم ووجهات نظر جديدة. بس مش كل خلاف بحاجة لنقاش طويل؛ أحياناً الشخص المقابل بدّه يحس إنك فهمته. اسأل شو نوع الدعم اللي محتاجه قبل ما تعطي رأيك.",growth:"خطوتك الجاية هي التركيز. مش كل فرصة لازم تلحقها. لما تعطي موضوع واحد وقت كافي، بتقدر تحوّل فضولك لمهارة حقيقية وخبرة قوية.",wellbeing:"التوازن بين النشاط الذهني والراحة مهم إلك. جرّب تمشي شوي من دون شاشة وخد فواصل قصيرة حتى تخفف ضغط الأفكار.",strength:"الفضول والمرونة وسرعة الفهم والقدرة على التواصل وروح الدعابة.",challenge:"التشتت والتردد وفتح مشاريع أكتر من القدرة على إنهائها.",tip:"اكتب ثلاث أولويات وخلي باقي الأفكار لبعدين.",luck:74,number:5}
-},
-{id:"cancer",symbol:"♋",dates:"21.06 – 22.07",element:"Water",planet:"Moon",
-de:{name:"Krebs",personality:"Du nimmst Stimmungen fein wahr und erinnerst dich an die kleinen Gesten, die anderen vielleicht entgehen. Zugehörigkeit und emotionale Sicherheit sind dir wichtig. Deine Fürsorge kann Menschen stärken. Achte darauf, nicht jede Stimmung in deinem Umfeld als deine eigene Verantwortung zu übernehmen.",love:"Du suchst emotionale Verlässlichkeit, Wärme und das Gefühl, angenommen zu sein. Du zeigst Liebe häufig durch Fürsorge und Aufmerksamkeit. Sprich über deine Grenzen, bevor du dich überlastet fühlst, und gib deinem Gegenüber die Möglichkeit, auf seine eigene Weise Zuneigung zu zeigen.",work:"Du kannst besonders gut arbeiten, wenn das Umfeld respektvoll ist und deine Aufgabe einen menschlichen Sinn hat. Dein Gespür für Bedürfnisse ist wertvoll. Achte auf klare Absprachen, damit Hilfsbereitschaft nicht dazu führt, dass du zu viel übernimmst.",money:"Sicherheit und Rücklagen können dir ein beruhigendes Gefühl geben. Trenne emotionale Wünsche von finanziellen Entscheidungen und plane auch Ausgaben für deine eigenen langfristigen Ziele ein.",family:"Familie und vertraute Menschen haben einen hohen Stellenwert. Du erinnerst dich an gemeinsame Erfahrungen und hältst Verbindungen lebendig. Gleichzeitig darfst du Grenzen setzen, auch wenn du jemanden sehr gern hast.",growth:"Deine Entwicklung liegt darin, Gefühle ernst zu nehmen, ohne dich von jeder Welle mitreißen zu lassen. Lerne zu unterscheiden, was du empfindest und was andere gerade bei dir abladen.",wellbeing:"Ruhige Übergänge, ausreichend Schlaf und ein Umfeld, in dem du dich sicher fühlst, können dein Wohlbefinden fördern. Plane Zeit für dich ein, bevor deine Kraft erschöpft ist.",strength:"Einfühlungsvermögen, Loyalität, Erinnerung, Schutzinstinkt und Fürsorge.",challenge:"Überempfindlichkeit, Rückzug und das Festhalten an vergangenen Verletzungen.",tip:"Sag freundlich und deutlich, was du brauchst, statt darauf zu hoffen, dass andere es erraten.",luck:81,number:2},
-ar:{name:"السرطان",personality:"إنت بتلاحظ المشاعر والتغييرات الصغيرة بالجو، وبتتذكر تفاصيل يمكن غيرك ما ينتبه إلها. الانتماء والأمان العاطفي مهمّين كتير عندك. اهتمامك بالناس بيعطيهم إحساس بالدفا. بس انتبه ما تحمّل حالك مسؤولية كل مزاج أو مشكلة حواليك.",love:"بالحب بتدور على الحنان والثبات والشعور إنك مقبول متل ما إنت. غالباً بتعبّر عن محبتك بالاهتمام والرعاية والتفاصيل. احكي عن حدودك قبل ما تتعب، وخلي الشريك يعبّر عن محبته بطريقته كمان.",work:"بتعطي أفضل ما عندك لما يكون الجو محترم والشغل إله معنى إنساني. عندك قدرة تفهم احتياجات الناس. حط اتفاقات واضحة حتى ما تتحوّل مساعدتك للآخرين لعبء أكبر من طاقتك.",money:"الأمان والادخار بيعطوك راحة نفسية. حاول تفصل بين الشراء بسبب الشعور وبين القرار المالي المدروس، وخلي ضمن خطتك أهداف خاصة بمستقبلك إنت كمان.",family:"العيلة والناس القريبين إلهن مكانة كبيرة عندك. بتحافظ على الذكريات وبتحب تجمع الناس. ومع هيك، فيك تحط حدود حتى مع الأشخاص اللي بتحبهم، لأن الاهتمام ما لازم يكون على حساب راحتك.",growth:"تطوّرك بيكون لما تسمع لمشاعرك من دون ما تخلي كل موجة تتحكم بقرارك. تعلّم تميّز بين اللي إنت حاسس فيه وبين المشاعر اللي غيرك عم ينقلها إلك.",wellbeing:"النوم الكافي والهدوء والجو الآمن بيساعدوك. خصّص وقت لحالك قبل ما توصل لمرحلة الإرهاق، وما تعتبر الراحة أنانية.",strength:"التعاطف والوفا والذاكرة القوية والحماية والاهتمام.",challenge:"الحساسية الزايدة والانسحاب والتعلّق بجروح قديمة.",tip:"عبّر بوضوح عن حاجتك بدل ما تنتظر من الناس يخمّنوا شو بدك.",luck:81,number:2}
-},
-{id:"leo",symbol:"♌",dates:"23.07 – 22.08",element:"Fire",planet:"Sun",
-de:{name:"Löwe",personality:"Du möchtest mit Herz handeln und deine Fähigkeiten sichtbar einsetzen. Großzügigkeit, Kreativität und ein natürlicher Sinn für Präsenz prägen deinen Ausdruck. Du kannst Menschen ermutigen, an sich zu glauben. Achte darauf, Anerkennung nicht zum einzigen Maßstab für deinen Wert zu machen.",love:"Du liebst mit Wärme und möchtest dich bewusst gewählt fühlen. Aufmerksamkeit und Wertschätzung bedeuten dir viel. Zeige deinem Gegenüber ebenfalls Anerkennung und lass Raum für dessen eigene Art, Liebe auszudrücken. Eine Beziehung wird stärker, wenn beide glänzen dürfen.",work:"Aufgaben mit Gestaltungsspielraum, Verantwortung und sichtbarem Ergebnis können dich motivieren. Du kannst Ideen überzeugend vertreten. Erfolgreich wirst du besonders dann, wenn du Teambeiträge anerkennst und nicht alles allein tragen möchtest.",money:"Du gibst gern für Qualität, Erlebnisse oder Menschen aus, die dir wichtig sind. Ein persönlicher Finanzrahmen hilft dir, Großzügigkeit mit langfristiger Sicherheit zu verbinden.",family:"Du bringst Wärme, Stolz und Zusammenhalt in dein Umfeld. Du möchtest Menschen schützen und gemeinsame Momente besonders machen. Achte darauf, dass andere auch eigene Entscheidungen treffen dürfen.",growth:"Deine Entwicklung liegt darin, innere Sicherheit unabhängig von Applaus aufzubauen. Wenn du deinen Wert kennst, kannst du Kritik ruhiger aufnehmen und anderen großzügig Raum geben.",wellbeing:"Kreative Tätigkeiten, Bewegung und Zeiten, in denen du Freude erlebst, können deine Energie stärken. Plane auch stille Erholung ein, statt immer aktiv sein zu müssen.",strength:"Großzügigkeit, Kreativität, Mut, Herzlichkeit und Führungsqualität.",challenge:"Stolz, starke Reaktionen auf Kritik und das Bedürfnis nach ständiger Bestätigung.",tip:"Erkenne heute bewusst eine Leistung an, die niemand außer dir bemerkt hat.",luck:88,number:1},
-ar:{name:"الأسد",personality:"إنت بتحب تعمل الأشياء من قلبك وتفرجي قدراتك بطريقة واضحة. الكرم والإبداع والحضور القوي من الصفات اللي بتميّزك. بتقدر تشجّع غيرك وتساعدهم يثقوا بحالهم. بس ما تخلي التقدير الخارجي يصير المقياس الوحيد لقيمتك.",love:"بالحب بتعطي دفى وبتحب تحس إن الطرف التاني مختارك بوعي. الاهتمام والتقدير مهمّين عندك. وبالمقابل، فرجي الشريك إنك بتشوف جهده وبتقدّره. العلاقة الصحية بتسمح للطرفين يلمعوا من دون منافسة.",work:"بتتحمّس للمهام اللي فيها مساحة إبداع ومسؤولية ونتيجة واضحة. بتعرف تدافع عن فكرتك وتقنع غيرك. نجاحك بيكبر لما تعترف بمساهمة الفريق وما تحاول تحمل كل الشغل وحدك.",money:"بتحب الجودة والتجارب الحلوة وبتكرم الناس القريبين منك. حط حدود مالية واضحة حتى تضل سخاءك موجود من دون ما يأثر على أمانك بالمستقبل.",family:"بتضيف للعيلة دفى وروح تجمع وبتحب تعمل لحظات مميزة. عندك رغبة تحمي اللي بتحبهم. بس تذكّر تترك للآخرين مجال يقرروا ويعبّروا عن حالهم بطريقتهم.",growth:"تطوّرك بيبلّش لما تبني ثقتك من جوّا، مش بس من التصفيق. لما تعرف قيمتك، بتصير أهدى مع النقد وبتقدر تعطي غيرك مساحة من دون ما تحس إنك عم تخسر مكانتك.",wellbeing:"الإبداع والحركة والأنشطة اللي بتفرّحك ممكن يجددوا طاقتك. وما تنسى الهدوء والراحة، مش لازم تكون دايماً بمركز الاهتمام.",strength:"الكرم والإبداع والشجاعة والدفا والقدرة على القيادة.",challenge:"الكبرياء والحساسية تجاه النقد والحاجة المستمرة للتقدير.",tip:"قدّر اليوم إنجاز صغير عملته حتى لو ما حدا انتبه إله.",luck:88,number:1}
-},
-{id:"virgo",symbol:"♍",dates:"23.08 – 22.09",element:"Earth",planet:"Mercury",
-de:{name:"Jungfrau",personality:"Du erkennst Details, bemerkst Unstimmigkeiten und möchtest Dinge sinnvoll verbessern. Deine praktische Intelligenz zeigt sich oft darin, dass du aus einem unübersichtlichen Problem konkrete Schritte machst. Achte darauf, nicht so lange nach Fehlern zu suchen, bis du den Fortschritt übersiehst.",love:"Du zeigst Zuneigung häufig durch Verlässlichkeit, Hilfe und kleine aufmerksame Gesten. Du brauchst Ehrlichkeit und einen Alltag, der nicht nur aus Versprechen besteht. Übe, Gefühle auch direkt auszusprechen, statt sie ausschließlich durch praktische Unterstützung zu zeigen.",work:"Analyse, Organisation, Qualitätssicherung und sorgfältige Planung liegen dir. Du kannst Prozesse verbessern und Fehler früh erkennen. Setze Prioritäten, damit dein Anspruch an Genauigkeit nicht jede Aufgabe unnötig verlängert.",money:"Du kannst Ausgaben gut prüfen und planvoll vorgehen. Achte darauf, nicht aus Sorge jede Freude aufzuschieben. Ein realistischer Plan darf Rücklagen und bewusst gewählte schöne Dinge enthalten.",family:"Du unterstützt oft ganz praktisch und siehst, was erledigt werden muss. Deine Hilfe wird noch wertvoller, wenn du vorher fragst, ob sie gewünscht ist. Nicht jede Situation braucht eine Korrektur.",growth:"Dein Entwicklungsthema ist ein freundlicherer Umgang mit Unvollkommenheit. Fortschritt entsteht nicht nur durch Fehlervermeidung, sondern auch durch Ausprobieren und Lernen.",wellbeing:"Ein übersichtlicher Tagesablauf kann dir Ruhe geben. Achte auf Pausen und darauf, dass Selbstfürsorge nicht zu einer weiteren Liste wird, die du perfekt erfüllen musst.",strength:"Sorgfalt, Beobachtungsgabe, Zuverlässigkeit, Analyse und Hilfsbereitschaft.",challenge:"Perfektionismus, übermäßige Selbstkritik und gedankliches Kreisen.",tip:"Lass eine Sache heute bewusst gut genug sein, statt sie endlos zu verfeinern.",luck:76,number:5},
-ar:{name:"العذراء",personality:"إنت بتلاحظ التفاصيل وبتنتبه للأشياء اللي بدها ترتيب أو تحسين. ذكاؤك العملي بيظهر لما بتحوّل المشكلة الكبيرة لخطوات صغيرة قابلة للتنفيذ. بس انتبه ما تضل تفتّش على الأخطاء لدرجة تنسى تشوف التقدّم اللي حققته.",love:"بتعبّر عن محبتك بالاهتمام والمساعدة والالتزام بالتفاصيل. بتحتاج الصراحة وشراكة فيها أفعال مش وعود بس. جرّب تحكي عن مشاعرك بشكل مباشر، مش بس تفرجيها من خلال الخدمة والمساعدة.",work:"التحليل والتنظيم والتخطيط ومراقبة الجودة مجالات بتناسبك. بتعرف تحسّن طريقة العمل وتكتشف الخلل بكير. رتّب أولوياتك حتى ما يتحوّل حرصك على الدقة لتأخير بكل مهمة.",money:"بتعرف تراجع مصاريفك وتخطط بحذر. بس ما تخلي الخوف يأجّل كل فرحة. الخطة المتوازنة فيها ادخار وفيها كمان مساحة لأشياء بتسعدك.",family:"غالباً بتساعد بطريقة عملية وبتشوف شو لازم ينعمل. مساعدتك بتكون أحسن لما تسأل إذا الشخص محتاجها فعلاً. مش كل موقف بحاجة لتصحيح أو ملاحظة.",growth:"موضوع تطوّرك هو تتعامل مع النقص بلطف أكتر. التقدّم مش بس إنك تمنع الأخطاء؛ كمان إنك تجرّب وتتعلم وتقبل إن الكمال مش شرط.",wellbeing:"الروتين الواضح ممكن يريحك. خذ فواصل واهتم بحالك من دون ما تحوّل العناية الذاتية لقائمة جديدة لازم تنفذها بشكل مثالي.",strength:"الدقة والملاحظة والاعتمادية والتحليل وحب المساعدة.",challenge:"المثالية والنقد القاسي للذات والتفكير الزايد.",tip:"خلّي شغلة اليوم منيحة وكافية بدل ما تضل تحسّنها بلا نهاية.",luck:76,number:5}
-},
-{id:"libra",symbol:"♎",dates:"23.09 – 22.10",element:"Air",planet:"Venus",
-de:{name:"Waage",personality:"Du hast ein Gespür für Zwischentöne und möchtest unterschiedliche Perspektiven fair berücksichtigen. Harmonie, Ästhetik und respektvolle Begegnungen sind dir wichtig. Du kannst vermitteln und Gegensätze verständlicher machen. Deine Aufgabe ist, dabei deine eigene Position nicht zu verlieren.",love:"Du suchst eine Beziehung, in der Respekt, Austausch und gegenseitige Rücksicht selbstverständlich sind. Du möchtest Entscheidungen gemeinsam treffen. Achte darauf, Konflikte nicht nur zu glätten: Ehrliche Unterschiede können Nähe schaffen, wenn beide offen bleiben.",work:"Kooperation, Beratung, Gestaltung und Verhandlung können dir liegen. Du erkennst oft, welche Interessen zusammengeführt werden können. Trainiere klare Entscheidungen, auch wenn nicht alle Beteiligten sofort zufrieden sind.",money:"Du schätzt schöne Dinge und gibst gern für Atmosphäre oder gemeinsame Erlebnisse aus. Ein festgelegter Rahmen hilft dir, Genuss und finanzielle Übersicht zu verbinden.",family:"Du möchtest, dass sich Menschen gehört fühlen und Konflikte nicht unnötig eskalieren. Dabei musst du nicht immer die vermittelnde Person sein. Andere dürfen ihre eigenen Spannungen lösen.",growth:"Dein Entwicklungsschritt ist, Entscheidungen aus deinen eigenen Werten zu treffen. Harmonie ist wertvoll, aber sie sollte nicht bedeuten, dass du dich selbst ständig zurückstellst.",wellbeing:"Schöne, geordnete Räume und soziale Kontakte können dir guttun. Achte zugleich auf Zeiten ohne Erwartungen von außen, damit du deine eigenen Bedürfnisse besser wahrnimmst.",strength:"Diplomatie, Fairness, Ästhetik, Kooperation und Einfühlungsvermögen.",challenge:"Unentschlossenheit, Konfliktvermeidung und starke Orientierung an Zustimmung.",tip:"Triff eine kleine Entscheidung heute, ohne zuerst alle anderen um Erlaubnis zu fragen.",luck:80,number:6},
-ar:{name:"الميزان",personality:"إنت عندك حس بالتفاصيل بين الناس وبتحب تسمع أكتر من وجهة نظر قبل ما تحكم. التوازن والجمال والاحترام مهمّين عندك. بتعرف تقرّب وجهات النظر وتخفف التوتر. التحدّي إنك تحافظ على رأيك وما تضيّعه بس كرمال ترضي الجميع.",love:"بتدور على علاقة فيها احترام وحوار ومراعاة متبادلة. بتحب القرارات تكون مشتركة. بس ما تحاول تغطي كل خلاف بسرعة؛ الاختلاف الصريح ممكن يقرّبكم إذا كل طرف سمع التاني بصدق.",work:"التعاون والاستشارة والتصميم والتفاوض مجالات ممكن تبرز فيها. بتعرف تجمع مصالح مختلفة وتلاقي حلول وسط. درّب حالك تاخد قرار واضح حتى لو مش كل الناس رح تكون راضية عنه.",money:"بتحب الأشياء الجميلة والأجواء الحلوة والتجارب المشتركة. حدد ميزانية للرفاهية حتى تستمتع من دون ما تخسر السيطرة على مصروفك.",family:"بتحب كل شخص يحس إن صوته مسموع، وبتحاول تمنع الخلافات تكبر. بس مش مطلوب منك تكون وسيط بكل مشكلة؛ أوقات الناس لازم تحل خلافاتها بنفسها.",growth:"خطوتك الجاية إنك تختار حسب قيمك إنت. الانسجام مهم، بس ما لازم يكون ثمنه إنك تتنازل عن احتياجاتك كل مرة.",wellbeing:"الأماكن المرتبة والجميلة واللقاءات الاجتماعية ممكن يحسّنوا مزاجك. وبنفس الوقت خصّص وقت بعيد عن توقعات الناس لتسمع حالك.",strength:"الدبلوماسية والعدل والذوق والتعاون وفهم وجهات النظر.",challenge:"التردد وتجنّب المواجهة والاعتماد الزايد على موافقة الآخرين.",tip:"خد اليوم قرار صغير حسب رغبتك من دون ما تستنى موافقة الجميع.",luck:80,number:6}
-},
-{id:"scorpio",symbol:"♏",dates:"23.10 – 21.11",element:"Water",planet:"Pluto",
-de:{name:"Skorpion",personality:"Du möchtest hinter die Oberfläche schauen und gibst dich selten mit einer oberflächlichen Antwort zufrieden. Intensität, Loyalität und ein starkes Gespür für Veränderungen prägen dich. Du kannst dich tief in ein Thema vertiefen. Achte darauf, aus Vorsicht nicht jedes offene Gespräch als Risiko zu betrachten.",love:"Du suchst Tiefe, Ehrlichkeit und Vertrauen. Halbherzige Verbindungen sprechen dich wenig an. Eine starke Beziehung braucht neben Leidenschaft auch Transparenz und die Bereitschaft, Verletzlichkeit zu zeigen. Kontrolle kann Vertrauen nicht ersetzen.",work:"Du kannst dich konzentriert mit komplexen Fragen beschäftigen und bleibst auch dann dran, wenn andere aufgeben. Forschung, Strategie und vertrauliche Aufgaben können dich ansprechen. Teile Verantwortung und lass andere an deinem Wissen teilhaben.",money:"Du möchtest finanzielle Entscheidungen verstehen und behältst gern den Überblick. Langfristige Planung ist sinnvoll. Vermeide Entscheidungen aus Misstrauen oder den Wunsch, jede Unsicherheit vollständig kontrollieren zu können.",family:"Du bist loyal und schützt Menschen, die dir wichtig sind. Gleichzeitig können unausgesprochene Erwartungen Spannungen erzeugen. Sprich über Enttäuschungen, bevor sie sich in Rückzug verwandeln.",growth:"Dein Entwicklungsthema ist Loslassen. Nicht jede Erfahrung muss dauerhaft deine Entscheidungen bestimmen. Vertrauen kann wachsen, wenn du Grenzen klar formulierst und trotzdem offen bleibst.",wellbeing:"Rückzug und bewusste Ruhe können dir helfen, Eindrücke zu verarbeiten. Achte darauf, Belastungen nicht lange allein zu tragen und Unterstützung anzunehmen.",strength:"Ausdauer, Loyalität, Tiefgang, Entschlossenheit und Beobachtungsgabe.",challenge:"Misstrauen, Kontrollbedürfnis und das Festhalten an alten Kränkungen.",tip:"Sprich eine Sache offen an, die du bisher nur mit dir selbst ausgemacht hast.",luck:85,number:8},
-ar:{name:"العقرب",personality:"إنت بتحب توصل لعمق الأمور وما بتكتفي بجواب سطحي. عندك إحساس قوي بالتغيير وبتاخد الوفا والخصوصية بجدية. لما تهتم بموضوع بتغوص فيه وبتتابعه للآخر. بس انتبه ما تخلي الحذر يمنعك من حوار صريح أو ثقة متوازنة.",love:"بدك علاقة عميقة فيها صدق وثقة، وما بتنجذب للارتباط السطحي. العلاقة القوية بحاجة شغف وبحاجة كمان وضوح وقدرة تفرجي ضعفك الإنساني. السيطرة ما بتعطي أمان حقيقي، الثقة هي الأساس.",work:"بتعرف تركز بالمواضيع المعقدة وبتكمل حتى لما غيرك يملّ. البحث والتخطيط والمهام اللي بدها سرية ممكن تناسبك. شارك خبرتك مع الفريق وما تحاول تحمل كل المسؤولية وحدك.",money:"بتحب تفهم القرارات المالية وتعرف وين رايحة الأمور. التخطيط الطويل مفيد إلك. تجنّب القرارات اللي بتطلع من الشك أو من محاولة السيطرة على كل تفصيل بالمستقبل.",family:"وفيّ وبتحمي الأشخاص اللي بتحبهم. بس التوقعات اللي ما بتنحكى ممكن تعمل توتر. احكي عن الزعل قبل ما يتحوّل لبعد أو صمت طويل.",growth:"موضوع تطوّرك هو التخلّي عن حمل الماضي. مش كل تجربة لازم تضل تتحكم بقراراتك الجديدة. الثقة بتكبر لما تحط حدود واضحة وتضل قادر تنفتح على الناس.",wellbeing:"الهدوء والوقت الخاص بيساعدوك تهضم التجارب. ما تحمل كل الضغط لحالك، واسمح للناس الموثوقين يساندوك.",strength:"الإصرار والوفا والعمق والتركيز وقوة الملاحظة.",challenge:"الشك وحب السيطرة والتمسّك بالجروح القديمة.",tip:"احكي بصراحة عن موضوع ضلّيت محتفظ فيه بقلبك.",luck:85,number:8}
-},
-{id:"sagittarius",symbol:"♐",dates:"22.11 – 21.12",element:"Fire",planet:"Jupiter",
-de:{name:"Schütze",personality:"Du brauchst Weite, Sinn und das Gefühl, dass du dich weiterentwickeln kannst. Neue Orte, Ideen und Erfahrungen wecken deine Begeisterung. Du denkst gern in Möglichkeiten und kannst andere inspirieren. Deine Aufgabe ist, Freiheit mit Verbindlichkeit zu verbinden.",love:"Du brauchst Offenheit, Humor und Raum für persönliche Interessen. Eine Partnerschaft funktioniert für dich besonders gut, wenn sie Entwicklung ermöglicht und nicht auf Kontrolle beruht. Zeige aber auch durch Verlässlichkeit, dass Freiheit nicht Gleichgültigkeit bedeutet.",work:"Du bist motiviert, wenn du lernen, vermitteln oder neue Horizonte erschließen kannst. Bildung, Reisen, Beratung und vielseitige Projekte können dich ansprechen. Achte darauf, große Ideen in überprüfbare Etappen zu übersetzen.",money:"Du gibst gern für Erlebnisse und neue Möglichkeiten aus. Plane größere Vorhaben mit realistischen Zahlen und halte Rücklagen bereit, damit spontane Begeisterung nicht deine langfristigen Ziele verdrängt.",family:"Du bringst Optimismus und neue Perspektiven in dein Umfeld. Manchmal hilft es, weniger schnell eine Lösung anzubieten und zunächst anzuerkennen, dass jemand gerade eine schwierige Phase erlebt.",growth:"Dein Wachstum entsteht, wenn du deine Überzeugungen immer wieder prüfst. Offenheit bedeutet auch, eine neue Sichtweise anzunehmen, ohne deine Werte zu verlieren.",wellbeing:"Zeit im Freien, Bewegung und geistige Abwechslung können dir guttun. Achte auf einen Rhythmus, der auch Erholung und regelmäßige Gewohnheiten einschließt.",strength:"Optimismus, Lernfreude, Offenheit, Humor und Weitblick.",challenge:"Übertreibung, Ungeduld mit Grenzen und zu große Versprechen.",tip:"Mach aus einer großen Idee einen konkreten ersten Schritt mit einem festen Termin.",luck:86,number:3},
-ar:{name:"القوس",personality:"إنت بحاجة لمساحة ومعنى وإحساس إنك عم تتقدم. الأماكن الجديدة والأفكار والتجارب بتشعل حماسك. بتحب تشوف الاحتمالات وبتقدر تلهم غيرك. التحدّي عندك تجمع الحرية مع الالتزام، وما تخلي حب التغيير يقطع الاستمرارية.",love:"بدك صراحة وضحك ومساحة لاهتماماتك الخاصة. العلاقة بتناسبك لما تسمح للطرفين يكبروا ويتطوروا من دون سيطرة. وبنفس الوقت فرجي الشريك بالالتزام حتى ما تنفهم حاجتك للحرية كأنها عدم اهتمام.",work:"بتتحمّس لما تتعلم أو تنقل معرفة أو تكتشف مجال جديد. التعليم والسفر والاستشارة والمشاريع المتنوعة ممكن تناسبك. حوّل الأفكار الكبيرة لمراحل واضحة حتى تقدر تنفذها.",money:"بتحب تصرف على التجارب والفرص الجديدة. خطط للمشاريع الكبيرة بأرقام واقعية وخلي عندك احتياط، حتى ما يأثر الحماس اللحظي على أهدافك الطويلة.",family:"بتضيف تفاؤل وأفكار جديدة للبيت. بس أوقات الشخص القريب ما بيكون بحاجة لحل سريع؛ يمكن يكون بحاجة حدا يسمعه ويعترف بصعوبة اللي عم يمرق فيه.",growth:"نموّك بيكون لما تراجع قناعاتك من وقت للتاني. الانفتاح يعني كمان تكون مستعد تسمع وجهة نظر جديدة من دون ما تتخلى عن قيمك الأساسية.",wellbeing:"الوقت بالهواء الطلق والحركة والتجارب المتنوعة ممكن يساعدوك. حافظ على روتين فيه راحة ونوم كافي، مش بس نشاط متواصل.",strength:"التفاؤل وحب التعلّم والانفتاح وروح الدعابة والنظرة الواسعة.",challenge:"المبالغة والملل من الحدود والوعود الكبيرة.",tip:"حوّل فكرة كبيرة لخطوة أولى واضحة وحدد إلها موعد.",luck:86,number:3}
-},
-{id:"capricorn",symbol:"♑",dates:"22.12 – 19.01",element:"Earth",planet:"Saturn",
-de:{name:"Steinbock",personality:"Du denkst gern langfristig und möchtest etwas aufbauen, das Bestand hat. Verantwortung und Disziplin sind dir vertraut. Du kannst auch in schwierigen Phasen sachlich bleiben. Achte darauf, Erfolge nicht nur an Leistung zu messen und dir selbst Anerkennung zu geben.",love:"Du zeigst Liebe durch Verlässlichkeit, Unterstützung und konkrete Zukunftsplanung. Es kann dir schwerfallen, Gefühle spontan auszusprechen. Kleine offene Gesten und ehrliche Gespräche machen deine Zuneigung für andere besser spürbar.",work:"Du bist ausdauernd und kannst große Aufgaben in machbare Schritte aufteilen. Verantwortung und klare Ziele motivieren dich. Delegiere, wenn es sinnvoll ist, und achte darauf, nicht jede Aufgabe als persönliche Pflicht zu übernehmen.",money:"Du denkst gern an Sicherheit und Zukunft. Langfristiges Sparen und ein realistischer Finanzplan können dir entgegenkommen. Plane zugleich bewusst Lebensqualität ein, damit du nicht nur für später lebst.",family:"Du übernimmst häufig Verantwortung und möchtest für andere da sein. Zeige auch deine verletzliche Seite und lass Menschen wissen, wenn du Unterstützung brauchst. Nähe entsteht nicht nur durch Pflichterfüllung.",growth:"Deine Entwicklung liegt darin, Leistung und Selbstwert voneinander zu trennen. Du darfst Pausen machen, bevor alles erledigt ist. Flexibilität ist keine Schwäche, sondern eine zusätzliche Fähigkeit.",wellbeing:"Ein stabiler Tagesrhythmus kann dir helfen. Plane Erholung genauso bewusst wie Termine und achte auf Ausgleich, wenn du lange unter Druck stehst.",strength:"Disziplin, Ausdauer, Verantwortungsbewusstsein, Realismus und Verlässlichkeit.",challenge:"Übermäßige Strenge, emotionale Zurückhaltung und zu hohe Ansprüche.",tip:"Plane diese Woche bewusst einen freien Zeitraum ein, ohne ihn mit Aufgaben zu füllen.",luck:79,number:4},
-ar:{name:"الجدي",personality:"إنت بتفكر للمستقبل وبتحب تبني شي يضل ثابت مع الوقت. المسؤولية والانضباط مألوفين عندك، وبتعرف تحافظ على هدوئك وقت الضغط. بس انتبه ما تقيس قيمتك بس بالإنجازات والشغل؛ لازم كمان تعترف بتعبك وباللي حققته.",love:"بتعبّر عن الحب بالالتزام والمساندة والتخطيط للمستقبل. أوقات ممكن يصعب عليك تحكي عن مشاعرك بعفوية. كلمة صريحة أو لفتة بسيطة بتخلي الطرف التاني يحس بقربك أكتر.",work:"عندك قدرة تكمل بالمشاريع الطويلة وتقسم الأهداف الكبيرة لخطوات عملية. المسؤولية بتحفزك. تعلّم توزّع المهام وما تعتبر كل واجب لازم يكون على كتافك وحدك.",money:"بتفكر بالأمان والمستقبل، والادخار المنظّم ممكن يناسبك. بس خلي بالخطة مساحة للراحة وجودة الحياة، مش ضروري تأجل كل شي حلو لبعدين.",family:"غالباً بتتحمّل مسؤوليات وبتحب تكون سند للناس. فرجي كمان جانبك الحساس واطلب المساعدة لما تحتاجها. القرب مش بس واجبات وإنجازات.",growth:"تطوّرك بيكون لما تفصل بين قيمتك وبين كمية الشغل اللي بتنجزه. مسموح ترتاح حتى لو بعد في مهام. المرونة قوة إضافية مش ضعف.",wellbeing:"الروتين الثابت بيساعدك، بس حط الراحة ضمن جدولك متل أي موعد مهم. انتبه للتوازن خصوصاً بعد فترات الضغط الطويلة.",strength:"الانضباط والصبر والمسؤولية والواقعية والاعتمادية.",challenge:"القسوة على الذات وكتمان المشاعر ورفع سقف التوقعات كتير.",tip:"خصص هالأسبوع وقت فاضي عن قصد، وما تعبيه بواجبات جديدة.",luck:79,number:4}
-},
-{id:"aquarius",symbol:"♒",dates:"20.01 – 18.02",element:"Air",planet:"Uranus",
-de:{name:"Wassermann",personality:"Du denkst gern unabhängig und interessierst dich für Ideen, die neue Wege eröffnen. Freiheit und Gleichberechtigung sind dir wichtig. Du kannst Entwicklungen aus einer ungewöhnlichen Perspektive betrachten. Achte darauf, emotionale Nähe nicht nur über Gedanken und Prinzipien zu gestalten.",love:"Du brauchst eine Partnerschaft, in der Individualität respektiert wird. Freundschaft und geistiger Austausch sind wichtige Grundlagen. Zeige auch deine Gefühle direkt und lass Nähe zu, ohne sie sofort als Einschränkung zu bewerten.",work:"Innovative Projekte, Technik, soziale Ideen und gemeinschaftliche Lösungen können dich motivieren. Du erkennst Alternativen, die andere übersehen. Eine klare Umsetzung hilft, damit gute Einfälle nicht nur Konzepte bleiben.",money:"Du kannst ungewöhnliche Möglichkeiten entdecken, solltest aber Chancen und Risiken nüchtern prüfen. Ein flexibler, aber verbindlicher Finanzplan gibt dir Freiheit, ohne den Überblick zu verlieren.",family:"Du bringst neue Sichtweisen ein und respektierst individuelle Lebenswege. Manchmal wirkt deine sachliche Art distanziert. Kleine persönliche Gesten zeigen, dass dir Menschen nicht nur als Idee, sondern konkret wichtig sind.",growth:"Dein Entwicklungsschritt ist, Unabhängigkeit und Verbundenheit zusammenzubringen. Du musst nicht zwischen Freiheit und Nähe wählen, wenn Grenzen und Erwartungen offen besprochen werden.",wellbeing:"Abwechslung und geistige Inspiration tun dir gut. Achte auf regelmäßige Ruhezeiten und auf körperliche Routinen, die dich im Alltag verankern.",strength:"Originalität, Unabhängigkeit, Weitblick, Ideenreichtum und Gerechtigkeitssinn.",challenge:"Distanz, Unberechenbarkeit und Widerstand gegen notwendige Alltagsstrukturen.",tip:"Teile heute einen persönlichen Gedanken, den du sonst lieber für dich behältst.",luck:82,number:11},
-ar:{name:"الدلو",personality:"إنت بتفكر باستقلالية وبتحب الأفكار اللي بتفتح طرق جديدة. الحرية والمساواة مهمّين عندك، وبتقدر تشوف الموضوع من زاوية مختلفة عن الناس. بس انتبه ما تخلي القرب العاطفي يضل محصور بالأفكار والمبادئ؛ المشاعر بدها تعبير كمان.",love:"بدك علاقة بتحترم شخصية كل طرف ومساحته. الصداقة والحوار الفكري أساس مهم عندك. عبّر عن مشاعرك بشكل مباشر وخلي القرب ياخد مكانه من دون ما تعتبره تهديد لاستقلاليتك.",work:"المشاريع الجديدة والتكنولوجيا والأفكار الاجتماعية والحلول الجماعية ممكن تحفّزك. بتشوف بدائل غيرك ما بينتبه إلها. حط خطة تنفيذ حتى ما تضل الأفكار حلوة بس على الورق.",money:"ممكن تكتشف فرص غير تقليدية، بس افحص المخاطر والأرقام قبل القرار. خطة مالية مرنة وواضحة بتعطيك حرية مع المحافظة على السيطرة.",family:"بتضيف وجهات نظر جديدة وبتحترم اختلاف الناس. أوقات أسلوبك العقلاني ممكن يبين بعيد. لفتة شخصية بسيطة بتفرجي القريبين منك إنهم مهمّين إلك فعلياً.",growth:"خطوتك الجاية تجمع بين الاستقلالية والانتماء. مش لازم تختار بين الحرية والقرب إذا حكيت بوضوح عن الحدود والتوقعات.",wellbeing:"التجديد والأفكار الملهمة بيفيدوك. حافظ كمان على أوقات راحة وروتين جسدي بسيط يساعدك تضل متوازن.",strength:"الأصالة والاستقلالية وبعد النظر والابتكار والإحساس بالعدل.",challenge:"الابتعاد العاطفي والتقلب ورفض الروتين الضروري.",tip:"شارك اليوم فكرة شخصية عادةً بتفضّل تخليها لنفسك.",luck:82,number:11}
-},
-{id:"pisces",symbol:"♓",dates:"19.02 – 20.03",element:"Water",planet:"Neptune",
-de:{name:"Fische",personality:"Du hast eine lebendige Vorstellungskraft und nimmst oft wahr, was zwischen den Worten mitschwingt. Mitgefühl und Kreativität gehören zu deinen natürlichen Ressourcen. Du kannst dich gut in andere hineinversetzen. Achte darauf, Mitgefühl nicht mit der Pflicht zu verwechseln, alle Probleme lösen zu müssen.",love:"Du wünschst dir Zärtlichkeit, Verständnis und eine Verbindung, in der Gefühle Raum haben. Romantik bedeutet dir viel. Klare Absprachen helfen, damit Erwartungen nicht unausgesprochen bleiben und du dich nicht in Wunschbildern verlierst.",work:"Kreative, soziale und unterstützende Aufgaben können dir liegen. Du erkennst Stimmungen und kannst Ideen mit Gefühl verbinden. Struktur und klare Grenzen helfen dir, deine Energie zu schützen und Aufgaben verlässlich abzuschließen.",money:"Deine Großzügigkeit ist wertvoll, braucht aber einen Rahmen. Prüfe Vereinbarungen sorgfältig und vermeide finanzielle Entscheidungen aus schlechtem Gewissen. Ein einfacher Überblick über Einnahmen und Ausgaben schafft Ruhe.",family:"Du bist oft aufmerksam für unausgesprochene Bedürfnisse. Deine Unterstützung kann sehr wohltuend sein. Frage trotzdem nach, statt alles zu erraten, und achte darauf, deine eigenen Wünsche nicht zu übergehen.",growth:"Deine Entwicklung liegt darin, Sensibilität mit klaren Grenzen zu verbinden. Du darfst Nein sagen und trotzdem ein mitfühlender Mensch bleiben. Vertrauen in die eigene Wahrnehmung wächst durch Selbstfürsorge.",wellbeing:"Kreative Pausen, Natur und ruhige Momente können dir helfen, Eindrücke zu verarbeiten. Schütze deine Erholungszeit und suche Unterstützung, wenn dich Belastungen überfordern.",strength:"Mitgefühl, Fantasie, Kreativität, Intuition und Anpassungsfähigkeit.",challenge:"Grenzenlosigkeit, Idealisierung und das Ausweichen vor unangenehmen Entscheidungen.",tip:"Sag heute freundlich Nein zu einer Sache, für die du eigentlich keine Kraft hast.",luck:87,number:7},
-ar:{name:"الحوت",personality:"عندك خيال واسع وبتحس أوقات بالأشياء اللي بين السطور. التعاطف والإبداع من نقاط قوتك، وبتعرف تحط حالك مكان غيرك. بس انتبه ما تخلط بين التعاطف وبين إنك لازم تحل كل مشاكل الناس. فيك تهتم من دون ما تحمل كل شي عن غيرك.",love:"بتتمنى حنان وتفهّم وعلاقة فيها مساحة للمشاعر. الرومانسية مهمة عندك. الاتفاق الواضح بيساعد حتى ما تضل التوقعات مخبّاية وتعيش على صورة مثالية بعيدة عن الواقع.",work:"المهام الإبداعية والاجتماعية واللي فيها مساعدة للناس ممكن تناسبك. بتفهم الأجواء وبتربط الأفكار بالإحساس. التنظيم والحدود الواضحة بيساعدوك تحمي طاقتك وتكمّل مسؤولياتك.",money:"كرمك صفة حلوة بس بده حدود. راجع الاتفاقات المالية وما تاخد قرار لأنك حاسس بالذنب. متابعة بسيطة للدخل والمصروف بتعطيك راحة ووضوح.",family:"بتلاحظ الحاجات اللي الناس ما عم تحكي عنها. مساعدتك ممكن تكون مريحة كتير. بس اسأل بدل ما تفترض، وانتبه ما تنسى رغباتك وإنت عم تهتم بالكل.",growth:"تطوّرك بيكون لما تجمع الحساسية مع حدود واضحة. فيك تقول لا وتضل إنسان متعاطف. الثقة بإحساسك بتكبر لما تهتم بحالك كمان.",wellbeing:"الطبيعة والأنشطة الإبداعية واللحظات الهادية ممكن تساعدك ترتّب مشاعرك. احمي وقت الراحة واطلب المساندة إذا الضغط صار أكبر من طاقتك.",strength:"التعاطف والخيال والإبداع والحدس والمرونة.",challenge:"غياب الحدود والمثالية والهروب من القرارات المزعجة.",tip:"قول لا بلطف اليوم لشي ما عندك طاقة تعمله.",luck:87,number:7}
-}
+{id:"aries",sym:"♈\uFE0E",s:[3,21],e:[4,19]},
+{id:"taurus",sym:"♉\uFE0E",s:[4,20],e:[5,20]},
+{id:"gemini",sym:"♊\uFE0E",s:[5,21],e:[6,20]},
+{id:"cancer",sym:"♋\uFE0E",s:[6,21],e:[7,22]},
+{id:"leo",sym:"♌\uFE0E",s:[7,23],e:[8,22]},
+{id:"virgo",sym:"♍\uFE0E",s:[8,23],e:[9,22]},
+{id:"libra",sym:"♎\uFE0E",s:[9,23],e:[10,22]},
+{id:"scorpio",sym:"♏\uFE0E",s:[10,23],e:[11,21]},
+{id:"sagittarius",sym:"♐\uFE0E",s:[11,22],e:[12,21]},
+{id:"capricorn",sym:"♑\uFE0E",s:[12,22],e:[1,19]},
+{id:"aquarius",sym:"♒\uFE0E",s:[1,20],e:[2,18]},
+{id:"pisces",sym:"♓\uFE0E",s:[2,19],e:[3,20]}
 ];
+const DATA={ar:window.AR,en:window.EN,de:window.DE};
 
-/* محتوى خاص بكل برج وفترة: الصياغة تجمع رسالة البرج مع
-   زاوية زمنية مختلفة، وتستعمل التاريخ لتبديل الرسالة. */
-const PERIODS=[
- {de:"Heute",ar:"اليوم",deText:"Heute lohnt es sich, deinen Blick auf eine konkrete Entscheidung zu richten. Prüfe, welche Handlung deinem langfristigen Ziel wirklich dient, und beginne mit einem überschaubaren Schritt.",arText:"اليوم ركّز على قرار واحد واضح. اسأل حالك أي خطوة بتخدم هدفك على المدى الطويل، وبلّش بشغلة صغيرة فيك تنفّذها."},
- {de:"Morgen",ar:"بكرا",deText:"Morgen steht das bewusste Gespräch im Mittelpunkt. Eine klare Frage kann ein Missverständnis auflösen oder eine neue Möglichkeit sichtbar machen. Lass dem Gegenüber Zeit für eine ehrliche Antwort.",arText:"بكرا الحوار الواضح إله أهمية. سؤال صريح ممكن يزيل سوء فهم أو يفتح احتمال جديد. أعطي الشخص المقابل وقت يجاوب بصدق."},
- {de:"Übermorgen",ar:"بعد بكرا",deText:"Übermorgen eignet sich dazu, eine offene Sache praktisch zu ordnen. Schreibe auf, was noch fehlt, und trenne das Dringende vom bloss Wünschenswerten. So wird aus einem Gedanken ein umsetzbarer Plan.",arText:"بعد بكرا مناسب لترتيب موضوع معلّق بطريقة عملية. اكتب شو بعد ناقص وافصل بين الضروري وبين الشي اللي بس بتتمنى تعمله. هيك الفكرة بتصير خطة."},
- {de:"Diese Woche",ar:"هالأسبوع",deText:"In dieser Woche zeigt sich, wie gut du deine Energie verteilst. Eine Verpflichtung verdient deine volle Aufmerksamkeit, eine andere darf warten. Verlässlichkeit entsteht durch realistische Zusagen und nicht durch Überlastung.",arText:"هالأسبوع رح تنتبه كيف عم توزّع طاقتك. في مسؤولية بتستاهل تركيزك، وفي شغلة تانية فيك تأجّلها. الالتزام الحقيقي بيكون بوعد واقعي، مش بتحميل حالك فوق طاقتك."},
- {de:"Dieser Monat",ar:"هالشهر",deText:"Der Monat lädt dich ein, ein wiederkehrendes Muster zu erkennen. Beobachte, welche Entscheidung du immer wieder aufschiebst und was dahintersteht. Eine kleine Veränderung deiner Gewohnheiten kann mehr bewirken als ein grosser Vorsatz.",arText:"هالشهر بيعطيك فرصة تلاحظ عادة عم تتكرر. شوف أي قرار عم تأجّله كل مرة وشو السبب وراه. تغيير صغير بعاداتك ممكن يعمل فرق أكبر من وعد كبير."},
- {de:"Dieses Jahr",ar:"هالسنة",deText:"Das Jahr ist eine Gelegenheit, eine Richtung bewusster zu wählen. Setze dir ein Ziel, das zu deinen tatsächlichen Möglichkeiten passt, und überprüfe deinen Fortschritt regelmässig. Beständigkeit wird wichtiger sein als ein kurzer Motivationsschub.",arText:"هالسنة فرصة تختار اتجاهك بوعي أكبر. حط هدف مناسب لإمكانياتك الحقيقية وراجع تقدّمك من وقت للتاني. الاستمرارية أهم من حماس قوي بيختفي بسرعة."}
-];
-const CAREER_TEXT={
-de:[
- ["Dein beruflicher Fokus liegt auf einer Aufgabe, bei der du Eigeninitiative zeigen kannst. Formuliere ein messbares Ergebnis und vereinbare einen realistischen Zeitpunkt für die nächste Überprüfung.","Ein Gespräch über Zuständigkeiten kann deine Arbeit erleichtern. Kläre, welche Entscheidung du selbst treffen darfst und wo Abstimmung nötig ist.","Ein neues Vorhaben braucht zuerst eine klare Reihenfolge. Lege fest, welcher Schritt den grössten Nutzen bringt, statt alle Teilaufgaben gleichzeitig zu beginnen."],
- ["Prüfe deine Ausgaben nach Nutzen und Häufigkeit. Eine kleine Anpassung bei wiederkehrenden Kosten kann langfristig mehr bewirken als ein kurzfristiger Verzicht.","Finanzielle Sicherheit entsteht durch Übersicht. Notiere Einnahmen, feste Kosten und einen Betrag für Rücklagen, bevor du neue Verpflichtungen eingehst.","Eine grössere Anschaffung verdient einen Vergleich von Preis, Qualität und tatsächlichem Bedarf. Gib dir Zeit, bevor du dich festlegst."],
- ["Eine Gelegenheit kann aus einem Kontakt oder einer bereits vorhandenen Fähigkeit entstehen. Zeige konkret, was du beitragen kannst, statt nur auf den perfekten Moment zu warten.","Ein hilfreicher Schritt ist, eine Fähigkeit gezielt weiterzuentwickeln. Wähle eine Lernmöglichkeit, die du im Alltag tatsächlich anwenden kannst.","Ein offenes Projekt verdient eine klare Entscheidung: fortsetzen, verändern oder bewusst beenden. So wird Platz für eine passendere Möglichkeit frei."]
-],
-ar:[
- ["تركيزك بالشغل لازم يكون على مهمة بتسمحلك تبادر وتبيّن قدراتك. حدد نتيجة واضحة وموعد واقعي حتى تراجع التقدّم.","الحوار عن المسؤوليات ممكن يسهّل شغلك. وضّح أي قرارات فيك تاخدها لحالك وأي أمور بحاجة لتنسيق مع غيرك.","أي مشروع جديد بحاجة لترتيب أولوياته. قرر أي خطوة إلها أكبر فائدة بدل ما تبلّش بكل التفاصيل بنفس الوقت."],
- ["راجع مصاريفك حسب فائدتها وتكرارها. تعديل بسيط بمصاريف ثابتة ممكن يفيدك على المدى الطويل أكتر من حرمان مؤقت.","الأمان المالي بيبلّش من الوضوح. دوّن الدخل والمصاريف الثابتة ومبلغ للادخار قبل ما تضيف التزامات جديدة.","أي شراء كبير بده مقارنة بين السعر والجودة والحاجة الفعلية. أعطي حالك وقت قبل ما تحسم القرار."],
- ["الفرصة ممكن تجي من معرفة أو مهارة عندك من قبل. فرجي شو فيك تقدم بشكل واضح بدل ما تستنى اللحظة المثالية.","خطوة مفيدة إنك تطوّر مهارة محددة. اختار طريقة تعلّم فيك تطبّقها فعلياً بحياتك اليومية.","في مشروع معلّق بحاجة لقرار: تكمّله أو تعدّله أو تنهيه بوعي. هيك بتفتح مجال لفرصة أنسب."]
-]
+/* extra chart copy */
+const CHART={
+ar:{el:{fire:"برجك من عنصر النار: طاقة سريعة، حماس عالي، وبداية أسرع من غيرك. بتتحرك بالإلهام، وبتعبّي المكان يلي بتدخلو. التحدي عندك إنك تكمّل يلي بلّشتو بعد ما يهدأ الحماس.",
+earth:"برجك من عنصر التراب: واقعي، صبور، وبتعرف كيف تبني شي بيدوم. بتثق بالتجربة أكثر من الكلام الحلو. التحدي عندك إنك تسمح بشي جديد قبل ما تشوف نتيجتو كاملة.",
+air:"برجك من عنصر الهواء: عقلك نشيط، وبتحب الأفكار والناس والحوار. بتشوف الصورة من كذا زاوية. التحدي عندك إنك تنزل من الفكرة للتطبيق.",
+water:"برجك من عنصر الماء: حساس، حدسي، وبتشعر بالناس قبل ما يحكوا. عندك عمق عاطفي كبير. التحدي عندك إنك تحمي طاقتك من يلي بيستنزفك."},
+mod:{cardinal:"طبعك قيادي: بتبلّش الأشياء وبتحرّك غيرك. بتحب المبادرة وما بتحب الانتظار. بتنجح لما يكون عندك هدف واضح.",
+fixed:"طبعك ثابت: بتكمل للآخر، وعندك ولاء قوي. ما بتتغير بسرعة، وهاد قوة. بتنجح لما تختار الاتجاه الصح من الأول.",
+mutable:"طبعك متغيّر: مرن وسريع التأقلم، وبتلاقي طريق تاني لما يتسدّ الأول. بتنجح لما تحطّ لنفسك مواعيد نهائية."},
+sign:{aries:"جرأتك بتسبق غيرك، وهاد يلي بيميّزك عن كل الأبراج.",taurus:"هدوءك وصبرك بيخلّوا الناس تحسّ بالأمان حدك.",gemini:"فضولك بيخليك تفهم الناس بسرعة، وهاد سلاحك.",cancer:"حنانك عميق، وذاكرتك بتحفظ التفاصيل يلي غيرك بينساها.",leo:"كرامتك وحضورك بيخلّوا الكل يشوفك، حتى لما تسكت.",virgo:"دقتك بتحلّ مشاكل غيرك عادةً ما بيشوفوها.",libra:"حسّك بالعدل بيخليك وسيط بين الناس بلا ما تحاول.",scorpio:"عمقك بيخوّف يلي ما بيفهمك، وبيجذب يلي بيفهمك.",sagittarius:"حريتك وصدقك بيفتحوا لك أبواب ما بيدخلها غيرك.",capricorn:"صبرك بيوصلك لمكان ما بيوصله يلي بيستعجل.",aquarius:"تفكيرك المختلف بيخليك تسبق وقتك بشوي.",pisces:"حدسك بيشبه مرآة، بتحسّ يلي غيرك مخبّيه."}},
+en:{el:{fire:"Your sign belongs to fire: quick energy, high enthusiasm, and faster starts than most. You move on inspiration and fill the room you enter. Your challenge is finishing what you begin once the heat settles.",
+earth:"Your sign belongs to earth: realistic, patient, and able to build something that lasts. You trust experience more than sweet words. Your challenge is allowing something new before you see the full result.",
+air:"Your sign belongs to air: an active mind, and a love of ideas, people and conversation. You see a situation from several angles. Your challenge is moving from idea to execution.",
+water:"Your sign belongs to water: sensitive, intuitive, and able to feel people before they speak. You carry real emotional depth. Your challenge is protecting your energy from what drains it."},
+mod:{cardinal:"Your mode is cardinal: you start things and set others in motion. You like initiative and dislike waiting. You succeed with a clear goal.",
+fixed:"Your mode is fixed: you finish what you start and you are deeply loyal. You do not change quickly, and that is strength. You succeed when you choose the right direction first.",
+mutable:"Your mode is mutable: flexible and quick to adapt, and you find another route when the first closes. You succeed when you set deadlines for yourself."},
+sign:{aries:"Your courage runs ahead of everyone else, and that is what sets you apart.",taurus:"Your calm patience makes people feel safe around you.",gemini:"Your curiosity lets you read people fast, and that is your advantage.",cancer:"Your tenderness runs deep, and your memory keeps details others forget.",leo:"Your dignity and presence make you visible even in silence.",virgo:"Your precision solves problems others usually miss.",libra:"Your sense of fairness makes you a bridge between people without trying.",scorpio:"Your depth unsettles those who do not understand you and attracts those who do.",sagittarius:"Your freedom and honesty open doors others cannot enter.",capricorn:"Your patience takes you where hurried people never arrive.",aquarius:"Your different thinking puts you slightly ahead of your time.",pisces:"Your intuition works like a mirror, sensing what others hide."}},
+de:{el:{fire:"Dein Zeichen gehört zum Feuer: schnelle Energie, hohe Begeisterung und schnellere Anfänge als bei anderen. Du bewegst dich aus Inspiration und füllst den Raum, den du betrittst. Deine Aufgabe ist, zu beenden, was du beginnst, wenn die Hitze nachlässt.",
+earth:"Dein Zeichen gehört zur Erde: realistisch, geduldig und fähig, etwas Dauerhaftes zu bauen. Du vertraust Erfahrung mehr als schönen Worten. Deine Aufgabe ist, Neues zuzulassen, bevor du das ganze Ergebnis siehst.",
+air:"Dein Zeichen gehört zur Luft: aktiver Geist und Liebe zu Ideen, Menschen und Gespräch. Du siehst eine Lage aus mehreren Winkeln. Deine Aufgabe ist der Schritt von der Idee zur Umsetzung.",
+water:"Dein Zeichen gehört zum Wasser: feinfühlig, intuitiv und fähig, Menschen zu spüren, bevor sie sprechen. Du trägst echte emotionale Tiefe. Deine Aufgabe ist, deine Energie vor dem zu schützen, was dich leert."},
+mod:{cardinal:"Dein Modus ist kardinal: du beginnst Dinge und bringst andere in Bewegung. Du magst Initiative und wartest ungern. Du hast Erfolg mit einem klaren Ziel.",
+fixed:"Dein Modus ist fix: du bringst zu Ende, was du beginnst, und bist tief loyal. Du änderst dich nicht schnell, und das ist Stärke. Du hast Erfolg, wenn du zuerst die richtige Richtung wählst.",
+mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du findest einen anderen Weg, wenn der erste sich schließt. Du hast Erfolg, wenn du dir Fristen setzt."},
+sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
-const FAMILY_TEXT={
-de:[
- ["Ein vertrautes Gespräch kann Nähe schaffen. Frage nach dem Erleben der anderen Person, bevor du Ratschläge gibst. Zuhören ist manchmal die wertvollste Form der Unterstützung.","In der Familie hilft eine klare Aufgabenverteilung. Sprich freundlich an, was du übernehmen kannst und was nicht mehr in deinen Alltag passt.","Ein gemeinsamer Moment ohne Ablenkung kann eine Verbindung stärken. Es muss kein grosser Anlass sein; echte Aufmerksamkeit zählt mehr als ein perfekter Plan."],
- ["Freundschaft wächst durch Verlässlichkeit und ehrliches Interesse. Melde dich bei jemandem, den du länger nicht gesprochen hast, und frage konkret nach seinem Alltag.","Unterschiedliche Meinungen müssen eine Freundschaft nicht schwächen. Bleibe neugierig und erkläre deine Sicht, ohne die andere Person überzeugen zu müssen.","Eine gesunde Freundschaft lässt Raum für Veränderung. Akzeptiere, dass Nähe manchmal anders aussieht als früher, ohne den Wert der Verbindung abzuwerten."],
- ["Dein Alltag wird leichter, wenn du wiederkehrende Aufgaben bündelst. Reserviere einen festen Zeitraum für Organisation und schütze danach eine Pause.","Überprüfe, welche Gewohnheit dir tatsächlich Energie gibt. Behalte sie bei und ersetze eine belastende Routine durch eine einfachere Alternative.","Ein kleiner Wechsel in deiner Umgebung kann neue Klarheit schaffen. Räume eine Fläche frei oder ordne einen Bereich, der dich bisher abgelenkt hat."]
-],
-ar:[
- ["حوار بسيط مع شخص قريب ممكن يقرّب المسافة. اسأل عن تجربته قبل ما تعطي نصيحة؛ أوقات الإصغاء هو أحسن مساعدة.","بالعيلة، توزيع المسؤوليات بوضوح بيريّح الكل. احكي بلطف شو فيك تتحمّل وشو ما عاد مناسب لوقتك.","لحظة مشتركة من دون تشتيت ممكن تقوّي العلاقة. مش ضروري مناسبة كبيرة؛ الاهتمام الحقيقي أهم من الخطة المثالية."],
- ["الصداقة بتكبر بالاهتمام والاستمرارية. تواصل مع شخص ما حكيت معه من فترة واسأله عن تفاصيل حياته، مش بس سؤال سريع.","اختلاف الآراء مش لازم يضعف الصداقة. خليك فضولي واشرح وجهة نظرك من دون ما تضطر تقنع الطرف التاني فيها.","الصداقة الصحية بتسمح بالتغيير. تقبّل إن شكل القرب ممكن يتبدّل مع الوقت من دون ما تقلّل من قيمة العلاقة."],
- ["نهارك بيصير أسهل لما تجمع المهام المتشابهة بوقت واحد. خصص وقت للتنظيم وبعده احمِ فترة راحة.","راجع أي عادة عم تعطيك طاقة وأي عادة عم تستنزفك. حافظ على المفيدة وبدّل المتعبة بخطوة أبسط.","تغيير صغير بالمكان حواليك ممكن يعطيك وضوح. رتّب زاوية أو مساحة كانت عم تشتتك."]
-]
-};
-const NUMBER_MEANINGS={
-de:{
-1:"Die Eins steht symbolisch für Anfang, Eigenständigkeit und Initiative. Sie erinnert daran, Verantwortung für die eigene Richtung zu übernehmen und mutig einen ersten Schritt zu setzen.",
-2:"Die Zwei wird mit Beziehung, Ausgleich und Kooperation verbunden. Sie lädt dazu ein, zuzuhören, Unterschiede zu respektieren und trotzdem die eigenen Grenzen zu bewahren.",
-3:"Die Drei symbolisiert Ausdruck, Kreativität und Austausch. Sie ermutigt, Gedanken sichtbar zu machen, Freude zuzulassen und Ideen mit anderen zu teilen.",
-4:"Die Vier steht für Struktur, Fundament und Verlässlichkeit. Sie erinnert daran, Ziele durch Planung, Geduld und wiederholbare Gewohnheiten aufzubauen.",
-5:"Die Fünf wird mit Bewegung, Freiheit und Veränderung verbunden. Sie lädt dazu ein, Neues zu erkunden und gleichzeitig bewusst mit Risiken umzugehen.",
-6:"Die Sechs symbolisiert Fürsorge, Verantwortung und Harmonie. Sie erinnert daran, für andere da zu sein, ohne die eigenen Bedürfnisse zu vergessen.",
-7:"Die Sieben steht für Erkenntnis, Rückzug und innere Suche. Sie ermutigt zu genauer Beobachtung, Lernen und ehrlicher Selbstbefragung.",
-8:"Die Acht wird mit Organisation, Einfluss und materieller Verantwortung verbunden. Sie lädt dazu ein, Ziele fair und langfristig zu verfolgen.",
-9:"Die Neun symbolisiert Mitgefühl, Abschluss und Weitblick. Sie erinnert daran, Erfahrungen zu integrieren und loszulassen, was seinen Zweck erfüllt hat."
-},
-ar:{
-1:"الرقم واحد بيرمز للبداية والاستقلالية والمبادرة. بيذكّرك تتحمّل مسؤولية اتجاهك وتاخد أول خطوة بشجاعة.",
-2:"الرقم اتنين بيرتبط بالعلاقات والتوازن والتعاون. بيدعوك تسمع للآخر وتحترم الاختلاف، مع المحافظة على حدودك.",
-3:"الرقم تلاتة بيرمز للتعبير والإبداع والتواصل. بيشجّعك تطلع أفكارك للنور وتشاركها مع الناس.",
-4:"الرقم أربعة بيرمز للنظام والأساس والثبات. بيذكّرك إن الأهداف بدها تخطيط وصبر وعادات مستمرة.",
-5:"الرقم خمسة بيرتبط بالحركة والحرية والتغيير. بيفتح مجال للتجارب الجديدة مع الانتباه للمخاطر.",
-6:"الرقم ستة بيرمز للرعاية والمسؤولية والانسجام. بيذكّرك تهتم بالناس من دون ما تنسى احتياجاتك.",
-7:"الرقم سبعة بيرتبط بالمعرفة والتأمل والبحث الداخلي. بيشجّعك تتعلّم وتراقب أفكارك بصدق.",
-8:"الرقم تمانية بيرمز للتنظيم والتأثير والمسؤولية المادية. بيدعوك تسعى لأهدافك بعدل ونظرة بعيدة.",
-9:"الرقم تسعة بيرمز للتعاطف واكتمال مرحلة والنظرة الواسعة. بيذكّرك تستفيد من تجاربك وتترك اللي خلص دوره."
-}};
-const LETTER_DE={A:"Aufbruch und Ausdruck",B:"Beständigkeit und Beziehung",C:"Kreativität und Kommunikation",D:"Ordnung und Entschlossenheit",E:"Beweglichkeit und Entdeckung",F:"Fürsorge und Verantwortung",G:"Geduld und Erkenntnis",H:"Haltung und Zielstrebigkeit",I:"Intuition und Individualität",J:"Lebensfreude und Initiative",K:"Klarheit und Kraft",L:"Lernen und Offenheit",M:"Mut und Mitgefühl",N:"Neugier und Neubeginn",O:"Orientierung und Ganzheit",P:"Präsenz und Durchhaltevermögen",Q:"Eigenständigkeit und Fragen",R:"Realismus und Reflexion",S:"Sensibilität und Stärke",T:"Treue und Tatkraft",U:"Unabhängigkeit und Ideen",V:"Vertrauen und Veränderung",W:"Wachstum und Weitblick",X:"Erfahrung und Vielfalt",Y:"Suche und Selbstbestimmung",Z:"Zielbewusstsein und Zuversicht"};
-const LETTER_AR={
-"ا":"البداية والاستقلال","أ":"الوضوح والمبادرة","إ":"التعبير والتميّز","آ":"الامتداد والطموح","ب":"الترابط والاحتواء","ت":"التعلّم والتجدد","ث":"الفضول والبحث","ج":"الجرأة والحركة","ح":"الحنان والعمق","خ":"الخيال والاختلاف","د":"الثبات والقرار","ذ":"الانتباه والتميّز","ر":"المرونة والتأمل","ز":"الحيوية والتجربة","س":"الهدوء والحكمة","ش":"الطموح والإبداع","ص":"الصبر والصدق","ض":"القوة والتحمّل","ط":"الطموح والتركيز","ظ":"الرؤية والوضوح","ع":"المعرفة والوعي","غ":"الخيال والبحث","ف":"الفهم والتواصل","ق":"القرار والثقة","ك":"الكرم والقدرة","ل":"اللطف والتوازن","م":"المحبة والمسؤولية","ن":"النمو والتجدد","ه":"الهدوء والمرونة","و":"التواصل والوفاء","ي":"الحكمة والخيال"
-};
-const ABJAD={"ا":1,"أ":1,"إ":1,"آ":1,"ب":2,"ج":3,"د":4,"ه":5,"ة":5,"و":6,"ز":7,"ح":8,"ط":9,"ي":10,"ى":10,"ك":20,"ل":30,"م":40,"ن":50,"س":60,"ع":70,"ف":80,"ص":90,"ق":100,"ر":200,"ش":300,"ت":400,"ث":500,"خ":600,"ذ":700,"ض":800,"ظ":900,"غ":1000};
-const LATIN_VALUES={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
 
-/* -------------------------------------------------------
-   Navigation und Sprachwechsel
-------------------------------------------------------- */
-let language="de",activePage="home",forecastPeriod=0,careerPeriod=0;
-const NAV=[
-["home","⌂"],["signs","✧"],["daily","☾"],["love","♡"],["career","◇"],
-["family","⌂"],["name","Aa"],["numbers","№"],["birthchart","☉"],
-["chinese","龍"],["future","✦"],["age","◷"],["about","i"]
-];
-function t(key){return UI[language][key]??key}
-function setLanguage(lang){
- language=lang;
- document.documentElement.lang=lang;
- document.body.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("deBtn").classList.toggle("active",lang==="de");
- document.getElementById("arBtn").classList.toggle("active",lang==="ar");
- document.getElementById("brandSub").textContent=lang==="de"?"ASTROLOGIE • SYMBOLE • SELBSTERKENNTNIS":"فلك • رموز • معرفة الذات";
- document.getElementById("heroText").textContent=lang==="de"
- ?"Entdecke die Symbolik der Sternzeichen, deine persönlichen Themen, die Bedeutung von Namen und Zahlen und neue Perspektiven für deinen Lebensweg."
- :"اكتشف رموز الأبراج ومواضيع حياتك ومعاني الأسماء والأرقام وطرق جديدة لفهم مسارك.";
- document.querySelectorAll("[data-t]").forEach(el=>{const key=el.dataset.t;if(t(key))el.textContent=t(key)});
- document.getElementById("menuCaption").textContent=t("discover");
- document.getElementById("closeMenuText").textContent="✕";
- document.getElementById("navigation").innerHTML=NAV.map(([id,ico])=>`<button class="nav-link ${id===activePage?"active":""}" onclick="showPage('${id}')"><span>${ico}</span><span>${t(id)}</span></button>`).join("");
- document.getElementById("footerText").textContent=t("footer");
- document.getElementById("aboutText").innerHTML=`<p>${t("about")}</p>`;
- document.getElementById("forecastTabs").innerHTML=UI[language].periods.map((p,i)=>`<button class="tab ${i===forecastPeriod?"active":""}" onclick="selectForecast(${i})">${p}</button>`).join("");
- document.getElementById("careerTabs").innerHTML=UI[language].careerTabs.map((p,i)=>`<button class="tab ${i===careerPeriod?"active":""}" onclick="selectCareer(${i})">${p}</button>`).join("");
- buildSelects();buildHomeTiles();buildSigns();buildLetterGuide();buildPlanetGuide();buildHouseGuide();
- refreshForecast();refreshCareer();refreshFamily();refreshLoveGuidance();
-}
-function showPage(id){
- activePage=id;
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
- document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.getAttribute("onclick")===`showPage('${id}')`));
- closeMenu();window.scrollTo({top:0,behavior:"smooth"});
-}
-function toggleMenu(){document.getElementById("sideMenu").classList.toggle("open");document.getElementById("menuOverlay").classList.toggle("open")}
-function closeMenu(){document.getElementById("sideMenu").classList.remove("open");document.getElementById("menuOverlay").classList.remove("open")}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+let lang="ar", sign="aries", tab="annual", mSel=null, dSel=1;
 
-function signName(s){return s[language].name}
-function buildSelects(){
- const opts=SIGNS.map((s,i)=>`<option value="${i}">${s.symbol} ${signName(s)}</option>`).join("");
- ["forecastSign","careerSign","familySign","compatOne","compatTwo","futureSign"].forEach(id=>{
-  const el=document.getElementById(id);if(!el)return;const old=el.value;el.innerHTML=opts;if(old)el.value=old;
- });
- const years=document.getElementById("futureYear");years.innerHTML=Array.from({length:15},(_,i)=>`<option value="${2026+i}">${2026+i}</option>`).join("");years.value="2026";
+const $=s=>document.querySelector(s);
+const T=()=>DATA[lang], U=()=>DATA[lang].ui;
+
+function signIndex(id){return SIGNS.findIndex(s=>s.id===id)}
+function signFromDate(m,d){
+  for(const s of SIGNS){
+    const [sm,sd]=s.s,[em,ed]=s.e;
+    if(sm<=em){ if((m===sm&&d>=sd)||(m===em&&d<=ed)||(m>sm&&m<em)) return s.id; }
+    else { if((m===sm&&d>=sd)||(m===em&&d<=ed)||m>sm||m<em) return s.id; }
+  }
+  return "aries";
 }
-function buildHomeTiles(){
- const items=[
- ["signs","✧","signTitle","signDesc"],["daily","☾","dailyTitle","dailyDesc"],["love","♡","loveTitle","loveDesc"],
- ["career","◇","careerTitle","careerDesc"],["name","Aa","nameTitle","nameDesc"],["numbers","№","numberTitle","numberDesc"],
- ["birthchart","☉","chartTitle","chartDesc"],["future","✦","futureTitle","futureDesc"],["age","◷","ageTitle","ageDesc"]
- ];
- document.getElementById("homeTiles").innerHTML=items.map(([id,ico,title,desc])=>`<button class="tile" onclick="showPage('${id}')"><span class="symbol">${ico}</span><h3>${t(title)}</h3><p>${t(desc)}</p></button>`).join("");
+function h(a,b,c){let s=a+"|"+b+"|"+c,v=2166136261;for(let i=0;i<s.length;i++){v^=s.charCodeAt(i);v=Math.imul(v,16777619);}v^=v>>>13;v=Math.imul(v,2246822507);v^=v>>>16;return Math.abs(v)}
+function pick(arr,i){return arr[Math.abs(i)%arr.length]}
+
+function partsFor(kind,si,idx,seed){
+  const D=T(), S=D.signs[sign], core=S.core, O=D.openers, C=D.closers;
+  const K=kind.length+seed*11;
+  const a=h(si,idx,K+1)%core.length, b0=h(si,idx,K+2)%core.length, c0=h(si,idx,K+3)%core.length;
+  const b=(b0===a)?(b0+1)%core.length:b0, c=(c0===a)?(c0+1)%core.length:c0;
+  const o1=pick(O,h(si,idx,K+4)), cl=pick(C,h(si,idx,K+6)), cl2=pick(C,h(si,idx,K+7));
+  if(kind==="month") return [o1,core[a],core[b],cl];
+  const b2=(c===b)?(c+1)%core.length:c;
+  if(kind==="week") return [o1,core[a],core[b],core[b2],cl2];
+  return [o1,core[a],cl];
 }
-function buildSigns(){
- document.getElementById("signGrid").innerHTML=SIGNS.map((s,i)=>`<button class="tile sign-card" onclick="openSign(${i})"><span class="symbol">${s.symbol}</span><h3>${signName(s)}</h3><div class="dates">${s.dates}</div><p>${s[language].element==="Fire"?"Feuer":s[language].element==="Earth"?"Erde":s[language].element==="Air"?"Luft":"Wasser"}</p></button>`).join("");
+function uniqText(kind,si,idx,used){
+  let seed=0,p,key;
+  do{ p=partsFor(kind,si,idx,seed); key=p.join("|"); seed++; }while(used.has(key)&&seed<60);
+  used.add(key); return p;
 }
-function openSign(i){
- const s=SIGNS[i],d=s[language],el=document.getElementById("signDetail");
- const labels=["personality","loveArea","workArea","moneyArea","familyArea","growth","wellbeing","strengths","challenges","advice"];
- const fields=["personality","love","work","money","family","growth","wellbeing","strength","challenge","tip"];
- el.classList.remove("hidden");
- el.innerHTML=`<div class="stat-row"><div class="stat">${t("element")}<strong>${d.element==="Fire"?(language==="de"?"Feuer":"نار"):d.element==="Earth"?(language==="de"?"Erde":"تراب"):d.element==="Air"?(language==="de"?"Luft":"هوا"):(language==="de"?"Wasser":"مي")}</strong></div><div class="stat">${t("lucky")}<strong>${s.luck}%</strong><div class="meter"><span style="width:${s.luck}%"></span></div></div><div class="stat">${t("luckyNumber")}<strong>${s.number}</strong></div></div><h2 style="color:var(--gold2)">${s.symbol} ${signName(s)}</h2><p class="small-note">${t("dates")}: ${s.dates} · ${language==="de"?"Herrscherplanet":"الكوكب الرمزي"}: ${s.planet}</p>${fields.map((f,j)=>`<div class="sign-detail"><h3>${t(labels[j])}</h3><p>${d[f]}</p></div>`).join("")}`;
- el.scrollIntoView({behavior:"smooth",block:"start"});
+function adviceOf(S){
+  const m={ar:"أهم نصيحة:",en:"Main advice:",de:"Wichtigster Rat:"}[lang];
+  const i=S.annual.indexOf(m);
+  return i>=0? S.annual.slice(i+m.length).trim() : S.core[3];
 }
-function findSign(){
- const val=document.getElementById("finderDate").value;if(!val){alert(t("notFound"));return}
- const date=new Date(val+"T12:00:00"),m=date.getMonth()+1,day=date.getDate();
- let i;
- if((m===3&&day>=21)||(m===4&&day<=19))i=0;
- else if((m===4&&day>=20)||(m===5&&day<=20))i=1;
- else if((m===5&&day>=21)||(m===6&&day<=20))i=2;
- else if((m===6&&day>=21)||(m===7&&day<=22))i=3;
- else if((m===7&&day>=23)||(m===8&&day<=22))i=4;
- else if((m===8&&day>=23)||(m===9&&day<=22))i=5;
- else if((m===9&&day>=23)||(m===10&&day<=22))i=6;
- else if((m===10&&day>=23)||(m===11&&day<=21))i=7;
- else if((m===11&&day>=22)||(m===12&&day<=21))i=8;
- else if((m===12&&day>=22)||(m===1&&day<=19))i=9;
- else if((m===1&&day>=20)||(m===2&&day<=18))i=10;else i=11;
- const out=document.getElementById("finderResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${SIGNS[i].symbol} ${signName(SIGNS[i])}</h3><p>${SIGNS[i][language].personality}</p><button class="action" onclick="showPage('signs');openSign(${i})">${language==="de"?"Ausführliches Profil öffnen":"افتح تفاصيل البرج"}</button>`;
+function esc(s){return String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]))}
+
+function renderChrome(){
+  const u=U(), D=T();
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.body.dir=lang==="ar"?"rtl":"ltr";
+  $("#brandSub").textContent=u.brandSub; $("#kick").textContent=u.kick;
+  $("#h1").textContent=u.h1; $("#sub").textContent=u.sub;
+  $("#bdayLabel").textContent=u.bdayLabel; $("#dGo").textContent=u.dGo;
+  $("#footNote").innerHTML=esc(u.foot);
+  $("#waBtn").textContent=u.wa+" ↗";
+  document.title="Elias Spirit | "+u.h1;
+  // day / month selects
+  const dSelEl=$("#dDay"), mSelEl=$("#dMonth");
+  dSelEl.innerHTML="<option value=''>"+u.day+"</option>"+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
+  mSelEl.innerHTML="<option value=''>"+u.month+"</option>"+u.months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+  $("#dYear").placeholder=lang==="de"?"1995":lang==="en"?"1995":"1995";
+  // tabs
+  const tabs=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["chart",u.tabs.chart]];
+  $("#tabs").innerHTML=tabs.map(([k,l])=>`<button class="tb${k===tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+  // lang buttons
+  document.querySelectorAll(".lb").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  // sign grid
+  $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
 }
 
-/* Datumsgesteuerte Variation: kein zufälliger Text bei jedem Neuladen,
-   sondern nachvollziehbare, datumsabhängige Auswahl. */
-function dayIndex(offset=0){const d=new Date();d.setDate(d.getDate()+offset);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
-function pick(arr,seed){return arr[((seed%arr.length)+arr.length)%arr.length]}
-function refreshForecast(){
- const i=Number(document.getElementById("forecastSign").value||0),s=SIGNS[i],d=s[language],p=PERIODS[forecastPeriod];
- const offset=[0,1,2,0,0,0][forecastPeriod],seed=dayIndex(offset)+i*17+forecastPeriod*29;
- const date=new Date();date.setDate(date.getDate()+offset);
- const dateLabel=date.toLocaleDateString(language==="de"?"de-DE":"ar-LB",{year:"numeric",month:"long",day:"numeric"});
- const periodText=language==="de"?p.deText:p.arText;
- const uniqueIntro=language==="de"
- ?[`Für ${d.name} rückt heute das Thema ${["Eigeninitiative","Verlässlichkeit","Austausch","emotionale Sicherheit","Selbstausdruck","Ordnung","Ausgleich","Vertrauen","Horizonterweiterung","Verantwortung","Unabhängigkeit","Mitgefühl"][i]} in den Vordergrund.`,`Die typische Stärke von ${d.name} kann in dieser Phase besonders nützlich sein: ${d.strength.toLowerCase()}`,`Dein Zeichen ${d.name} erinnert dich daran, eine Situation nicht nur aus dem ersten Gefühl heraus zu beurteilen.`]
- :[`بالنسبة لبرج ${d.name}، الموضوع الأبرز بهالفترة هو ${["المبادرة","الثبات","التواصل","الأمان العاطفي","التعبير عن الذات","التنظيم","التوازن","الثقة","توسيع الأفق","المسؤولية","الاستقلالية","التعاطف"][i]}.`,`القوة اللي بتميّز برج ${d.name} ممكن تفيدك بهالمرحلة: ${d.strength}`,`برج ${d.name} بيدعوك ما تحكم على الموقف من أول إحساس، وخد وقتك لتشوف الصورة كاملة.`];
- const areas=language==="de"
- ?["In Beziehungen ist eine klare Erwartung hilfreicher als stilles Hoffen. Sag, was dir wichtig ist, und höre ebenso aufmerksam zu.","Bei Aufgaben lohnt es sich, einen realistischen Ablauf festzulegen. Ein sauberer Abschluss bringt dir mehr als drei halb fertige Vorhaben.","Dein persönlicher Ausgleich verdient genauso viel Aufmerksamkeit wie deine Pflichten. Plane eine Pause bewusst ein."]
- :["بالعلاقات، التوقع الواضح أحسن من الانتظار بصمت. احكي شو مهم إلك واسمع الطرف التاني باهتمام.","بالمهام، ترتيب الخطوات بيساعدك أكتر من فتح كذا موضوع وتركهم بالنص. ركّز على إنجاز واضح.","راحتك الشخصية بتستاهل اهتمام متل مسؤولياتك. حط وقت للراحة ضمن نهارك."];
- const chosen=pick(uniqueIntro,seed);
- const extra=pick(areas,seed*3+5);
- const luck=Math.max(55,Math.min(96,s.luck+((seed%9)-4)));
- const title=language==="de"?`${p.de} · ${dateLabel}`:`${p.ar} · ${dateLabel}`;
- document.getElementById("forecastResult").innerHTML=`<h3>${s.symbol} ${signName(s)} – ${title}</h3><p>${chosen}</p><p>${d[["personality","love","work","family","growth","wellbeing"][forecastPeriod%6]]}</p><p>${periodText}</p><p>${extra}</p><div class="stat-row"><div class="stat">${t("lucky")}<strong>${luck}%</strong><div class="meter"><span style="width:${luck}%"></span></div></div><div class="stat">${t("luckyNumber")}<strong>${((s.number+seed%9-1)%9)+1}</strong></div></div><p class="small-note">${language==="de"?"Glückszahl und Prozentwert sind symbolische Tagesimpulse, keine statistische Wahrscheinlichkeit.":"رقم الحظ والنسبة رموز للتأمل بهاليوم، مش احتمال إحصائي لحدوث شي."}</p>`;
-}
-function selectForecast(i){forecastPeriod=i;document.querySelectorAll("#forecastTabs .tab").forEach((b,j)=>b.classList.toggle("active",j===i));refreshForecast()}
-document.getElementById("forecastSign").addEventListener("change",refreshForecast);
-
-/* Liebe und Kompatibilität */
-function showCompatibility(){
- const a=Number(document.getElementById("compatOne").value),b=Number(document.getElementById("compatTwo").value),s1=SIGNS[a],s2=SIGNS[b];
- const same=a===b,score=same?76:Math.max(58,Math.min(94,Math.round((s1.luck+s2.luck)/2+((a*3+b*5)%13)-6)));
- const de=same
- ?`Zwei Menschen mit demselben Zeichen können ähnliche Bedürfnisse und Reaktionsweisen teilen. Das schafft Verständnis, kann aber auch dazu führen, dass beide dieselbe Schwäche verstärken. Wichtig ist, Unterschiede innerhalb der Persönlichkeit wahrzunehmen und nicht automatisch Gleichheit vorauszusetzen.`
- :`Die Verbindung zwischen ${s1.de.name} und ${s2.de.name} bringt unterschiedliche Stärken zusammen. ${s1.de.name} bringt ${s1.de.strength.toLowerCase()}, während ${s2.de.name} durch ${s2.de.strength.toLowerCase()} ergänzt. Reibung kann entstehen, wenn beide unterschiedliche Tempi oder Erwartungen haben. Eine klare Absprache über Nähe, Freiraum und gemeinsame Entscheidungen macht die Verbindung belastbarer.`;
- const ar=same
- ?`لما يكون البرجين نفس البرج، ممكن يكون في فهم سريع لأن الاحتياجات وطريقة التصرّف متشابهة. بس كمان ممكن تتكرر نفس نقاط الضعف عند الطرفين. المهم تشوفوا الاختلافات الشخصية وما تفترضوا إنكم نسخة عن بعض.`
- :`العلاقة بين ${s1.ar.name} و${s2.ar.name} بتجمع صفات مختلفة. ${s1.ar.name} عنده ${s1.ar.strength}، و${s2.ar.name} بيضيف ${s2.ar.strength}. التحدّي ممكن يظهر إذا اختلفت سرعة كل طرف أو توقعاته. الحوار الواضح عن القرب والمساحة والقرارات المشتركة بيقوّي العلاقة.`;
- const out=document.getElementById("compatResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${s1.symbol} ${signName(s1)} + ${s2.symbol} ${signName(s2)}</h3><div class="stat">${language==="de"?"Symbolischer Harmonie-Impuls":"مؤشر الانسجام الرمزي"}<strong>${score}%</strong><div class="meter"><span style="width:${score}%"></span></div></div><p>${language==="de"?de:ar}</p><h3>${language==="de"?"Was euch helfen kann":"شو ممكن يساعدكم"}</h3><p>${language==="de"?"Sprecht Erwartungen früh aus, respektiert unterschiedliche Erholungsbedürfnisse und besprecht Konflikte konkret statt über Charaktereigenschaften zu urteilen.":"احكوا عن توقعاتكم من الأول، واحترموا اختلاف حاجات كل واحد للراحة، وناقشوا المشكلة نفسها بدل ما تحكموا على شخصية بعض."}</p>`;
-}
-function refreshLoveGuidance(){
- const text=language==="de"
- ?["Vertrauen entsteht durch wiederholte Verlässlichkeit, nicht durch Kontrolle.","Ein klares Nein kann eine Beziehung schützen, wenn es respektvoll ausgesprochen wird.","Zuneigung zeigt sich auf unterschiedliche Weise: durch Worte, Zeit, Unterstützung, Berührung oder Aufmerksamkeit.","Konflikte werden leichter, wenn beide über konkrete Situationen sprechen und nicht über den Wert der anderen Person."]
- :["الثقة بتنبنى من الالتزام المتكرر، مش من السيطرة والمراقبة.","كلمة لا الواضحة ممكن تحمي العلاقة إذا انحكت باحترام.","المحبة إلها طرق مختلفة: كلام ووقت ومساندة واهتمام وتعبير عن القرب.","الخلاف بيصير أسهل لما تحكوا عن الموقف نفسه، مش عن قيمة الشخص التاني."];
- document.getElementById("loveGuidance").innerHTML=text.map(x=>`<p>✧ ${x}</p>`).join("");
+function renderAnnual(){
+  const u=U(), D=T(), S=D.signs[sign], s=SIGNS[signIndex(sign)];
+  const title=u.annualTitle.replace("{s}",S.n);
+  $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
+  <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(S.dates)} · ${esc(u.elems[S.el])} · ${esc(u.mods[S.mod])}</div>
+  <p style="margin-top:14px">${esc(S.annual)}</p></div>`;
 }
 
-/* Beruf und Familie */
-function refreshCareer(){
- const i=Number(document.getElementById("careerSign").value||0),s=SIGNS[i],texts=CAREER_TEXT[language];
- const out=document.getElementById("careerResult");
- out.innerHTML=`<h3>${s.symbol} ${signName(s)} – ${UI[language].careerTabs[careerPeriod]}</h3><p>${s[language].work}</p><p>${texts[careerPeriod][i%3]}</p><p>${texts[careerPeriod][(i+1)%3]}</p><p>${careerPeriod===1?s[language].money:s[language].growth}</p>`;
-}
-function selectCareer(i){careerPeriod=i;document.querySelectorAll("#careerTabs .tab").forEach((b,j)=>b.classList.toggle("active",j===i));refreshCareer()}
-document.getElementById("careerSign").addEventListener("change",refreshCareer);
-function refreshFamily(){
- const i=Number(document.getElementById("familySign").value||0),s=SIGNS[i],texts=FAMILY_TEXT[language];
- document.getElementById("familyResult").innerHTML=`<h3>${s.symbol} ${signName(s)}</h3><h3>${t("familyArea")}</h3><p>${s[language].family}</p><h3>${language==="de"?"Freundschaft":"الصداقة"}</h3><p>${texts[1][i%3]}</p><h3>${language==="de"?"Alltag":"الحياة اليومية"}</h3><p>${texts[2][(i+1)%3]}</p><h3>${t("advice")}</h3><p>${language==="de"?"Achte darauf, Unterstützung anzubieten, ohne die Verantwortung für Entscheidungen anderer zu übernehmen.":"قدّم المساندة من دون ما تتحمّل مسؤولية قرارات غيرك."}</p>`;
-}
-document.getElementById("familySign").addEventListener("change",refreshFamily);
-
-/* Namensdeutung: lateinische Numerologie und arabische Abjad-Zahlen */
-function interpretName(){
- const raw=document.getElementById("nameInput").value.trim();if(!raw){alert(t("nameEmpty"));return}
- const mode=document.getElementById("nameLanguage").value;
- const isArabic=mode==="arabic"||(mode==="auto"&&/[\u0600-\u06FF]/.test(raw));
- const chars=[...raw].filter(c=>/[A-Za-z]/i.test(c)||/[ء-ي]/.test(c));
- let total=0,letterHtml="";
- chars.forEach(c=>{
-  const up=c.toUpperCase(),meaning=isArabic?(LETTER_AR[c]||"حرف بيرمز للتعبير والتميّز"):(LETTER_DE[up]||"Ausdruck und persönliche Entwicklung");
-  total+=isArabic?(ABJAD[c]||0):(LATIN_VALUES[up]||0);
-  letterHtml+=`<div class="planet"><b>${c}</b>${meaning}</div>`;
- });
- const reduced=reduceNumber(total);
- const summary=isArabic
- ?`الاسم "${raw}" فيه ${chars.length} حروف تم تحليلها. مجموع القيم الرمزية للحروف هو ${total}. بعد الاختزال بيطلع الرقم ${reduced}. هالقراءة بتعطي معنى رمزي للاسم، وما بتحدد الشخصية أو المستقبل بشكل علمي.`
- :`Der Name „${raw}“ enthält ${chars.length} ausgewertete Buchstaben. Die Summe der symbolischen Buchstabenwerte beträgt ${total}; reduziert ergibt sich die Zahl ${reduced}. Diese Deutung ist symbolisch und legt weder Persönlichkeit noch Zukunft wissenschaftlich fest.`;
- const out=document.getElementById("nameResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${t("nameMeaning")}: ${raw}</h3><p>${summary}</p><h3>${t("letterMeaning")}</h3><div class="planet-list">${letterHtml}</div><h3>${t("numberMeaning")} ${reduced}</h3><p>${NUMBER_MEANINGS[language][reduced]||NUMBER_MEANINGS[language][1]}</p>`;
-}
-function reduceNumber(n){if(n===0)return 0;while(n>9&&n!==11&&n!==22&&n!==33)n=[...String(n)].reduce((a,b)=>a+Number(b),0);return n}
-function buildLetterGuide(){
- const data=language==="de"?Object.entries(LETTER_DE).slice(0,12):Object.entries(LETTER_AR).slice(0,12);
- document.getElementById("letterGuide").innerHTML=`<div class="planet-list">${data.map(([k,v])=>`<div class="planet"><b>${k}</b>${v}</div>`).join("")}</div><p class="small-note">${language==="de"?"Die Buchstabenbeschreibungen sind symbolische Assoziationen. Namen können je nach Sprache und Herkunft unterschiedliche Bedeutungen haben.":"معاني الحروف هون رمزية. الاسم ممكن يكون إله أصل ومعنى مختلف حسب اللغة والثقافة."}</p>`;
+function renderMonthly(){
+  const u=U(), D=T(), S=D.signs[sign];
+  if(mSel===null) mSel=0;
+  const chips=u.months.map((m,i)=>`<button class="chip${i===mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
+  const _u=new Set(), si=signIndex(sign); let parts=[];
+  for(let i=0;i<12;i++){const p=uniqText("month",si,i,_u); if(i===mSel) parts=p;}
+  const title=u.monthTitle.replace("{s}",S.n).replace("{m}",u.months[mSel]);
+  $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
+  <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
 
-/* Zahlen */
-function calculateLifeNumber(){
- const val=document.getElementById("numberDate").value;if(!val){alert(t("notFound"));return}
- const sum=[...val.replaceAll("-","")].reduce((a,b)=>a+Number(b),0),n=reduceNumber(sum);
- const out=document.getElementById("numberResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${t("lifeNumber")}: ${n}</h3><p>${NUMBER_MEANINGS[language][n]||NUMBER_MEANINGS[language][reduceNumber(n)]}</p><p>${language==="de"?"Ausgangssumme":"المجموع الأولي"}: ${sum}</p>`;
-}
-function explainNumber(){
- const val=Number(document.getElementById("customNumber").value);if(!Number.isFinite(val)||val<0){alert(t("notFound"));return}
- const n=reduceNumber(val),out=document.getElementById("customNumberResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${t("numberMeaning")}: ${val}</h3><p>${NUMBER_MEANINGS[language][n]||NUMBER_MEANINGS[language][1]}</p><p>${language==="de"?"Reduzierte Symbolzahl":"الرقم الرمزي بعد الاختزال"}: ${n}</p>`;
-}
-
-/* Geburtshoroskop: keine falschen Positionsangaben */
-function createChartView(){
- const date=document.getElementById("chartDate").value,time=document.getElementById("chartTime").value,city=document.getElementById("chartCity").value.trim(),country=document.getElementById("chartCountry").value.trim();
- if(!date||!time||!city||!country){alert(t("notFound"));return}
- const out=document.getElementById("chartResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${t("chartSaved")}</h3><p>${language==="de"?"Geburtsdatum":"تاريخ الميلاد"}: ${date}</p><p>${language==="de"?"Lokale Geburtszeit":"وقت الولادة المحلي"}: ${time}</p><p>${language==="de"?"Geburtsort":"مكان الولادة"}: ${city}, ${country}</p><h3>${language==="de"?"Was für eine vollständige Berechnung noch nötig ist":"شو المطلوب للحساب الفلكي الكامل"}</h3><p>${language==="de"?"Für tatsächliche Positionen von Sonne, Mond und Planeten sowie Aszendent, Deszendent, Häusern und Aspekten braucht das System eine Ephemeriden-Bibliothek, die genaue Zeitzone des Geburtsorts, geografische Koordinaten und ein festgelegtes Häusersystem. Diese Website stellt die Daten dar, behauptet aber nicht, eine solche Berechnung bereits durchgeführt zu haben.":"حتى نحدد المواقع الحقيقية للشمس والقمر والكواكب والطالع والهابط والبيوت والزوايا، النظام بحاجة لجداول فلكية دقيقة والمنطقة الزمنية الصحيحة وإحداثيات مكان الولادة ونظام بيوت محدد. هالصفحة بتعرض بياناتك وبتشرح الرموز، وما بتدّعي إنها حسبت المواقع فعلياً."}</p>`;
-}
-function buildPlanetGuide(){
- document.getElementById("planetGuide").innerHTML=UI[language].planets.map((p,i)=>`<div class="planet"><b>${p}</b>${UI[language].planetMeanings[i]}</div>`).join("");
-}
-function buildHouseGuide(){
- document.getElementById("houseGuide").innerHTML=UI[language].houses.map((p,i)=>`<div class="panel"><h3>${language==="de"?"Haus":"البيت"} ${i+1}</h3><p>${p}</p></div>`).join("");
+function renderWeekly(){
+  const u=U(), D=T(), S=D.signs[sign];
+  const wk=isoWeek(new Date());
+  const _u=new Set(), si=signIndex(sign);
+  const c1=uniqText("week",si,wk,_u), c2=uniqText("week",si,wk+1,_u);
+  const t1=u.weekTitle.replace("{s}",S.n);
+  const t2=u.nextWeek.replace("{s}",S.n);
+  $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
+  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p></div>
+  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>
+  <div class="meta">${esc(u.weekNote)}</div></div>`;
 }
 
-/* Chinesisches Tierkreiszeichen: Jahreszuordnung ist näherungsweise */
-const CHINESE=[
-{de:"Ratte",ar:"الفأر",descDe:"Die Ratte steht symbolisch für Einfallsreichtum, Anpassungsfähigkeit und strategisches Denken.",descAr:"الفأر بيرمز للذكاء وسرعة التكيّف والتفكير العملي."},
-{de:"Büffel",ar:"الثور",descDe:"Der Büffel symbolisiert Geduld, Ausdauer und die Fähigkeit, Schritt für Schritt etwas aufzubauen.",descAr:"الثور بيرمز للصبر والتحمّل والقدرة على البناء خطوة خطوة."},
-{de:"Tiger",ar:"النمر",descDe:"Der Tiger steht für Mut, Unabhängigkeit und den Wunsch, eigene Wege zu gehen.",descAr:"النمر بيرمز للشجاعة والاستقلالية والرغبة باختيار طريق خاص."},
-{de:"Hase",ar:"الأرنب",descDe:"Der Hase wird mit Feingefühl, Diplomatie und dem Bedürfnis nach friedlichen Lösungen verbunden.",descAr:"الأرنب بيرتبط بالحساسية واللباقة والبحث عن حلول هادية."},
-{de:"Drache",ar:"التنين",descDe:"Der Drache symbolisiert Vision, Kraft und den Mut, gross zu denken.",descAr:"التنين بيرمز للرؤية والطاقة والجرأة بالتفكير الكبير."},
-{de:"Schlange",ar:"الأفعى",descDe:"Die Schlange steht für Beobachtung, Strategie und eine ruhige Form von Entschlossenheit.",descAr:"الأفعى بترمز للملاحظة والتخطيط والإصرار الهادئ."},
-{de:"Pferd",ar:"الحصان",descDe:"Das Pferd symbolisiert Bewegungsfreude, Freiheit und Tatkraft.",descAr:"الحصان بيرمز لحب الحركة والحرية والمبادرة."},
-{de:"Ziege",ar:"العنزة",descDe:"Die Ziege wird mit Kreativität, Mitgefühl und Sinn für Gemeinschaft verbunden.",descAr:"العنزة بترتبط بالإبداع والتعاطف وحب الجماعة."},
-{de:"Affe",ar:"القرد",descDe:"Der Affe steht für Neugier, Einfallsreichtum und spielerische Intelligenz.",descAr:"القرد بيرمز للفضول والابتكار والذكاء المرح."},
-{de:"Hahn",ar:"الديك",descDe:"Der Hahn symbolisiert Genauigkeit, Selbstvertrauen und klare Kommunikation.",descAr:"الديك بيرمز للدقة والثقة بالنفس والتواصل الواضح."},
-{de:"Hund",ar:"الكلب",descDe:"Der Hund steht für Loyalität, Gerechtigkeitssinn und Verlässlichkeit.",descAr:"الكلب بيرمز للوفا والإحساس بالعدل والاعتمادية."},
-{de:"Schwein",ar:"الخنزير",descDe:"Das Schwein wird mit Grosszügigkeit, Lebensfreude und Herzlichkeit verbunden.",descAr:"الخنزير بيرتبط بالكرم وحب الحياة والطيبة."}
-];
-function calculateChinese(){
- const val=document.getElementById("chineseDate").value;if(!val){alert(t("notFound"));return}
- const year=Number(val.slice(0,4)),animal=CHINESE[((year-2020)%12+12)%12],out=document.getElementById("chineseResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${language==="de"?animal.de:animal.ar}</h3><p>${language==="de"?animal.descDe:animal.descAr}</p><p class="small-note">${language==="de"?"Hinweis: Das chinesische Tierkreisjahr beginnt nicht am 1. Januar. Bei Geburt im Januar oder Februar muss das genaue Datum des chinesischen Neujahrs im Geburtsjahr geprüft werden.":"ملاحظة: السنة الصينية ما بتبلّش بأول كانون التاني. إذا الولادة بشهر كانون التاني أو شباط لازم نراجع تاريخ رأس السنة الصينية بهديك السنة."}</p>`;
+function renderDaily(){
+  const u=U(), D=T(), S=D.signs[sign];
+  const chips=u.months.map((m,i)=>`<button class="chip${i===mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
+  const dmax=new Date(2027,mSel+1,0).getDate();
+  if(dSel>dmax) dSel=dmax;
+  const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===dSel?" on":""}" data-day="${i+1}">${i+1}</button>`).join("");
+  const _u=new Set(), si=signIndex(sign); let parts=[];
+  for(let m=0;m<=mSel;m++){const dm=new Date(2027,m+1,0).getDate();
+    for(let d=1;d<=dm;d++){ if(m<mSel||d<=dSel){ const p=uniqText("day",si,m*32+d,_u); if(m===mSel&&d===dSel) parts=p; } }}
+  const title=u.dayTitle.replace("{s}",S.n)+" · "+dSel+" "+u.months[mSel];
+  $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>
+  <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
+  <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
 }
 
-/* Jahresimpulse 2026–2040 */
-function showFuture(){
- const i=Number(document.getElementById("futureSign").value),year=Number(document.getElementById("futureYear").value),s=SIGNS[i],d=s[language];
- const themesDe=["Neuordnung","Vertiefung","Mut zur Veränderung","Beziehungsbalance","berufliche Ausrichtung","innere Stabilität","Lernen und Austausch","kreativer Ausdruck","Loslassen","neue Verantwortung","Gemeinschaft","persönliche Freiheit","Geduld","Selbstvertrauen","langfristige Ernte"];
- const themesAr=["إعادة ترتيب الأولويات","التعمّق","الشجاعة بالتغيير","توازن العلاقات","الاتجاه المهني","الاستقرار الداخلي","التعلّم والتواصل","التعبير الإبداعي","التخلّي","مسؤولية جديدة","العلاقات الاجتماعية","الحرية الشخصية","الصبر","الثقة بالنفس","نتائج الجهود الطويلة"];
- const idx=(year-2026+i*3)%15,theme=language==="de"?themesDe[idx]:themesAr[idx];
- const textDe=`Für ${d.name} steht ${theme} im Mittelpunkt des Jahres ${year}. Deine typische Stärke – ${d.strength.toLowerCase()} – kann dir helfen, eine klare Richtung zu wählen. Im persönlichen Bereich lohnt es sich, ${d.growth.toLowerCase()} Im Beruf ist es sinnvoll, ein längerfristiges Ziel in einzelne Etappen zu teilen und die Ergebnisse regelmässig zu überprüfen. In Beziehungen zählen ehrliche Erwartungen und genügend Raum für unterschiedliche Bedürfnisse. Finanziell ist Übersicht wichtiger als ein schneller Entschluss. Frage dich zum Jahresende, welche Gewohnheit dich wirklich weitergebracht hat und welche du nicht mehr mitnehmen möchtest.`;
- const textAr=`بالنسبة لبرج ${d.name}، موضوع سنة ${year} هو ${theme}. قوتك الأساسية – ${d.strength} – ممكن تساعدك تختار اتجاه أوضح. على المستوى الشخصي، مهم تشتغل على هالنقطة: ${d.growth} بالشغل، قسّم الهدف الطويل لمراحل صغيرة وراجع النتيجة من وقت للتاني. بالعلاقات، الوضوح واحترام اختلاف الاحتياجات أساسيين. بالمال، التنظيم أهم من القرار السريع. بنهاية السنة اسأل حالك أي عادة ساعدتك تتقدم وأي عادة صار لازم تتركها.`;
- const out=document.getElementById("futureResult");out.classList.remove("hidden");
- out.innerHTML=`<h3>${s.symbol} ${signName(s)} · ${year}</h3><div class="stat">${language==="de"?"Jahresthema":"موضوع السنة"}<strong>${theme}</strong></div><p>${language==="de"?textDe:textAr}</p><p>${language==="de"?"Jahresimpuls: Wähle ein Ziel, das du selbst beeinflussen kannst. Teile es in vier überprüfbare Etappen und passe deinen Weg an, wenn sich deine Lebensumstände verändern.":"رسالة السنة: اختار هدف فيك تأثر عليه بإيدك. قسّمه لأربع مراحل واضحة وعدّل خطتك إذا تغيّرت ظروف حياتك."}</p><p class="small-note">${language==="de"?"Symbolische Jahresreflexion; keine individuell berechnete Transitprognose.":"قراءة رمزية للتأمل، مش توقع مبني على حساب عبور الكواكب الشخصي."}</p>`;
+function renderChart(reset){
+  const u=U(), D=T(), C=CHART[lang];
+  const opts=(u.months||[]).map((m,i)=>`<option value="${i+1}">${esc(m)}</option>`).join("");
+  let out=`<div class="card"><span class="tag">${esc(u.tabs.chart)}</span><h2>${esc(u.chartTitle)}</h2><p>${esc(u.chartIntro)}</p>
+  <div class="form2">
+   <input id="cName" placeholder="${esc(u.chartName)}">
+   <select id="cDay"><option value="">${esc(u.day)}</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}</select>
+   <select id="cMonth"><option value="">${esc(u.month)}</option>${opts}</select>
+   <input id="cYear" type="number" min="1930" max="2026" placeholder="${esc(u.year)}">
+   <input id="cTime" type="time" aria-label="${esc(u.chartTime)}">
+   <input id="cPlace" placeholder="${esc(u.chartPlace)}">
+  </div>
+  <button class="bbtn" id="cGo" style="width:100%">${esc(u.chartBtn)}</button>
+  <div id="cOut"></div></div>`;
+  out+=`<div class="card"><h3 style="margin-top:0">${esc(u.symTitle)}</h3><p class="meta">${esc(u.symNote)}</p>
+  <div class="strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">${SIGNS.map(s=>`<div class="chip" style="text-align:center"><div style="font-size:17px;color:var(--gold)">${s.sym}</div><div style="margin-top:2px">${esc(D.signs[s.id].n)}</div><div style="font-size:9.5px;color:var(--mut)">${esc(D.signs[s.id].dates)}</div></div>`).join("")}</div></div>`;
+  $("#chartBox").innerHTML=out;
+  $("#cGo").addEventListener("click",()=>{
+    const d=+$("#cDay").value, m=+$("#cMonth").value;
+    if(!d||!m){ $("#cOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(u.chartNeed)}</div>`; return; }
+    const id=signFromDate(m,d), S=D.signs[id], sm=SIGNS[signIndex(id)];
+    const name=($("#cName").value||"").trim();
+    
+    $("#cOut").innerHTML=`<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
+      <h3 style="margin-top:0">${esc(u.chartSun)}: ${esc(S.n)} ${sm.sym}</h3>
+      <p>${esc(C.sign[id])}</p>
+      <div class="bars">
+        <div class="bar"><span>${esc(u.chartElem)}: <b style="color:var(--gold)">${esc(u.elems[S.el])}</b></span><i><b style="width:${S.el==="fire"?"88%":S.el==="water"?"76%":S.el==="air"?"70%":"64%"}"></b></i></div>
+        <div class="bar"><span>${esc(u.chartMod)}: <b style="color:var(--gold)">${esc(u.mods[S.mod])}</b></span><i><b style="width:${S.mod==="cardinal"?"82%":S.mod==="fixed"?"74%":"68%"}"></b></i></div>
+      </div>
+      <h3>${esc(u.chartRead)}${name?" — "+esc(name):""}</h3>
+      <p>${esc(C.el[S.el])}</p><p>${esc(C.mod[S.mod])}</p>
+      <h3>${esc(u.chartAdvice)}</h3><p>${esc(adviceOf(S))}</p>
+      <div class="note" style="margin-top:14px">${esc(u.chartHonest)}</div></div>`;
+  });
+  if(reset!==false) $("#cOut").innerHTML="";
 }
 
-/* Laufender Alterszähler */
-let ageTimer=null;
-function startAgeCounter(){
- const date=document.getElementById("ageDate").value,time=document.getElementById("ageTime").value||"00:00";
- if(!date){alert(t("notFound"));return}
- const start=new Date(`${date}T${time}:00`);if(Number.isNaN(start.getTime())||start>Date.now()){alert(t("notFound"));return}
- if(ageTimer)clearInterval(ageTimer);
- const out=document.getElementById("ageResult");out.classList.remove("hidden");
- function update(){
-  const now=new Date(),ms=now-start,totalSeconds=Math.floor(ms/1000);
-  let years=now.getFullYear()-start.getFullYear();
-  let anniversary=new Date(start);anniversary.setFullYear(start.getFullYear()+years);
-  if(anniversary>now)years--;
-  let cursor=new Date(start);cursor.setFullYear(start.getFullYear()+years);
-  let months=(now.getFullYear()-cursor.getFullYear())*12+now.getMonth()-cursor.getMonth();
-  let monthCursor=new Date(cursor);monthCursor.setMonth(cursor.getMonth()+months);
-  if(monthCursor>now)months--;
-  cursor.setMonth(cursor.getMonth()+months);
-  const days=Math.floor((now-cursor)/86400000);
-  const elapsedMonths=(now.getFullYear()-start.getFullYear())*12+now.getMonth()-start.getMonth();
-  const elapsedMinutes=Math.floor(ms/60000),elapsedSecs=totalSeconds;
-  const n=language==="de"?new Intl.NumberFormat("de-DE"):new Intl.NumberFormat("ar");
-  out.innerHTML=`<div class="grid"><div class="stat">${t("ageYears")}<strong>${n.format(years)}</strong></div><div class="stat">${t("ageMonths")}<strong>${n.format(months)}</strong></div><div class="stat">${t("ageDays")}<strong>${n.format(days)}</strong></div><div class="stat">${t("ageHours")}<strong>${n.format(Math.floor(totalSeconds/3600)%24)}</strong></div><div class="stat">${t("ageMinutes")}<strong>${n.format(Math.floor(totalSeconds/60)%60)}</strong></div><div class="stat">${t("ageSeconds")}<strong>${n.format(totalSeconds%60)}</strong></div></div><p>${t("elapsedMonths")}: <b>${n.format(elapsedMonths)}</b></p><p>${t("elapsedMinutes")}: <b>${n.format(elapsedMinutes)}</b></p><p>${t("elapsedSeconds")}: <b>${n.format(elapsedSecs)}</b></p>`;
- }
- update();ageTimer=setInterval(update,1000);
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/86400000+1)/7)}
+
+function renderAll(){
+  renderChrome();
+  renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderChart();
+  document.body.className="t-"+tab;
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="sec-"+tab));
+  document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
 }
 
-/* Initialisierung */
-function init(){
- setLanguage("de");
- document.getElementById("forecastSign").value="0";
- document.getElementById("careerSign").value="0";
- document.getElementById("familySign").value="0";
- document.getElementById("compatOne").value="0";
- document.getElementById("compatTwo").value="1";
- document.getElementById("futureSign").value="0";
- refreshForecast();refreshCareer();refreshFamily();
-}
-init();
+document.addEventListener("click",e=>{
+  const lb=e.target.closest(".lb"); if(lb){lang=lb.dataset.lang; renderAll(); return;}
+  const sg=e.target.closest("[data-sign]"); if(sg){e.preventDefault(); sign=sg.dataset.sign; renderAll(); window.scrollTo({top:document.querySelector(".tabs").offsetTop-70,behavior:"smooth"}); return;}
+  const tb=e.target.closest(".tb"); if(tb){tab=tb.dataset.tab; renderAll(); return;}
+  const mb=e.target.closest("[data-month]"); if(mb){mSel=+mb.dataset.month; renderAll(); return;}
+  const db=e.target.closest("[data-day]"); if(db){dSel=+db.dataset.day; renderAll(); return;}
+});
+$("#dGo").addEventListener("click",()=>{
+  const d=+$("#dDay").value, m=+$("#dMonth").value, u=U();
+  if(!d||!m){ $("#dRes").innerHTML=esc(u.pickErr); return; }
+  const id=signFromDate(m,d); sign=id;
+  $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(T().signs[id].n)+" "+SIGNS[signIndex(id)].sym+"</b>";
+  renderAll();
+});
+window.addEventListener("DOMContentLoaded",()=>{mSel=0;dSel=1;renderAll();});
+renderAll();
+
 </script>
 </body>
 </html>
