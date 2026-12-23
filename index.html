@@ -172,6 +172,15 @@ body[dir="ltr"] .tile h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 
 /* deep reading blocks */
 .deep{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.acc{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.acc>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-family:'Amiri',Georgia,serif}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .accn{color:var(--gold);font-size:17px}
+.acc>summary .accd{color:var(--mut);font-size:11.5px;font-family:'Inter',system-ui,sans-serif}
+.acc[open]>summary{margin-bottom:4px}
+.mrow{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(215,183,124,.16);font-size:13.5px;line-height:1.85}
+.mrow b{color:var(--gold);font-weight:700;min-width:74px;flex:0 0 auto}
+.mrow span{color:var(--cream)}
 .deep .dhead{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
 .deep .dnote{font-size:11.5px;color:var(--mut);line-height:1.9;margin:0 0 14px}
 .dsec{margin:0 0 16px;padding:0 0 14px;border-bottom:1px dashed rgba(215,183,124,.16)}
@@ -281,6 +290,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <section class="sec" id="sec-daily"><div id="dailyBox"></div></section>
 <section class="sec" id="sec-chart"><div id="chartBox"></div></section>
 <section class="sec" id="sec-long"><div id="longBox"></div></section>
+<section class="sec" id="sec-all2027"><div id="all2027Box"></div></section>
 <section class="sec" id="sec-dreams"><div id="dreamsBox"></div></section>
 <section class="sec" id="sec-nums"><div id="numsBox"></div></section>
 <section class="sec" id="sec-names"><div id="namesBox"></div></section>
@@ -1926,11 +1936,14 @@ ar:{
 langNames:{ar:"العربية",en:"English",de:"Deutsch"},
 langLine:"الصفحة بثلاث لغات — العربية · Deutsch · English. بدّل اللغة من فوق بأي وقت.",
 navForecast:"التوقعات",navMore:"أقسام تانية",
-tabs2:{long:"٢٠٢٦ – ٢٠٤٠",dreams:"تفسير الأحلام",nums:"علم الأرقام",names:"معاني الأسماء",facts:"رموز وعناصر"},
+tabs2:{all2027:"٢٠٢٧ لكل الأبراج",long:"٢٠٢٦ – ٢٠٤٠",dreams:"تفسير الأحلام",nums:"علم الأرقام",names:"معاني الأسماء",facts:"رموز وعناصر"},
 longTitle:"توقعات {s} من ٢٠٢٦ لحد ٢٠٤٠",
 longSub:"كل سنة إلها طبعها. اختار السنة وشوف شو بيخص برجك فيها، من غير تعقيد ومن غير وعود.",
 longPick:"اختار السنة",
 longNote:"التوقعات طويلة المدى قراءة عامة للتأمل، وما بتغني عن قرارك الشخصي.",
+allTitle:"توقعات ٢٠٢٧ لكل الأبراج بالتفصيل",
+allSub:"الاثناشر برج بسنة ٢٠٢٧، كل برج لحالو: نص السنة، وقراءة السماء لبرجو، وشهر بشهر، وتفصيل بالحب والشغل والبيت والصحة. افتح برجك وشوف.",
+allNote:"هي توقعات شخصية الياس سبيريت، قراءة للتأمل وما بتغني عن قرارك الشخصي.",
 dreamsTitle:"تفسير الأحلام",
 dreamsSub:"ثلاثين رمز منتشر بالأحلام، وكل واحد إلو معنى قريب من الحياة اليومية. دوّر على الرمز يلي شفتو.",
 dreamsSearch:"دوّر على رمز…",
@@ -1963,11 +1976,14 @@ en:{
 langNames:{ar:"العربية",en:"English",de:"Deutsch"},
 langLine:"This page is in three languages — العربية · Deutsch · English. Switch any time from the top.",
 navForecast:"Forecasts",navMore:"More sections",
-tabs2:{long:"2026 – 2040",dreams:"Dream meanings",nums:"Numerology",names:"Name meanings",facts:"Symbols & elements"},
+tabs2:{all2027:"2027 all signs",long:"2026 – 2040",dreams:"Dream meanings",nums:"Numerology",names:"Name meanings",facts:"Symbols & elements"},
 longTitle:"{s} from 2026 to 2040",
 longSub:"Every year has its own character. Pick a year and see what it brings your sign, without complications or promises.",
 longPick:"Choose a year",
 longNote:"Long-range reading is a general reflection and does not replace your own decision.",
+allTitle:"2027 forecasts for every sign in detail",
+allSub:"All twelve signs for 2027, each on its own: the year, the sky reading for your sign, month by month, and detail on love, work, home and health. Open your sign.",
+allNote:"These are the personal forecasts of Elias Spirit, a reading for reflection that does not replace your own decision.",
 dreamsTitle:"Dream meanings",
 dreamsSub:"Thirty common dream symbols, each with a meaning close to daily life. Look up the one you saw.",
 dreamsSearch:"Search a symbol…",
@@ -2000,11 +2016,14 @@ de:{
 langNames:{ar:"العربية",en:"English",de:"Deutsch"},
 langLine:"Diese Seite gibt es in drei Sprachen — العربية · Deutsch · English. Wechsle jederzeit oben.",
 navForecast:"Prognosen",navMore:"Weitere Bereiche",
-tabs2:{long:"2026 – 2040",dreams:"Traumdeutung",nums:"Numerologie",names:"Namensbedeutung",facts:"Symbole & Elemente"},
+tabs2:{all2027:"2027 alle Zeichen",long:"2026 – 2040",dreams:"Traumdeutung",nums:"Numerologie",names:"Namensbedeutung",facts:"Symbole & Elemente"},
 longTitle:"{s} von 2026 bis 2040",
 longSub:"Jedes Jahr hat seinen eigenen Charakter. Wähle ein Jahr und sieh, was es deinem Zeichen bringt, ohne Kompliziertes und ohne Versprechen.",
 longPick:"Jahr wählen",
 longNote:"Die Langzeitdeutung ist eine allgemeine Reflexion und ersetzt deine eigene Entscheidung nicht.",
+allTitle:"Prognosen 2027 für alle Sternzeichen im Detail",
+allSub:"Alle zwölf Zeichen für 2027, jedes für sich: das Jahr, die Himmelslesung für dein Zeichen, Monat für Monat und Details zu Liebe, Beruf, Zuhause und Gesundheit. Öffne dein Zeichen.",
+allNote:"Dies sind die persönlichen Prognosen von Elias Spirit, eine Lesung zum Nachdenken, die deine eigene Entscheidung nicht ersetzt.",
 dreamsTitle:"Traumdeutung",
 dreamsSub:"Dreißig bekannte Traumsymbole, jedes mit einer Bedeutung nahe am Alltag. Suche das Symbol, das du gesehen hast.",
 dreamsSearch:"Symbol suchen…",
@@ -3056,7 +3075,7 @@ const SIGNS=[
 ];
 const DATA={ar:window.AR,en:window.EN,de:window.DE};
 const ELC={fire:"#C8794E",earth:"#8FA36A",air:"#7E9AC8",water:"#5E93B0"};
-const ROUTES=["annual","monthly","weekly","daily","luck","long","chart","dreams","nums","names","facts","compat","person"];
+const ROUTES=["annual","monthly","weekly","daily","luck","all2027","long","chart","dreams","nums","names","facts","compat","person"];
 
 /* extra chart copy */
 const CHART={
@@ -3184,7 +3203,7 @@ function calHTML(kind,si,idx){
     rows+=`<div class="calrow"><div class="clbl">${esc(Lb.bestMonths)}</div><div class="calchips">${bm.map(m=>`<div class="cc hi">${esc(u.months[m])}</div>`).join("")}</div></div>`;
     if(wm.length) rows+=`<div class="calrow"><div class="clbl">${esc(Lb.worstMonths)}</div><div class="calchips">${wm.map(m=>`<div class="cc lo">${esc(u.months[m])}</div>`).join("")}</div></div>`;
   }else if(kind==="monthly"){
-    const dm=new Date(2027,idx+1,0).getDate();
+    const dm=new Date(S.mYear,S.mSel+1,0).getDate();
     const bd=ipick(dm,seed+"-bd",1)[0]+1;
     let wd=ipick(dm,seed+"-wd",1)[0]+1; if(wd===bd) wd=wd%dm+1;
     const bw=ipick(4,seed+"-bw",1)[0], wwv=ipick(4,seed+"-ww",1)[0]===bw?(bw+1)%4:ipick(4,seed+"-ww",1)[0];
@@ -3214,8 +3233,8 @@ function hoursHTML(si,idx){
   <div class="hrlist">${rows}</div>
   <div class="meta" style="margin-top:11px;line-height:1.9">${esc(Lb.hoursNote)}</div></div>`;
 }
-function deepHTML(kind,si,idx){
-  const d=DP(), Lb=d.lbl, life=(d.life&&d.life[S.sign])||{};
+function deepHTML(kind,si,idx,signArg){
+  const d=DP(), Lb=d.lbl, life=(d.life&&d.life[signArg||S.sign])||{};
   const seed=kind+"-"+si+"-"+idx;
   const P=(k,n)=>dpick(d[k]||[],seed+"-"+k,n);
   let themes=[];
@@ -3388,7 +3407,7 @@ function renderChrome(){
   if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
   if(S.detected){ $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(D.signs[S.detected].n)+" "+SIGNS[signIndex(S.detected)].sym+"</b>"; }
   const t1=[["annual",u.tabs.annual.replace("{y}",yrNum(S.aYear))],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["luck",cui.luck]];
-  const t2=[["long",x.tabs2.long],["chart",u.tabs.chart],["dreams",x.tabs2.dreams],["nums",x.tabs2.nums],["names",x.tabs2.names],["facts",x.tabs2.facts]];
+  const t2=[["all2027",x.tabs2.all2027],["long",x.tabs2.long],["chart",u.tabs.chart],["dreams",x.tabs2.dreams],["nums",x.tabs2.nums],["names",x.tabs2.names],["facts",x.tabs2.facts]];
   $("#navLbl1").textContent=x.navForecast; $("#navLbl2").textContent=x.navMore;
   $("#tabs1").innerHTML=t1.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#tabs2").innerHTML=t2.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
@@ -3410,7 +3429,7 @@ function renderAnnual(){
   const title=u.annualTitle.replace("{s}",SS.n).replace("{y}",yrNum(S.aYear));
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
-  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${skyReading("annual",new Date(S.aYear,6,1,12))}${deepHTML("annual",si,skyKeyAt(new Date(S.aYear,6,1,12))*4096+(S.aYear-YMIN))}${yearBar("ayear",S.aYear)}</div>`;
+  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${skyReading("annual",new Date(S.aYear,6,1,12))}${deepHTML("annual",si,skyKeyAt(new Date(S.aYear,6,1,12))*4096+(S.aYear-YMIN))}${yearBar("ayear",S.aYear)}<div class="backrow" style="margin-top:14px"><button class="chip" data-tab="all2027">${esc(X().tabs2.all2027)}</button></div></div>`;
 }
 function yrNum(y){return S.lang==="ar"?String(y).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(y)}
 function renderMonthly(){
@@ -3461,6 +3480,28 @@ function renderDaily(){
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${skyReading("daily",new Date(new Date().getFullYear(),S.dMon,S.dDay,12))}${deepHTML("daily",si,skyDayKey(new Date().getFullYear(),S.dMon+1,S.dDay)*4096+S.dMon*32+S.dDay)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
   <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
+}
+
+/* ---------- every sign for 2027 ---------- */
+function renderAll2027(){
+  const u=U(),D=T(),x=X(),Y=2027,t=SKYT[S.lang]||SKYT.ar;
+  const dt=new Date(Y,6,1,12), k=skyKeyAt(dt)*4096+(Y-YMIN), yb=signYearBuckets(Y);
+  const rows=SIGNS.map((sg,si)=>{
+    const SS=D.signs[sg.id];
+    const body=((SS.annual||"")+(SS.annual2?" "+SS.annual2:"")).trim();
+    const mb=signMonthBuckets(sg.id,Y);
+    const months=u.months.map((mn,mi)=>{
+      return `<div class="mrow"><b>${esc(mn)}</b><span>${esc(skySignBrief(sg.id,new Date(Y,mi,15,12),mb[mi]))}</span></div>`;
+    }).join("");
+    return `<details class="acc"><summary><span class="accn">${sg.sym} ${esc(SS.n)}</span><span class="accd">${esc(SS.dates)}</span></summary>
+<div class="meta">${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
+<p style="margin-top:10px">${esc(body)}</p>${skySignReading(sg.id,dt,yb[si])}
+<h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${esc(t.months)}</h4>${months}
+${deepHTML("annual",si,k,sg.id)}</details>`;
+  }).join("");
+  $("#all2027Box").innerHTML=`<div class="card"><span class="tag">${esc(x.tabs2.all2027)}</span><h2>${esc(x.allTitle)}</h2>
+<p class="meta">${esc(x.allSub)}</p>${rows}
+<div class="note" style="margin-top:16px">${esc(x.allNote)}</div></div>`;
 }
 
 /* ---------- long range ---------- */
@@ -3628,7 +3669,8 @@ function sunLonReal(y,m,d){
 
 /* ===== قراءة السماء لكل فترة: نصوص مبنية على القيم الفلكية المحسوبة ===== */
 const SKYT={
-ar:{label:"قراءة السماء لهالفترة",
+ar:{label:"قراءة السماء لهالفترة",signLabel:"قراءة السماء لبرجك",months:"شهر بشهر",
+ 
  el:["الطاقة عالية والناس عم تتحرك بسرعة، فاستغل الحماس أول ما بيجي.",
      "الحماس عالي والحركة سريعة، فركّز طاقتك على شي واحد بدل ما توزّعها.",
      "الأرضية ثابتة، والأمور العملية بتنجح أكتر من الكلام، فرتّب أولوياتك.",
@@ -3646,7 +3688,8 @@ ar:{label:"قراءة السماء لهالفترة",
  grow:["الطاقة عم تكبر، وهاد وقت بدايات ونمو.",
        "الطاقة عم تنقص، وهاد وقت تنقية وتخليص أكتر من بدايات."],
  retro:["وفي أمور راجعة أو معلّقة، فما تجبر شي يقفل بسرعة، راجع قبل ما تكمل."]},
-en:{label:"Sky reading for this period",
+en:{label:"Sky reading for this period",signLabel:"Sky reading for your sign",months:"Month by month",
+ 
  el:["Energy is high and people are moving fast, so use the momentum the moment it comes.",
      "Drive is high and movement is fast, so aim your energy at one thing instead of spreading it.",
      "The ground is steady, and practical steps work better than talk, so put your priorities in order.",
@@ -3664,7 +3707,7 @@ en:{label:"Sky reading for this period",
  grow:["Energy is building, and this is a time for beginnings and growth.",
        "Energy is winding down, and this is a time for clearing rather than starting."],
  retro:["Some matters are circling back or on hold, so do not force a quick close; review before you continue."]},
-de:{label:"Himmelslesung für diesen Zeitraum",
+de:{label:"Himmelslesung für diesen Zeitraum",signLabel:"Himmelslesung für dein Zeichen",months:"Monat für Monat",
  el:["Die Energie ist hoch und die Menschen bewegen sich schnell, also nutze den Schwung, sobald er kommt.",
      "Der Antrieb ist hoch und die Bewegung schnell, also richte deine Energie auf eine Sache statt sie zu verteilen.",
      "Der Boden ist stabil, und praktische Schritte wirken besser als Worte, also ordne deine Prioritäten.",
@@ -3683,6 +3726,54 @@ de:{label:"Himmelslesung für diesen Zeitraum",
        "Die Energie nimmt ab, und das ist eher eine Zeit des Aufräumens als des Beginnens."],
  retro:["Manches kommt zurück oder liegt auf Eis, also erzwinge keinen schnellen Abschluss; prüfe, bevor du weitermachst."]}
 };
+function angleDiff(a,b){let d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d}
+function signHarm(signId,dt){
+  const c=skyChart(dt); if(!c) return null;
+  const center=signIndex(signId)*30+15; let score=0,band=0;
+  const add=function(lon){
+    if(lon==null||isNaN(lon)) return;
+    const d=angleDiff(lon,center);
+    if(d<=6){score+=2;band++;}
+    else if(Math.abs(d-60)<=3) score+=1;
+    else if(Math.abs(d-120)<=4) score+=2;
+    else if(Math.abs(d-90)<=4) score-=2;
+    else if(d>=175) score-=1;
+  };
+  add(c.lon.sun); add(c.lon.moon);
+  for(let i=0;i<SKY_LIST.length;i++) add(c.lon[SKY_LIST[i][0]]);
+  return {score:score,band:band,key:c.key,retroN:c.retroN,waxing:c.waxing};
+}
+function signScoreAt(signId,Y,m){const o=signHarm(signId,new Date(Y,m,15,12));return o?o.score:0}
+function rankBuckets(arr){
+  const order=arr.map(function(v,i){return i}).sort(function(a,b){return arr[b]-arr[a]||a-b});
+  const out=new Array(arr.length); const hi=Math.min(4,arr.length), lo=Math.max(arr.length-4,hi);
+  order.forEach(function(k,pos){ out[k]=pos<hi?0:(pos>=lo?2:1); });
+  return out;
+}
+function signYearBuckets(Y){
+  const sc=SIGNS.map(function(sg){let t=0;for(let m=0;m<12;m++) t+=signScoreAt(sg.id,Y,m);return t});
+  return rankBuckets(sc);
+}
+function signMonthBuckets(signId,Y){
+  const sc=[];for(let m=0;m<12;m++) sc.push(signScoreAt(signId,Y,m));
+  return rankBuckets(sc);
+}
+function skySignText(signId,dt,bucket){
+  const c=skyChart(dt), sh=signHarm(signId,dt); if(!c||!sh) return null;
+  const t=SKYT[S.lang]||SKYT.ar, b=(bucket==null?(sh.score>=3?0:(sh.score<=-2?2:1)):bucket);
+  const v=h("sg"+signId,sh.key,7)%2, v2=h("sg"+signId,sh.key,11)%2;
+  return {main:(t.harm[b*2+v]||t.harm[2]),el:(t.el[((c.domEl||0)*2+v2)]||t.el[0]),grow:t.grow[c.waxing?0:1],retro:(c.retroN>=3?t.retro[0]:"")};
+}
+function skySignReading(signId,dt,bucket){
+  const o=skySignText(signId,dt,bucket); if(!o) return "";
+  const t=SKYT[S.lang]||SKYT.ar;
+  const parts=[o.main]; if(o.retro) parts.push(o.retro);
+  return `<div class="meta" style="margin-top:14px">${esc(t.signLabel)}</div><p>${parts.map(esc).join(" ")}</p>`;
+}
+function skySignBrief(signId,dt,bucket){
+  const o=skySignText(signId,dt,bucket); if(!o) return "";
+  return o.el+" "+o.main+" "+o.grow;
+}
 function skyReading(kind,dt){
   const c=skyChart(dt); if(!c) return "";
   const t=SKYT[S.lang]||SKYT.ar;
@@ -3804,7 +3895,7 @@ function go(patch,push){
 }
 function renderAll(){
   renderChrome();
-  renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderLong();
+  renderAnnual(); renderMonthly(); renderWeekly(); renderDaily(); renderAll2027(); renderLong();
   renderChart(); renderDreams(); renderNums(); renderNames(); renderFacts();
   renderLuck(); renderCompat(); renderPerson();
   document.body.className="t-"+S.tab;
