@@ -143,6 +143,19 @@ body.t-person{--acc:150,116,178;--gx:46%}
 /* nav groups */
 .navg{margin-top:14px}
 .guideline{text-align:center;margin:12px 0 2px;letter-spacing:.2px;color:rgba(246,238,222,.62);font-size:12px}
+.promowrap{padding-top:18px}
+.promo{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(215,183,124,.3);background:#0B0B0D;min-height:132px;text-decoration:none;color:inherit}
+.promo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;opacity:.9;transition:transform .6s ease;display:block}
+.promo:hover .promo-img{transform:scale(1.04)}
+.promo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.42),rgba(11,11,13,.88))}
+.promo-in{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:20px 22px}
+.promo-yr{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(40px,7vw,64px);line-height:.9;letter-spacing:2px;
+ background:linear-gradient(180deg,#F5E6C2,#D7B77C 55%,#9E8043);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(215,183,124,.25))}
+.promo-t{font-size:15px;font-weight:700;color:#F4EBDC}
+.promo-s{font-size:12.5px;color:#C9BFAE;margin-top:4px;line-height:1.7}
+.promo-cta{margin-inline-start:auto;border:1px solid rgba(215,183,124,.55);border-radius:999px;padding:9px 16px;font-size:12.5px;color:var(--gold);white-space:nowrap;background:rgba(11,11,13,.35)}
+.promo:hover .promo-cta{background:var(--gold);color:#171310;border-color:var(--gold)}
+@media(max-width:700px){.promo-in{flex-wrap:wrap;gap:10px;padding:16px 16px}.promo-cta{margin-inline-start:0}.promo-yr{font-size:44px}}
 .drow{padding:12px 0;border-bottom:1px dashed rgba(215,183,124,.16)}
 .drow:last-child{border-bottom:0}
 .drow .dh{color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:6px;letter-spacing:.2px}
@@ -263,6 +276,8 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 </div>
 </div>
 
+<div class="wrap promowrap" id="promoTop"></div>
+
 <header class="hero">
 <div class="wrap">
 <div class="kick" id="kick">Elias Spirit · 2026</div>
@@ -286,6 +301,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 
 <main class="wrap">
 <div class="backrow" id="backRow"></div>
+<div class="promowrap" id="promoMid"></div>
 <div class="signs" id="signGrid"></div>
 <div class="meta guideline" id="guideLine"></div>
 <nav class="navg"><div class="navlbl" id="navLbl1"></div><div class="tabs" id="tabs1"></div></nav>
@@ -3399,6 +3415,18 @@ function renderPerson(){
   });
 }
 
+/* ---------- 2027 promo ---------- */
+const PROMO={
+ ar:{t:"توقعات الأبراج ٢٠٢٧",s:"اضغط وشوف برجك لسنة ٢٠٢٧ شهر بشهر، محسوبة من الفلك",cta:"شوف ٢٠٢٧",alt:"إعلان توقعات الأبراج ٢٠٢٧"},
+ en:{t:"Zodiac forecasts 2027",s:"Tap and see your sign for 2027, month by month, computed from the same calculations",cta:"See 2027",alt:"2027 zodiac forecasts"},
+ de:{t:"Tierkreisprognosen 2027",s:"Tippe und sieh dein Zeichen für 2027, Monat für Monat, aus denselben Werten",cta:"2027 ansehen",alt:"Tierkreisprognosen 2027"}};
+function promoHTML(){
+  const p=PROMO[S.lang]||PROMO.ar;
+  return `<a class="promo" href="falak2027.html" aria-label="${esc(p.alt)}"><img class="promo-img" src="img2027.jpg" alt="${esc(p.alt)}" loading="lazy"><span class="promo-shade"></span>`+
+   `<span class="promo-in"><span class="promo-yr">2027</span><span><span class="promo-t">${esc(p.t)}</span><span class="promo-s" style="display:block">${esc(p.s)}</span></span>`+
+   `<span class="promo-cta">${esc(p.cta)} ↗</span></span></a>`;
+}
+
 /* ---------- chrome ---------- */
 function renderChrome(){
   const u=U(), D=T(), x=X(), cui=CP().ui;
@@ -3433,6 +3461,7 @@ function renderChrome(){
   $("#tabs3").innerHTML=t3.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===S.sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
   if($("#guideLine")) $("#guideLine").textContent=u.guideSteps||"";
+  const ph=promoHTML(); ["#promoTop","#promoMid"].forEach(k=>{const e2=$(k); if(e2) e2.innerHTML=ph;});
 }
 
 /* ---------- forecast sections ---------- */
