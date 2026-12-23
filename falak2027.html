@@ -82,7 +82,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;colo
 <div class="bottom"><a class="backbtn" id="back2" href="index.html">↩</a></div>
 </main>
 
-<footer><span id="foot"></span></footer>
+<footer><span id="foot"></span><div style="margin-top:8px;font-size:10px;opacity:.6">Snow: “Snow Falling” by <a href="https://www.beachfrontbroll.com" rel="noopener nofollow" target="_blank">Beachfront B-Roll</a> — <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener nofollow" target="_blank">CC BY 3.0</a></div></footer>
 
 <script src="astro.js"></script>
 <script src="sky2027.js"></script>
@@ -200,6 +200,11 @@ document.addEventListener("click",function(e){
   if(b){ lang=b.getAttribute("data-lang"); render(); }
 });
 render();
+</script>
+
+<div id="esSnow" aria-hidden="true"><video id="esSnowV" muted playsinline loop autoplay preload="auto" src="es-snow.mp4"></video></div>
+<style>#esSnow{position:fixed;inset:0;pointer-events:none;z-index:9980;overflow:hidden;mix-blend-mode:screen;opacity:.9}#esSnow video{display:block;width:100%;height:100%;object-fit:cover}@media (prefers-reduced-motion:reduce){#esSnow video{display:none}}</style>
+<script>(function(){var v=document.getElementById('esSnowV');if(!v)return;function p(){try{var r=v.play();if(r&&r.catch)r.catch(function(){})}catch(e){}}v.addEventListener('loadeddata',p);p();document.addEventListener('visibilitychange',function(){if(document.hidden){v.pause()}else p()});window.addEventListener('touchstart',p,{passive:true})})();
 </script>
 </body>
 </html>
