@@ -3407,7 +3407,7 @@ function renderAnnual(){
   const title=u.annualTitle.replace("{s}",SS.n).replace("{y}",yrNum(S.aYear));
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
-  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${deepHTML("annual",si,skyKeyAt(new Date(S.aYear,6,1,12))*4096+(S.aYear-YMIN))}${yearBar("ayear",S.aYear)}</div>`;
+  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${skyReading("annual",new Date(S.aYear,6,1,12))}${deepHTML("annual",si,skyKeyAt(new Date(S.aYear,6,1,12))*4096+(S.aYear-YMIN))}${yearBar("ayear",S.aYear)}</div>`;
 }
 function yrNum(y){return S.lang==="ar"?String(y).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(y)}
 function renderMonthly(){
@@ -3420,7 +3420,7 @@ function renderMonthly(){
   const ybar=yearBar("myear",S.mYear);
   const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]).replace("{y}",yrNum(S.mYear));
   $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,mIdx)}
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${skyReading("monthly",new Date(S.mYear,S.mSel,15,12))}${deepHTML("monthly",si,mIdx)}
   ${ybar}<div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
 function fmtRange(a,b){
@@ -3440,7 +3440,7 @@ function renderWeekly(){
   const c1=uniqText("week",si,wIdx,_u), c2=uniqText("week",si,nIdx,_u);
   const t1=u.weekTitle.replace("{s}",SS.n)+" · "+fmtRange(ws,we), t2=u.nextWeek.replace("{s}",SS.n)+" · "+fmtRange(ns,ne);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
-  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${deepHTML("weekly",si,wIdx)}</div>
+  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${skyReading("weekly",new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+3,12))}${deepHTML("weekly",si,wIdx)}</div>
   <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>${luckHTML("weekly",si,nIdx)}
   <div class="meta">${esc(u.weekNote)}</div></div>`;
 }
@@ -3455,7 +3455,7 @@ function renderDaily(){
     for(let d=1;d<=dm;d++){ if(m<S.dMon||d<=S.dDay){ const p=uniqText("day",si,skyDayKey(new Date().getFullYear(),m+1,d)*4096+m*32+d,_u); if(m===S.dMon&&d===S.dDay) parts=p; } }}
   const title=u.dayTitle.replace("{s}",SS.n)+" · "+yrNum(S.dDay)+(S.lang==="de"?". ":" ")+u.months[S.dMon];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.dMon*32+S.dDay)}
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${skyReading("daily",new Date(new Date().getFullYear(),S.dMon,S.dDay,12))}${deepHTML("daily",si,skyDayKey(new Date().getFullYear(),S.dMon+1,S.dDay)*4096+S.dMon*32+S.dDay)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
   <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
 }
@@ -3621,6 +3621,74 @@ function skyDayKey(y,m,d){return skyKeyAt(new Date(y,m-1,d,12))}
 function sunLonReal(y,m,d){
   const A=AEOBJ(); if(!A) return null;
   try{ return skyLon(A.Body.Sun,new Date(Date.UTC(y,m-1,d,12))); }catch(e){ return null; }
+}
+
+/* ===== قراءة السماء لكل فترة: نصوص مبنية على القيم الفلكية المحسوبة ===== */
+const SKYT={
+ar:{label:"قراءة السماء لهالفترة",
+ el:["الطاقة عالية والناس عم تتحرك بسرعة، فاستغل الحماس أول ما بيجي.",
+     "الحماس عالي والحركة سريعة، فركّز طاقتك على شي واحد بدل ما توزّعها.",
+     "الأرضية ثابتة، والأمور العملية بتنجح أكتر من الكلام، فرتّب أولوياتك.",
+     "الأمور بتمشي عالواقع، والي بيعطي نتيجة هو العمل الهادئ المنتظم.",
+     "الجو عقلي وحوارات كتير، والأفكار بتتفتح بس بتحتاج تنزلها عالأرض.",
+     "الكلام كتير والأفكار عم تتطاير، فاختار منها يلي بيستاهل تنفيذ.",
+     "الإحساس غالب والحدس عالي، فاسمع يلي بتحسّو قبل ما تسمع الكلام.",
+     "الجو حساس والعاطفة قريبة، فانتبه من قرار بتاخدو بموجة إحساس."],
+ harm:["الأمور بتمشي بسلاسة أكتر من العادة، ويلي بيوقف بوجهك بيلين إذا ما استعجلت.",
+       "الطريق مفتوح أكتر من غير وقت، والخطوات بتوصل أسرع من المتوقع.",
+       "في خليط: شي بيمشي بسهولة وشي بيطلب صبر، فخد كل خطوة على حداها.",
+       "في شدّ وخفة بنفس الوقت، فما تعمّم على كل شي من تجربة وحدة.",
+       "الضغط عالي شوي هالفترة، والقرار المتسرّع بيكلّف، فخد وقتك قبل ما ترد.",
+       "في شدّ بالجو، وأي كلمة بوقت غلط بتكبر، فهدّي وتكلّم بعد شوي."],
+ grow:["الطاقة عم تكبر، وهاد وقت بدايات ونمو.",
+       "الطاقة عم تنقص، وهاد وقت تنقية وتخليص أكتر من بدايات."],
+ retro:["وفي أمور راجعة أو معلّقة، فما تجبر شي يقفل بسرعة، راجع قبل ما تكمل."]},
+en:{label:"Sky reading for this period",
+ el:["Energy is high and people are moving fast, so use the momentum the moment it comes.",
+     "Drive is high and movement is fast, so aim your energy at one thing instead of spreading it.",
+     "The ground is steady, and practical steps work better than talk, so put your priorities in order.",
+     "Things move on solid ground, and steady quiet work is what pays off.",
+     "The mood is mental and full of talk; ideas open up but need to be brought down to earth.",
+     "There is a lot of talk and ideas flying, so pick the ones worth carrying out.",
+     "Feeling leads and intuition is strong, so listen to what you sense before what you hear.",
+     "The mood is sensitive and feeling is close, so watch a decision made on a wave of emotion."],
+ harm:["Things move more smoothly than usual, and what blocks you softens if you do not rush.",
+       "The way is more open than usual, and steps land faster than expected.",
+       "It is mixed: some things flow and some ask for patience, so take each step on its own.",
+       "There is tension and ease at the same time, so do not generalise from one experience.",
+       "Pressure is a little high here, and a rushed decision costs, so take your time before you answer.",
+       "There is friction in the air, and a word at the wrong time grows, so calm down and speak later."],
+ grow:["Energy is building, and this is a time for beginnings and growth.",
+       "Energy is winding down, and this is a time for clearing rather than starting."],
+ retro:["Some matters are circling back or on hold, so do not force a quick close; review before you continue."]},
+de:{label:"Himmelslesung für diesen Zeitraum",
+ el:["Die Energie ist hoch und die Menschen bewegen sich schnell, also nutze den Schwung, sobald er kommt.",
+     "Der Antrieb ist hoch und die Bewegung schnell, also richte deine Energie auf eine Sache statt sie zu verteilen.",
+     "Der Boden ist stabil, und praktische Schritte wirken besser als Worte, also ordne deine Prioritäten.",
+     "Die Dinge laufen auf festem Boden, und ruhige, stetige Arbeit zahlt sich aus.",
+     "Die Stimmung ist gedanklich und gesprächig; Ideen öffnen sich, müssen aber auf den Boden kommen.",
+     "Es wird viel gesprochen und Ideen fliegen, also wähle die, die es wert sind, umgesetzt zu werden.",
+     "Das Gefühl führt und die Intuition ist stark, also höre auf das, was du spürst, bevor auf das, was du hörst.",
+     "Die Stimmung ist feinfühlig und nah, also achte auf eine Entscheidung aus einer Gefühlswelle."],
+ harm:["Die Dinge laufen ruhiger als sonst, und was dich blockiert, wird weich, wenn du nicht drängst.",
+       "Der Weg ist offener als sonst, und Schritte kommen schneller an als erwartet.",
+       "Es ist gemischt: Manches fließt und Manches braucht Geduld, also gehe jeden Schritt für sich.",
+       "Es ist gleichzeitig Spannung und Leichtigkeit, also verallgemeinere nicht aus einer Erfahrung.",
+       "Der Druck ist etwas höher, und eine übereilte Entscheidung kostet, also nimm dir Zeit vor der Antwort.",
+       "Es liegt Reibung in der Luft, und ein Wort zur falschen Zeit wächst, also beruhige dich und sprich später."],
+ grow:["Die Energie wächst, und das ist eine Zeit für Anfänge und Wachstum.",
+       "Die Energie nimmt ab, und das ist eher eine Zeit des Aufräumens als des Beginnens."],
+ retro:["Manches kommt zurück oder liegt auf Eis, also erzwinge keinen schnellen Abschluss; prüfe, bevor du weitermachst."]}
+};
+function skyReading(kind,dt){
+  const c=skyChart(dt); if(!c) return "";
+  const t=SKYT[S.lang]||SKYT.ar;
+  const harm=c.harmony>=6?0:(c.harmony<=-2?2:1);
+  const v=h(kind,c.key,7)%2, v2=h(kind,c.key,11)%2;
+  const el=t.el[(c.domEl||0)*2+v]||t.el[0], hm=t.harm[harm*2+v2]||t.harm[2];
+  const parts=[el,hm,t.grow[c.waxing?0:1]];
+  if(c.retroN>=3) parts.push(t.retro[0]);
+  return `<div class="meta" style="margin-top:16px">${esc(t.label)}</div><p>${parts.map(esc).join(" ")}</p>`;
 }
 function sunLongitude(y,m,d){
   const jd=Date.UTC(y,m-1,d,12)/86400000+2440587.5;
