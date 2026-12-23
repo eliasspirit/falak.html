@@ -3690,5 +3690,27 @@ if(document.readyState!=="loading"){
 renderAll();
 
 </script>
+<div id="esClock" role="status" aria-live="off"><span id="esGreet">&#8212;</span><span id="esClockT">--:--:--</span><span id="esClockD">--.--.----</span></div>
+<style>
+#esClock{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:14px;background:rgba(11,15,20,.72);border:1px solid rgba(215,183,124,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#E6DCCA;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;line-height:1.15;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#esGreet{font-size:10.5px;color:#D7B77C;opacity:.92;letter-spacing:.02em;unicode-bidi:plaintext}
+#esClockT{font-size:13px;font-weight:600;color:#D7B77C;direction:ltr}
+#esClockD{font-size:10px;opacity:.72;direction:ltr}
+@media(max-width:520px){#esClock{left:10px;bottom:10px;padding:6px 10px;border-radius:12px}#esGreet{font-size:10px}#esClockT{font-size:12px}#esClockD{font-size:9px}}
+</style>
+<script>
+(function(){
+var g=document.getElementById('esGreet'),t=document.getElementById('esClockT'),d=document.getElementById('esClockD');
+function p(n){return n<10?'0'+n:''+n}
+function L(){var l=(document.documentElement.lang||document.documentElement.getAttribute('xml:lang')||'ar').toLowerCase();if(l.indexOf('de')===0)return'de';if(l.indexOf('en')===0)return'en';return'ar'}
+function greet(h,l){if(l==='de'){if(h>=5&&h<11)return'Guten Morgen';if(h>=11&&h<18)return'Guten Tag';return'Guten Abend'}
+if(l==='en'){if(h>=5&&h<12)return'Good morning';if(h>=12&&h<18)return'Good afternoon';return'Good evening'}
+if(h>=5&&h<12)return'\u0635\u0628\u0627\u062d \u0627\u0644\u062e\u064a\u0631';return'\u0645\u0633\u0627\u0621 \u0627\u0644\u062e\u064a\u0631'}
+function u(){var x=new Date(),l=L();t.textContent=p(x.getHours())+':'+p(x.getMinutes())+':'+p(x.getSeconds());d.textContent=p(x.getDate())+'.'+p(x.getMonth()+1)+'.'+x.getFullYear();g.textContent=greet(x.getHours(),l);g.setAttribute('dir',l==='ar'?'rtl':'ltr')}
+u();setInterval(u,1000);
+try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(e){}
+})();
+</script>
+
 </body>
 </html>
