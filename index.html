@@ -3082,7 +3082,7 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:new Date().getMonth(),dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
@@ -3681,12 +3681,12 @@ $("#dGo").addEventListener("click",()=>{
 window.addEventListener("popstate",e=>{ applyState(e.state||parseHash()); renderAll(); });
 window.addEventListener("DOMContentLoaded",()=>{
   applyState(parseHash()); if(!ROUTES.includes(S.tab)) S.tab="annual";
-  S.mSel=0; S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  S.mSel=new Date().getMonth(); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
   renderAll();
 });
 if(document.readyState!=="loading"){
-  applyState(parseHash()); S.mSel=0; S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  applyState(parseHash()); S.mSel=new Date().getMonth(); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
 }
 renderAll();
