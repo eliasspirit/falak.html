@@ -3749,5 +3749,24 @@ try{new MutationObserver(u).observe(document.documentElement,{attributes:true,at
 })();
 </script>
 
+
+<div id="esSnow" aria-hidden="true"></div>
+<style>#esSnow{position:fixed;inset:0;pointer-events:none;z-index:9980;overflow:hidden}#esSnow canvas{display:block;width:100%;height:100%}</style>
+<script>(function(){var host=document.getElementById('esSnow');if(!host||host.getAttribute('data-on')==='1')return;host.setAttribute('data-on','1');
+var c=document.createElement('canvas'),g=c.getContext('2d'),W=1,H=1,fl=[],raf=null,DPR=Math.min(window.devicePixelRatio||1,2),reduce=false;
+try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+host.appendChild(c);
+function mk(n){fl=[];for(var i=0;i<n;i++){fl.push({x:Math.random()*W,y:Math.random()*H,r:0.8+Math.random()*2.5,s:7+Math.random()*20,a:6+Math.random()*22,p:Math.random()*6.283,w:0.12+Math.random()*0.3,o:0.3+Math.random()*0.45,g:Math.random()<0.16})}}
+function size(){W=host.clientWidth||window.innerWidth;H=host.clientHeight||window.innerHeight;c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0);mk(W<640?46:Math.min(150,Math.round(W/9)))}
+function draw(){g.clearRect(0,0,W,H);for(var i=0;i<fl.length;i++){var f=fl[i];g.beginPath();g.arc(f.x,f.y,f.r,0,6.2832);g.fillStyle=f.g?'rgba(226,196,138,'+f.o+')':'rgba(255,255,255,'+f.o+')';g.fill()}}
+function step(){if(!reduce){for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.s*0.016;f.p+=0.011;f.x+=Math.sin(f.p)*f.w+f.a*0.003;if(f.y-f.r>H){f.y=-f.r*2;f.x=Math.random()*W}if(f.x<-8)f.x=W+8;if(f.x>W+8)f.x=-8}}draw();raf=requestAnimationFrame(step)}
+function start(){if(raf){cancelAnimationFrame(raf);raf=null}if(reduce){draw();return}raf=requestAnimationFrame(step)}
+size();start();
+window.addEventListener('resize',function(){size();if(reduce)draw()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=null}}else start()});
+setTimeout(function(){size();if(reduce)draw()},1200);
+})();
+</script>
+
 </body>
 </html>
