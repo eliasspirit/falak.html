@@ -312,7 +312,7 @@ yourSign:"برجك هو",
 pickErr:"اختار اليوم والشهر أول.",
 tabs:{annual:"سنوية ٢٠٢٧",monthly:"شهرية",weekly:"أسبوعية",daily:"يومية",chart:"خريطة الأبراج"},
 tagAnnual:"توقعات سنوية",tagMonthly:"توقعات شهرية",yearLbl:"السنة",tagWeekly:"توقعات أسبوعية",tagDaily:"توقعات يومية",
-annualTitle:"توقعات {s} لسنة ٢٠٢٧",
+annualTitle:"توقعات {s} لسنة {y}",
 monthTitle:"توقعات {s} لشهر {m} {y}",
 weekTitle:"توقعات {s} لهذا الأسبوع",
 dayTitle:"توقعات {s} اليوم",
@@ -547,7 +547,7 @@ yourSign:"Your sign is",
 pickErr:"Choose the day and the month first.",
 tabs:{annual:"Annual 2027",monthly:"Monthly",weekly:"Weekly",daily:"Daily",chart:"Birth chart"},
 tagAnnual:"Annual forecast",tagMonthly:"Monthly forecast",yearLbl:"Year",tagWeekly:"Weekly forecast",tagDaily:"Daily forecast",
-annualTitle:"{s} — 2027 forecast",
+annualTitle:"{s} — {y} forecast",
 monthTitle:"{s} — {m} {y}",
 weekTitle:"{s} — this week",
 dayTitle:"{s} — today",
@@ -782,7 +782,7 @@ yourSign:"Dein Zeichen ist",
 pickErr:"Wähle zuerst Tag und Monat.",
 tabs:{annual:"Jahr 2027",monthly:"Monatlich",weekly:"Wöchentlich",daily:"Täglich",chart:"Geburtshoroskop"},
 tagAnnual:"Jahresprognose",tagMonthly:"Monatsprognose",yearLbl:"Jahr",tagWeekly:"Wochenprognose",tagDaily:"Tagesprognose",
-annualTitle:"{s} — Prognose 2027",
+annualTitle:"{s} — Prognose {y}",
 monthTitle:"{s} — {m} {y}",
 weekTitle:"{s} — diese Woche",
 dayTitle:"{s} — heute",
@@ -3083,7 +3083,7 @@ sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet d
 };
 
 const YMIN=2026,YMAX=2040;
-const S={lang:"ar",sign:"aries",tab:"annual",mSel:new Date().getMonth(),mYear:Math.min(2040,Math.max(2026,new Date().getFullYear())),dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:new Date().getMonth(),mYear:Math.min(2040,Math.max(2026,new Date().getFullYear())),aYear:Math.min(2040,Math.max(2026,new Date().getFullYear())),dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
@@ -3390,13 +3390,18 @@ function renderChrome(){
 }
 
 /* ---------- forecast sections ---------- */
+function yearBar(attr,sel){
+  return `<div class="meta">${esc(U().yearLbl)}</div><div class="yearbar">`+Array.from({length:YMAX-YMIN+1},(_,k)=>YMIN+k).map(y=>`<button class="yb${y===sel?" on":""}" data-${attr}="${y}">${yrNum(y)}</button>`).join("")+`</div>`;
+}
 function renderAnnual(){
-  const u=U(), D=T(), SS=D.signs[S.sign], s=SIGNS[signIndex(S.sign)];
-  const title=u.annualTitle.replace("{s}",SS.n);
-  const si=signIndex(S.sign);
+  const u=U(), D=T(), SS=D.signs[S.sign], s=SIGNS[signIndex(S.sign)], lg=L();
+  const si=signIndex(S.sign), y=String(S.aYear);
+  const intro=(lg.intro&&lg.intro[y])||"";
+  const body=S.aYear===2027?(SS.annual+(SS.annual2?" "+SS.annual2:"")):(((lg.signs||{})[S.sign]||{})[y]||"");
+  const title=u.annualTitle.replace("{s}",SS.n).replace("{y}",yrNum(S.aYear));
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
-  <p style="margin-top:14px">${esc(SS.annual)}</p><p>${esc(SS.annual2||"")}</p>${deepHTML("annual",si,0)}</div>`;
+  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${deepHTML("annual",si,S.aYear-YMIN)}${yearBar("ayear",S.aYear)}</div>`;
 }
 function yrNum(y){return S.lang==="ar"?String(y).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(y)}
 function renderMonthly(){
@@ -3405,7 +3410,7 @@ function renderMonthly(){
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
   const base=(S.mYear-YMIN)*12;
   for(let i=0;i<12;i++){const p=uniqText("month",si,base+i,_u); if(i===S.mSel) parts=p;}
-  const ybar=YMIN===YMAX?"":`<div class="meta">${esc(u.yearLbl)}</div><div class="yearbar">`+Array.from({length:YMAX-YMIN+1},(_,k)=>YMIN+k).map(y=>`<button class="yb${y===S.mYear?" on":""}" data-myear="${y}">${yrNum(y)}</button>`).join("")+`</div>`;
+  const ybar=yearBar("myear",S.mYear);
   const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]).replace("{y}",yrNum(S.mYear));
   $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,base+S.mSel)}
@@ -3679,6 +3684,7 @@ document.addEventListener("click",e=>{
     const n=document.querySelector(".navg"); if(n) window.scrollTo({top:n.offsetTop-70,behavior:"smooth"}); return; }
   const tb=e.target.closest("[data-tab]"); if(tb){ go({tab:tb.dataset.tab},true); return; }
   const mb=e.target.closest("[data-month]"); if(mb){ go({mSel:+mb.dataset.month},false); return; }
+  const ayb=e.target.closest("[data-ayear]"); if(ayb){ go({aYear:+ayb.dataset.ayear},false); return; }
   const myb=e.target.closest("[data-myear]"); if(myb){ go({mYear:+myb.dataset.myear},false); return; }
   const dmb=e.target.closest("[data-dmon]"); if(dmb){ go({dMon:+dmb.dataset.dmon},false); return; }
   const ddb=e.target.closest("[data-dday]"); if(ddb){ go({dDay:+ddb.dataset.dday},false); return; }
@@ -3695,12 +3701,12 @@ $("#dGo").addEventListener("click",()=>{
 window.addEventListener("popstate",e=>{ applyState(e.state||parseHash()); renderAll(); });
 window.addEventListener("DOMContentLoaded",()=>{
   applyState(parseHash()); if(!ROUTES.includes(S.tab)) S.tab="annual";
-  S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.aYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
   renderAll();
 });
 if(document.readyState!=="loading"){
-  applyState(parseHash()); S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  applyState(parseHash()); S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.aYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
 }
 renderAll();
