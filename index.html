@@ -3457,7 +3457,7 @@ function renderLong(){
   const x=X(), D=T(), SS=D.signs[S.sign], lg=L();
   const years=Object.keys(lg.intro).sort();
   if(years.indexOf(String(S.year))<0){ const now=String(new Date().getFullYear()); S.year=years.indexOf(now)>=0?+now:+years[0]; }
-  const bar=years.map(y=>`<button class="yb${+y===S.year?" on":""}" data-year="${y}">${y}</button>`).join("");
+  const bar=years.map(y=>`<button class="yb${+y===S.year?" on":""}" data-year="${y}">${yrNum(+y)}</button>`).join("");
   const y=String(S.year);
   const title=x.longTitle.replace("{s}",SS.n);
   const body=(lg.intro[y]||"")+" "+(lg.signs[S.sign]?lg.signs[S.sign][y]:"");
@@ -3465,7 +3465,7 @@ function renderLong(){
   <p class="meta">${esc(x.longSub)}</p>
   <div class="meta">${esc(x.longPick)}</div><div class="yearbar">${bar}</div>
   <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-  <h3 style="margin-top:0;color:var(--gold)">${y}</h3><p>${esc(body)}</p></div>
+  <h3 style="margin-top:0;color:var(--gold)">${yrNum(+y)}</h3><p>${esc(body)}</p></div>
   <div class="note" style="margin-top:12px">${esc(x.longNote)}</div></div>`;
 }
 
