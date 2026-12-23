@@ -310,7 +310,7 @@ dGo:"اعرف برجي",
 day:"يوم",month:"شهر",year:"سنة",
 yourSign:"برجك هو",
 pickErr:"اختار اليوم والشهر أول.",
-tabs:{annual:"سنوية ٢٠٢٧",monthly:"شهرية",weekly:"أسبوعية",daily:"يومية",chart:"خريطة الأبراج"},
+tabs:{annual:"سنوية {y}",monthly:"شهرية",weekly:"أسبوعية",daily:"يومية",chart:"خريطة الأبراج"},
 tagAnnual:"توقعات سنوية",tagMonthly:"توقعات شهرية",yearLbl:"السنة",tagWeekly:"توقعات أسبوعية",tagDaily:"توقعات يومية",
 annualTitle:"توقعات {s} لسنة {y}",
 monthTitle:"توقعات {s} لشهر {m} {y}",
@@ -545,7 +545,7 @@ dGo:"Find my sign",
 day:"Day",month:"Month",year:"Year",
 yourSign:"Your sign is",
 pickErr:"Choose the day and the month first.",
-tabs:{annual:"Annual 2027",monthly:"Monthly",weekly:"Weekly",daily:"Daily",chart:"Birth chart"},
+tabs:{annual:"Annual {y}",monthly:"Monthly",weekly:"Weekly",daily:"Daily",chart:"Birth chart"},
 tagAnnual:"Annual forecast",tagMonthly:"Monthly forecast",yearLbl:"Year",tagWeekly:"Weekly forecast",tagDaily:"Daily forecast",
 annualTitle:"{s} — {y} forecast",
 monthTitle:"{s} — {m} {y}",
@@ -780,7 +780,7 @@ dGo:"Zeichen finden",
 day:"Tag",month:"Monat",year:"Jahr",
 yourSign:"Dein Zeichen ist",
 pickErr:"Wähle zuerst Tag und Monat.",
-tabs:{annual:"Jahr 2027",monthly:"Monatlich",weekly:"Wöchentlich",daily:"Täglich",chart:"Geburtshoroskop"},
+tabs:{annual:"Jahr {y}",monthly:"Monatlich",weekly:"Wöchentlich",daily:"Täglich",chart:"Geburtshoroskop"},
 tagAnnual:"Jahresprognose",tagMonthly:"Monatsprognose",yearLbl:"Jahr",tagWeekly:"Wochenprognose",tagDaily:"Tagesprognose",
 annualTitle:"{s} — Prognose {y}",
 monthTitle:"{s} — {m} {y}",
@@ -3378,7 +3378,7 @@ function renderChrome(){
   $("#dYear").placeholder="1995";
   if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
   if(S.detected){ $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(D.signs[S.detected].n)+" "+SIGNS[signIndex(S.detected)].sym+"</b>"; }
-  const t1=[["annual",u.tabs.annual],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["luck",cui.luck]];
+  const t1=[["annual",u.tabs.annual.replace("{y}",yrNum(S.aYear))],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["luck",cui.luck]];
   const t2=[["long",x.tabs2.long],["chart",u.tabs.chart],["dreams",x.tabs2.dreams],["nums",x.tabs2.nums],["names",x.tabs2.names],["facts",x.tabs2.facts]];
   $("#navLbl1").textContent=x.navForecast; $("#navLbl2").textContent=x.navMore;
   $("#tabs1").innerHTML=t1.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
