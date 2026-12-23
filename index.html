@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--cream);font-family:'Noto Kufi Arabic','Cairo',system-ui,Arial,sans-serif;
-background-image:radial-gradient(ellipse at 12% 0%,rgba(120,92,48,.16),transparent 40%),radial-gradient(ellipse at 88% 18%,rgba(60,74,120,.16),transparent 42%);
+background-image:radial-gradient(ellipse at var(--gx,50%) -8%,rgba(var(--acc,215,183,124),.34),transparent 58%),radial-gradient(ellipse at calc(100% - var(--gx,50%)) 10%,rgba(var(--acc,215,183,124),.14),transparent 48%),radial-gradient(ellipse at 50% 112%,rgba(var(--acc,215,183,124),.10),transparent 56%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='%23F6EEDE'%3E%3Ccircle cx='20' cy='46' r='1.5' opacity='.62'/%3Ccircle cx='104' cy='16' r='1.1' opacity='.40'/%3Ccircle cx='176' cy='62' r='1.7' opacity='.55'/%3Ccircle cx='252' cy='28' r='1' opacity='.34'/%3Ccircle cx='58' cy='124' r='1.3' opacity='.46'/%3Ccircle cx='142' cy='104' r='1' opacity='.30'/%3Ccircle cx='222' cy='138' r='1.5' opacity='.50'/%3Ccircle cx='34' cy='206' r='1.2' opacity='.38'/%3Ccircle cx='118' cy='182' r='1.4' opacity='.52'/%3Ccircle cx='190' cy='222' r='1' opacity='.30'/%3Ccircle cx='266' cy='192' r='1.3' opacity='.42'/%3Ccircle cx='84' cy='266' r='1.1' opacity='.35'/%3Ccircle cx='204' cy='286' r='1.2' opacity='.40'/%3Ccircle cx='12' cy='150' r='1' opacity='.28'/%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse at 12% 0%,rgba(120,92,48,.14),transparent 40%),radial-gradient(ellipse at 88% 18%,rgba(60,74,120,.14),transparent 42%);background-repeat:no-repeat,no-repeat,no-repeat,repeat,no-repeat,no-repeat;background-size:auto,auto,auto,300px 300px,auto,auto;
 background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased}
 body[dir="ltr"]{font-family:Inter,'Cairo',system-ui,Arial,sans-serif}
 h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;margin:0}
@@ -80,11 +80,20 @@ button{cursor:pointer}
 .sec{display:none;padding:14px 0 70px;animation:fade .3s ease}
 .sec.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-body.t-annual .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(215,183,124,.10),transparent 55%)}
-body.t-monthly .sec.on{background:radial-gradient(ellipse at 20% 0%,rgba(120,96,190,.12),transparent 55%)}
-body.t-weekly .sec.on{background:radial-gradient(ellipse at 80% 0%,rgba(80,150,170,.11),transparent 55%)}
-body.t-daily .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(190,120,80,.11),transparent 55%)}
-body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,120,.10),transparent 55%)}
+/* per-section backdrop: distinct palette + position, shared fine star field */
+body{--acc:215,183,124;--gx:50%}
+body.t-annual{--acc:215,183,124;--gx:50%}
+body.t-monthly{--acc:126,102,196;--gx:22%}
+body.t-daily{--acc:196,128,84;--gx:50%}
+body.t-weekly{--acc:86,152,172;--gx:78%}
+body.t-chart{--acc:146,156,126;--gx:34%}
+body.t-long{--acc:74,104,170;--gx:50%}
+body.t-all2027{--acc:96,132,196;--gx:62%}
+body.t-facts{--acc:186,156,86;--gx:56%}
+body.t-compat{--acc:182,118,132;--gx:40%}
+body.t-luck{--acc:170,176,96;--gx:70%}
+body.t-person{--acc:150,116,178;--gx:46%}
+
 .card{background:linear-gradient(160deg,rgba(22,28,38,.97),rgba(11,15,21,.98));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
 .card + .card{margin-top:14px}
 .card h2{font-size:25px;color:var(--cream);margin-bottom:4px;line-height:1.35}
@@ -133,15 +142,9 @@ body.t-chart .sec.on{background:radial-gradient(ellipse at 30% 0%,rgba(140,150,1
 
 /* nav groups */
 .navg{margin-top:14px}
+.guideline{text-align:center;margin:12px 0 2px;letter-spacing:.2px;color:rgba(246,238,222,.62);font-size:12px}
 .navlbl{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mut);margin:0 0 7px;padding:0 2px}
 @media(max-width:560px){.navlbl{font-size:9.5px;letter-spacing:1.6px}}
-
-/* section moods */
-body.t-long .sec.on{background:radial-gradient(ellipse at 50% 0%,rgba(60,90,160,.16),transparent 55%)}
-body.t-dreams .sec.on{background:radial-gradient(ellipse at 25% 0%,rgba(96,84,170,.17),transparent 58%)}
-body.t-nums .sec.on{background:radial-gradient(ellipse at 70% 0%,rgba(70,150,140,.15),transparent 58%)}
-body.t-names .sec.on{background:radial-gradient(ellipse at 40% 0%,rgba(170,110,110,.14),transparent 58%)}
-body.t-facts .sec.on{background:radial-gradient(ellipse at 55% 0%,rgba(180,150,80,.14),transparent 58%)}
 
 /* content grids */
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
@@ -280,14 +283,15 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <main class="wrap">
 <div class="backrow" id="backRow"></div>
 <div class="signs" id="signGrid"></div>
+<div class="meta guideline" id="guideLine"></div>
 <nav class="navg"><div class="navlbl" id="navLbl1"></div><div class="tabs" id="tabs1"></div></nav>
 <nav class="navg"><div class="navlbl" id="navLbl2"></div><div class="tabs" id="tabs2"></div></nav>
 <nav class="navg"><div class="navlbl" id="navLbl3"></div><div class="tabs" id="tabs3"></div></nav>
 
 <section class="sec on" id="sec-annual"><div id="annualBox"></div></section>
 <section class="sec" id="sec-monthly"><div id="monthlyBox"></div></section>
-<section class="sec" id="sec-weekly"><div id="weeklyBox"></div></section>
 <section class="sec" id="sec-daily"><div id="dailyBox"></div></section>
+<section class="sec" id="sec-weekly"><div id="weeklyBox"></div></section>
 <section class="sec" id="sec-chart"><div id="chartBox"></div></section>
 <section class="sec" id="sec-long"><div id="longBox"></div></section>
 <section class="sec" id="sec-all2027"><div id="all2027Box"></div></section>
@@ -331,7 +335,9 @@ months:["يناير","فبراير","مارس","أبريل","مايو","يوني
 chooseMonth:"اختار الشهر",
 chooseDay:"اختار اليوم",
 nextWeek:"الأسبوع القادم — {s}",
-weekNote:"التوقعات الأسبوعية بتتجدد لحالها كل يوم تنين.",
+weekNote:"من إلياس: التوقعات الأسبوعية بتتجدّد لحالها كل يوم تنين، بلا ما تعمل شي.",
+guideSteps:"١ اختار برجك · ٢ اختار نوع التوقعات · ٣ اقرأ التفاصيل",
+tomorrowLbl:"غداً",dayAfterLbl:"بعد بكرا",
 chartTitle:"تحليل خريطة الأبراج",
 chartIntro:"الخريطة الكاملة تُبنى من تاريخ الميلاد وساعته ومكانه. هون بتحصل على برجك الشمسي وتحليل شخصيتك بالتفصيل، مع قراءة العناصر والطباع.",
 chartBtn:"حلّل تاريخي",
@@ -566,7 +572,9 @@ months:["January","February","March","April","May","June","July","August","Septe
 chooseMonth:"Choose a month",
 chooseDay:"Choose a day",
 nextWeek:"Next week — {s}",
-weekNote:"Weekly forecasts refresh every Sunday.",
+weekNote:"From Elias: the weekly forecast renews itself every Monday, with nothing for you to do.",
+guideSteps:"1 pick your sign · 2 choose the forecast · 3 read the details",
+tomorrowLbl:"Tomorrow",dayAfterLbl:"Day after tomorrow",
 chartTitle:"Birth chart reading",
 chartIntro:"A full chart is built from your birth date, time and place. Here you get your sun sign and a detailed personality reading, with element and mode.",
 chartBtn:"Read my chart",
@@ -801,7 +809,9 @@ months:["Januar","Februar","März","April","Mai","Juni","Juli","August","Septemb
 chooseMonth:"Wähle einen Monat",
 chooseDay:"Wähle einen Tag",
 nextWeek:"Nächste Woche — {s}",
-weekNote:"Die Wochenprognose wird jeden Sonntag erneuert.",
+weekNote:"Von Elias: Die Wochenprognose erneuert sich jeden Montag von selbst, ohne dass du etwas tun musst.",
+guideSteps:"1 Zeichen wählen · 2 Prognose wählen · 3 Details lesen",
+tomorrowLbl:"Morgen",dayAfterLbl:"Übermorgen",
 chartTitle:"Deutung des Geburtshoroskops",
 chartIntro:"Ein vollständiges Horoskop entsteht aus Geburtsdatum, Uhrzeit und Ort. Hier bekommst du dein Sonnenzeichen und eine ausführliche Deutung deiner Persönlichkeit, mit Element und Modus.",
 chartBtn:"Mein Datum deuten",
@@ -3409,7 +3419,7 @@ function renderChrome(){
   $("#dYear").placeholder="1995";
   if(keep[0]) dSelEl.value=keep[0]; if(keep[1]) mSelEl.value=keep[1]; if(keep[2]) $("#dYear").value=keep[2];
   if(S.detected){ $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(D.signs[S.detected].n)+" "+SIGNS[signIndex(S.detected)].sym+"</b>"; }
-  const t1=[["annual",u.tabs.annual.replace("{y}",yrNum(S.aYear))],["monthly",u.tabs.monthly],["weekly",u.tabs.weekly],["daily",u.tabs.daily],["luck",cui.luck]];
+  const t1=[["annual",u.tabs.annual.replace("{y}",yrNum(S.aYear))],["monthly",u.tabs.monthly],["daily",u.tabs.daily],["weekly",u.tabs.weekly],["luck",cui.luck]];
   const t2=[["all2027",x.tabs2.all2027],["long",x.tabs2.long],["chart",u.tabs.chart],["facts",x.tabs2.facts]];
   $("#navLbl1").textContent=x.navForecast; $("#navLbl2").textContent=x.navMore;
   $("#tabs1").innerHTML=t1.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
@@ -3418,6 +3428,7 @@ function renderChrome(){
   $("#navLbl3").textContent=cui.nav3;
   $("#tabs3").innerHTML=t3.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===S.sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
+  if($("#guideLine")) $("#guideLine").textContent=u.guideSteps||"";
 }
 
 /* ---------- forecast sections ---------- */
@@ -3460,9 +3471,9 @@ function renderWeekly(){
   const si=signIndex(S.sign);
   const t1=u.weekTitle.replace("{s}",SS.n)+" · "+fmtRange(ws,we), t2=u.nextWeek.replace("{s}",SS.n)+" · "+fmtRange(ns,ne);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
+  <div class="meta" style="margin-top:6px">${esc(u.weekNote)}</div>
   ${skyReading("weekly",new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+3,12))}${skyWeekHTML(S.sign,ws)}</div>
-  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3>${skyWeekHTML(S.sign,ns)}${luckHTML("weekly",si,new Date(ns.getFullYear(),ns.getMonth(),ns.getDate()+3,12))}
-  <div class="meta">${esc(u.weekNote)}</div></div>`;
+  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3>${skyWeekHTML(S.sign,ns)}${luckHTML("weekly",si,new Date(ns.getFullYear(),ns.getMonth(),ns.getDate()+3,12))}</div>`;
 }
 function renderDaily(){
   const u=U(), D=T(), SS=D.signs[S.sign];
@@ -3476,7 +3487,19 @@ function renderDaily(){
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${esc(dtext)}</p>${skyReading("daily",ddt)}${skyDayHours(S.sign,ddt)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
-  <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
+  <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>
+  ${nextDaysHTML(S.sign,ddt)}`;
+}
+function nextDaysHTML(signId,base){
+  const u=U(), t=skyG(), WD=(u.days&&u.days.length?u.days:t.wd);
+  const dts=[0,1,2].map(function(k){return new Date(base.getFullYear(),base.getMonth(),base.getDate()+k,12)});
+  const scs=dts.map(function(d){const h=signHarm(signId,d);return h?h.score:0});
+  const rb=skyRelBuckets(scs);
+  const block=function(k,lbl){
+    const d=dts[k], wd=WD[d.getDay()], head=lbl+" · "+esc(wd)+" "+yrNum(d.getDate())+" "+esc(u.months[d.getMonth()]);
+    return `<h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${head}</h4><p style="margin:0">${esc(skyBriefDay(signId,d,rb[k]))}</p>`;
+  };
+  return `<div class="card">${block(1,u.tomorrowLbl)}${block(2,u.dayAfterLbl)}</div>`;
 }
 
 /* ---------- every sign for 2027 ---------- */
