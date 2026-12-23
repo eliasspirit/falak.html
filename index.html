@@ -3082,8 +3082,8 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-const YMIN=2027,YMAX=2040;
-const S={lang:"ar",sign:"aries",tab:"annual",mSel:new Date().getMonth(),mYear:Math.min(2040,Math.max(2027,new Date().getFullYear())),dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
+const YMIN=2026,YMAX=2040;
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:new Date().getMonth(),mYear:Math.min(2040,Math.max(2026,new Date().getFullYear())),dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
@@ -3403,7 +3403,7 @@ function renderMonthly(){
   const u=U(), D=T(), SS=D.signs[S.sign];
   const chips=u.months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
-  const base=(S.mYear-2027)*12;
+  const base=(S.mYear-YMIN)*12;
   for(let i=0;i<12;i++){const p=uniqText("month",si,base+i,_u); if(i===S.mSel) parts=p;}
   const ybar=YMIN===YMAX?"":`<div class="meta">${esc(u.yearLbl)}</div><div class="yearbar">`+Array.from({length:YMAX-YMIN+1},(_,k)=>YMIN+k).map(y=>`<button class="yb${y===S.mYear?" on":""}" data-myear="${y}">${yrNum(y)}</button>`).join("")+`</div>`;
   const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]).replace("{y}",yrNum(S.mYear));
@@ -3411,12 +3411,21 @@ function renderMonthly(){
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,base+S.mSel)}
   ${ybar}<div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
+function fmtRange(a,b){
+  const u=U(), ma=u.months[a.getMonth()], mb=u.months[b.getMonth()], ya=yrNum(a.getFullYear()), yb=yrNum(b.getFullYear());
+  if(S.lang==="de") return a.getFullYear()===b.getFullYear()&&ma===mb ? `${a.getDate()}. – ${b.getDate()}. ${mb} ${yb}` : `${a.getDate()}. ${ma} ${ya} – ${b.getDate()}. ${mb} ${yb}`;
+  if(a.getFullYear()===b.getFullYear()&&ma===mb) return `${yrNum(a.getDate())} – ${yrNum(b.getDate())} ${mb} ${yb}`;
+  return `${yrNum(a.getDate())} ${ma} ${ya} – ${yrNum(b.getDate())} ${mb} ${yb}`;
+}
 function renderWeekly(){
   const u=U(), D=T(), SS=D.signs[S.sign];
-  const wk=isoWeek(new Date());
+  const now=new Date(), wk=isoWeek(now);
+  const dn=(now.getDay()+6)%7;
+  const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dn), we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
+  const ns=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+7), ne=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+13);
   const _u=new Set(), si=signIndex(S.sign);
   const c1=uniqText("week",si,wk,_u), c2=uniqText("week",si,wk+1,_u);
-  const t1=u.weekTitle.replace("{s}",SS.n), t2=u.nextWeek.replace("{s}",SS.n);
+  const t1=u.weekTitle.replace("{s}",SS.n)+" · "+fmtRange(ws,we), t2=u.nextWeek.replace("{s}",SS.n)+" · "+fmtRange(ns,ne);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
   <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${deepHTML("weekly",si,wk)}</div>
   <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>${luckHTML("weekly",si,wk+1)}
@@ -3686,12 +3695,12 @@ $("#dGo").addEventListener("click",()=>{
 window.addEventListener("popstate",e=>{ applyState(e.state||parseHash()); renderAll(); });
 window.addEventListener("DOMContentLoaded",()=>{
   applyState(parseHash()); if(!ROUTES.includes(S.tab)) S.tab="annual";
-  S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2027,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
   renderAll();
 });
 if(document.readyState!=="loading"){
-  applyState(parseHash()); S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2027,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
+  applyState(parseHash()); S.mSel=new Date().getMonth(); S.mYear=Math.min(2040,Math.max(2026,new Date().getFullYear())); S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
 }
 renderAll();
