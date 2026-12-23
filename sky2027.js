@@ -567,3 +567,28 @@ function skyYearLine(signId,Y){
   const bm=d.best.map(function(i){return u.months[i]}), wm=d.worst.map(function(i){return u.months[i]});
   return t.mbest.replace("{a}",bm[0]).replace("{b}",bm[1]).replace("{c}",bm[2])+" "+t.mhard.replace("{a}",wm[0]).replace("{b}",wm[1]);
 }
+
+/* ===== per-area readings: same aspect maths, one body pair per area ===== */
+var AREA_B={
+ love:["venus","moon"], work:["mars","saturn"], money:["venus","jupiter"],
+ health:["sun","mars"], family:["moon","saturn"], friends:["mercury","venus"],
+ growth:["jupiter","sun"], study:["mercury","saturn"], travel:["jupiter","moon"],
+ peace:["neptune","moon"]};
+function areaScore(signId,dt,area){
+  var c=skyChart(dt); if(!c) return null;
+  var center=signIndex(signId)*30+15;
+  var ANG=[[0,8,2],[60,6,1],[120,8,2],[90,6,-2],[180,8,-1]], score=0, seen=0;
+  (AREA_B[area]||[]).forEach(function(b){
+    var lon=c.lon[b]; if(lon==null||isNaN(lon)) return;
+    seen++;
+    var d=angleDiff(lon,center);
+    for(var k=0;k<ANG.length;k++){
+      var orb=ANG[k][1], w=ANG[k][2], off=Math.abs(d-ANG[k][0]);
+      if(off<orb) score+=w*(1-off/orb);
+    }
+  });
+  if(!seen) return null;
+  const sh=signHarm(signId,dt);
+  const base=sh?sh.score:0;
+  return base*0.6+score*1.8;
+}
