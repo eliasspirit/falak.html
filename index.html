@@ -3082,7 +3082,7 @@ mutable:"Dein Modus ist veränderlich: flexibel und schnell angepasst, und du fi
 sign:{aries:"Dein Mut ist schneller als der der anderen, und das unterscheidet dich.",taurus:"Deine ruhige Geduld gibt Menschen in deiner Nähe Sicherheit.",gemini:"Deine Neugier lässt dich Menschen schnell lesen, und das ist dein Vorteil.",cancer:"Deine Zärtlichkeit ist tief, und dein Gedächtnis behält, was andere vergessen.",leo:"Deine Würde und Präsenz machen dich sichtbar, auch im Schweigen.",virgo:"Deine Genauigkeit löst Probleme, die andere meist übersehen.",libra:"Dein Sinn für Fairness macht dich zur Brücke zwischen Menschen.",scorpio:"Deine Tiefe verunsichert, wer dich nicht versteht, und zieht an, wer dich versteht.",sagittarius:"Deine Freiheit und Ehrlichkeit öffnen Türen, die andere nicht betreten.",capricorn:"Deine Geduld bringt dich dorthin, wo Eilige nie ankommen.",aquarius:"Dein anderes Denken setzt dich deiner Zeit ein Stück voraus.",pisces:"Deine Intuition wirkt wie ein Spiegel und spürt, was andere verbergen."}}
 };
 
-const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
+const S={lang:"ar",sign:"aries",tab:"annual",mSel:0,dSel:1,dMon:new Date().getMonth(),dDay:new Date().getDate(),detected:null,year:new Date().getFullYear(),dq:"",nq:"",cres:null,nres:null,cA:null,cB:null,psel:{},tsel:{},pname:"",purpose:"gen",pdone:false,perr:false};
 
 const $=s=>document.querySelector(s);
 const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
@@ -3420,16 +3420,16 @@ function renderWeekly(){
 }
 function renderDaily(){
   const u=U(), D=T(), SS=D.signs[S.sign];
-  const chips=u.months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
-  const dmax=new Date(2027,S.mSel+1,0).getDate();
-  if(S.dSel>dmax) S.dSel=dmax;
-  const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===S.dSel?" on":""}" data-day="${i+1}">${i+1}</button>`).join("");
+  const chips=u.months.map((m,i)=>`<button class="chip${i===S.dMon?" on":""}" data-dmon="${i}">${esc(m)}</button>`).join("");
+  const dmax=new Date(new Date().getFullYear(),S.dMon+1,0).getDate();
+  if(S.dDay>dmax) S.dDay=dmax;
+  const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===S.dDay?" on":""}" data-dday="${i+1}">${i+1}</button>`).join("");
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
-  for(let m=0;m<=S.mSel;m++){const dm=new Date(2027,m+1,0).getDate();
-    for(let d=1;d<=dm;d++){ if(m<S.mSel||d<=S.dSel){ const p=uniqText("day",si,m*32+d,_u); if(m===S.mSel&&d===S.dSel) parts=p; } }}
-  const title=u.dayTitle.replace("{s}",SS.n)+" · "+S.dSel+" "+u.months[S.mSel];
+  for(let m=0;m<=S.dMon;m++){const dm=new Date(2027,m+1,0).getDate();
+    for(let d=1;d<=dm;d++){ if(m<S.dMon||d<=S.dDay){ const p=uniqText("day",si,m*32+d,_u); if(m===S.dMon&&d===S.dDay) parts=p; } }}
+  const title=u.dayTitle.replace("{s}",SS.n)+" · "+S.dDay+" "+u.months[S.dMon];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.mSel*32+S.dSel)}
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.dMon*32+S.dDay)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
   <div class="meta">${esc(u.chooseDay)}</div><div class="strip">${dchips}</div></div>`;
 }
@@ -3666,6 +3666,8 @@ document.addEventListener("click",e=>{
     const n=document.querySelector(".navg"); if(n) window.scrollTo({top:n.offsetTop-70,behavior:"smooth"}); return; }
   const tb=e.target.closest("[data-tab]"); if(tb){ go({tab:tb.dataset.tab},true); return; }
   const mb=e.target.closest("[data-month]"); if(mb){ go({mSel:+mb.dataset.month},false); return; }
+  const dmb=e.target.closest("[data-dmon]"); if(dmb){ go({dMon:+dmb.dataset.dmon},false); return; }
+  const ddb=e.target.closest("[data-dday]"); if(ddb){ go({dDay:+ddb.dataset.dday},false); return; }
   const db=e.target.closest("[data-day]"); if(db){ go({dSel:+db.dataset.day},false); return; }
   const yr=e.target.closest("[data-year]"); if(yr){ go({year:+yr.dataset.year},false); return; }
 });
@@ -3679,12 +3681,12 @@ $("#dGo").addEventListener("click",()=>{
 window.addEventListener("popstate",e=>{ applyState(e.state||parseHash()); renderAll(); });
 window.addEventListener("DOMContentLoaded",()=>{
   applyState(parseHash()); if(!ROUTES.includes(S.tab)) S.tab="annual";
-  S.mSel=0; S.dSel=1;
+  S.mSel=0; S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
   renderAll();
 });
 if(document.readyState!=="loading"){
-  applyState(parseHash()); S.mSel=0; S.dSel=1;
+  applyState(parseHash()); S.mSel=0; S.dSel=1; S.dMon=new Date().getMonth(); S.dDay=new Date().getDate();
   try{ history.replaceState({tab:S.tab,sign:S.sign,lang:S.lang},"",hashOf()); }catch(e){}
 }
 renderAll();
