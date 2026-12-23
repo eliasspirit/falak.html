@@ -297,6 +297,7 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 <a class="cta" id="waBtn" href="https://wa.me/4924141212179" target="_blank" rel="noopener">واتساب ↗</a>
 </div>
 </footer>
+<script src="astro.js"></script>
 <script>
 /* ===== بيانات عربية ===== */
 window.AR = {
@@ -3090,7 +3091,12 @@ const T=()=>DATA[S.lang], U=()=>DATA[S.lang].ui, X=()=>XUI[S.lang];
 const L=()=>window.LONG[S.lang], DR=()=>window.DREAMS[S.lang], NU=()=>window.NUMS[S.lang], NM=()=>window.NAMES[S.lang], FA=()=>window.FACTS[S.lang], DP=()=>window.DEEP[S.lang], CP=()=>window.COMP[S.lang];
 
 function signIndex(id){return SIGNS.findIndex(s=>s.id===id)}
-function signFromDate(m,d){
+function signFromDate(m,d,y){
+  const yy=(y&&+y>=1600&&+y<=2200)?+y:null;
+  if(yy){
+    const lam=sunLonReal(yy,m,d);
+    if(lam!==null&&!isNaN(lam)) return SIGNS[Math.floor(((lam%360)+360)%360/30)%12].id;
+  }
   for(const s of SIGNS){
     const [sm,sd]=s.s,[em,ed]=s.e;
     if(sm<=em){ if((m===sm&&d>=sd)||(m===em&&d<=ed)||(m>sm&&m<em)) return s.id; }
@@ -3305,7 +3311,7 @@ function renderPerson(){
   let out="";
   if(S.perr) out=`<div class="note" style="margin-top:14px">${esc(u.need)}</div>`;
   if(S.pdone&&ts.d&&ts.m){
-    const their=signFromDate(+ts.m,+ts.d), si=signIndex(their);
+    const their=signFromDate(+ts.m,+ts.d,+ts.y), si=signIndex(their);
     const name=(S.pname||"").trim();
     const pIdx={love:0,work:1,gen:2}[pur];
     const keys=["love","work","gen"], pk=keys[pIdx];
@@ -3317,7 +3323,7 @@ function renderPerson(){
     const close=pick(c.close,h(their,pIdx,23));
     let youBlock="";
     if(ps.d&&ps.m){
-      const mine=signFromDate(+ps.m,+ps.d), sc=compatScore(mine,their);
+      const mine=signFromDate(+ps.m,+ps.d,+ps.y), sc=compatScore(mine,their);
       const v=sc>=80?u.verdictHi:sc>=65?u.verdictMid:u.verdictLo;
       const pl=c.st[elPairKey(mine,their)]||c.st.ff;
       youBlock=dsecHTML(u.resYou,[`${D.signs[mine].n} · ${v} — ${sc}%. ${pl.c}`]);
@@ -3401,7 +3407,7 @@ function renderAnnual(){
   const title=u.annualTitle.replace("{s}",SS.n).replace("{y}",yrNum(S.aYear));
   $("#annualBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagAnnual)}</span>
   <h2>${esc(title)}</h2><div class="meta">${esc(s.sym)} · ${esc(SS.dates)} · ${esc(u.elems[SS.el])} · ${esc(u.mods[SS.mod])}</div>
-  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${deepHTML("annual",si,S.aYear-YMIN)}${yearBar("ayear",S.aYear)}</div>`;
+  <p style="margin-top:14px">${esc(intro)}</p><p>${esc(body)}</p>${deepHTML("annual",si,skyKeyAt(new Date(S.aYear,6,1,12))*4096+(S.aYear-YMIN))}${yearBar("ayear",S.aYear)}</div>`;
 }
 function yrNum(y){return S.lang==="ar"?String(y).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(y)}
 function renderMonthly(){
@@ -3409,11 +3415,12 @@ function renderMonthly(){
   const chips=u.months.map((m,i)=>`<button class="chip${i===S.mSel?" on":""}" data-month="${i}">${esc(m)}</button>`).join("");
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
   const base=(S.mYear-YMIN)*12;
-  for(let i=0;i<12;i++){const p=uniqText("month",si,base+i,_u); if(i===S.mSel) parts=p;}
+  let mIdx=base+S.mSel;
+  for(let i=0;i<12;i++){const idx=skyKeyAt(new Date(S.mYear,i,15,12))*4096+base+i; const p=uniqText("month",si,idx,_u); if(i===S.mSel){parts=p;mIdx=idx;}}
   const ybar=yearBar("myear",S.mYear);
   const title=u.monthTitle.replace("{s}",SS.n).replace("{m}",u.months[S.mSel]).replace("{y}",yrNum(S.mYear));
   $("#monthlyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagMonthly)}</span><h2>${esc(title)}</h2>
-  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,base+S.mSel)}
+  <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("monthly",si,mIdx)}
   ${ybar}<div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div></div>`;
 }
 function fmtRange(a,b){
@@ -3429,11 +3436,12 @@ function renderWeekly(){
   const ws=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dn), we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
   const ns=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+7), ne=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+13);
   const _u=new Set(), si=signIndex(S.sign);
-  const c1=uniqText("week",si,wk,_u), c2=uniqText("week",si,wk+1,_u);
+  const wIdx=skyKeyAt(ws)*4096+wk, nIdx=skyKeyAt(ns)*4096+wk+1;
+  const c1=uniqText("week",si,wIdx,_u), c2=uniqText("week",si,nIdx,_u);
   const t1=u.weekTitle.replace("{s}",SS.n)+" · "+fmtRange(ws,we), t2=u.nextWeek.replace("{s}",SS.n)+" · "+fmtRange(ns,ne);
   $("#weeklyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagWeekly)}</span><h2>${esc(t1)}</h2>
-  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${deepHTML("weekly",si,wk)}</div>
-  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>${luckHTML("weekly",si,wk+1)}
+  <p style="margin-top:12px">${c1.map(esc).join(" ")}</p>${deepHTML("weekly",si,wIdx)}</div>
+  <div class="card"><h3 style="margin-top:0">${esc(t2)}</h3><p>${c2.map(esc).join(" ")}</p>${luckHTML("weekly",si,nIdx)}
   <div class="meta">${esc(u.weekNote)}</div></div>`;
 }
 function renderDaily(){
@@ -3444,7 +3452,7 @@ function renderDaily(){
   const dchips=Array.from({length:dmax},(_,i)=>`<button class="chip${i+1===S.dDay?" on":""}" data-dday="${i+1}">${i+1}</button>`).join("");
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
   for(let m=0;m<=S.dMon;m++){const dm=new Date(2027,m+1,0).getDate();
-    for(let d=1;d<=dm;d++){ if(m<S.dMon||d<=S.dDay){ const p=uniqText("day",si,m*32+d,_u); if(m===S.dMon&&d===S.dDay) parts=p; } }}
+    for(let d=1;d<=dm;d++){ if(m<S.dMon||d<=S.dDay){ const p=uniqText("day",si,skyDayKey(new Date().getFullYear(),m+1,d)*4096+m*32+d,_u); if(m===S.dMon&&d===S.dDay) parts=p; } }}
   const title=u.dayTitle.replace("{s}",SS.n)+" · "+yrNum(S.dDay)+(S.lang==="de"?". ":" ")+u.months[S.dMon];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.dMon*32+S.dDay)}
@@ -3559,6 +3567,61 @@ function renderFacts(){
 }
 
 /* ---------- wheel ---------- */
+
+/* ===== محرك الفلك الحقيقي: مواقع الأجرام والزوايا وأطوار القمر ===== */
+const SKY_EL=["fire","earth","air","water"];
+const SKY_LIST=[["mercury","Mercury"],["venus","Venus"],["mars","Mars"],["jupiter","Jupiter"],["saturn","Saturn"],["uranus","Uranus"],["neptune","Neptune"],["pluto","Pluto"]];
+const SKY_CACHE=new Map();
+function AEOBJ(){return (typeof window!=="undefined")?window.Astronomy:null}
+function skyLon(body,dt){const A=AEOBJ();return A.Ecliptic(A.GeoVector(body,dt,true)).elon}
+function skyMoonLon(dt){const A=AEOBJ();return A.EclipticGeoMoon(dt).lon}
+function skyChart(dt){
+  const A=AEOBJ(); if(!A||!dt||isNaN(dt.getTime())) return null;
+  const key=dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate();
+  const hit=SKY_CACHE.get(key); if(hit!==undefined) return hit;
+  const B=A.Body, lon={}, retro={}, next=new Date(dt.getTime()+86400000);
+  try{
+    lon.sun=skyLon(B.Sun,dt); lon.moon=skyMoonLon(dt);
+    let retroN=0;
+    for(const [k,name] of SKY_LIST){
+      lon[k]=skyLon(B[name],dt);
+      const l2=skyLon(B[name],next);
+      const dl=((l2-lon[k]+540)%360)-180;
+      retro[k]=dl<0; if(dl<0) retroN++;
+    }
+    const sep=(a,b)=>{const d=Math.abs(a-b)%360;return d>180?360-d:d};
+    let harmony=0, aspects=0;
+    const all=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"];
+    for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+      const d=sep(lon[all[i]],lon[all[j]]);
+      if(d<=6){harmony+=1;aspects++;}                        /* اقتران */
+      else if(Math.abs(d-60)<=3){harmony+=1;aspects++;}       /* تثليث خفيف */
+      else if(Math.abs(d-120)<=4){harmony+=2;aspects++;}      /* تثليث */
+      else if(Math.abs(d-90)<=4){harmony-=2;aspects++;}       /* تربيع */
+      else if(Math.abs(d-180)<=5){harmony-=1;aspects++;}      /* تقابل */
+    }
+    const elCount={fire:0,earth:0,air:0,water:0};
+    for(const b of all){const e=SKY_EL[Math.floor(((lon[b]%360)+360)%360/30)%4]; elCount[e]++;}
+    let domEl=0,best=-1;
+    for(let i=0;i<4;i++){const v=elCount[SKY_EL[i]]; if(v>best){best=v;domEl=i;}}
+    const moonEl=SKY_EL[Math.floor(((lon.moon%360)+360)%360/30)%4]===undefined?0:["fire","earth","air","water"].indexOf(SKY_EL[Math.floor(((lon.moon%360)+360)%360/30)%4]);
+    const sunEl=["fire","earth","air","water"].indexOf(SKY_EL[Math.floor(((lon.sun%360)+360)%360/30)%4]);
+    const elong=((lon.moon-lon.sun)%360+360)%360;
+    const phaseIdx=Math.floor(elong/45)%8;            /* 8 أطوار حقيقية */
+    const waxing=elong<180;
+    const hb=Math.max(0,Math.min(12,harmony+6));      /* -6..+6 -> 0..12 */
+    const rb=Math.min(4,retroN);
+    const key2=((((((phaseIdx*4+moonEl)*4+domEl)*4+sunEl)*13+hb)*5+rb)*2+(waxing?1:0));
+    const out={lon,retro,retroN,harmony,aspects,elCount,domEl,moonEl,sunEl,phaseIdx,waxing,key:key2};
+    SKY_CACHE.set(key,out); return out;
+  }catch(e){ SKY_CACHE.set(key,null); return null; }
+}
+function skyKeyAt(dt){const c=skyChart(dt);return c?c.key:0}
+function skyDayKey(y,m,d){return skyKeyAt(new Date(y,m-1,d,12))}
+function sunLonReal(y,m,d){
+  const A=AEOBJ(); if(!A) return null;
+  try{ return skyLon(A.Body.Sun,new Date(Date.UTC(y,m-1,d,12))); }catch(e){ return null; }
+}
 function sunLongitude(y,m,d){
   const jd=Date.UTC(y,m-1,d,12)/86400000+2440587.5;
   const n=jd-2451545.0;
@@ -3569,7 +3632,7 @@ function sunLongitude(y,m,d){
 }
 function wheelSVG(y,m,d,signId){
   const C=170, R=132, rIn=96, rGlyph=118, rHouse=80;
-  let lam=sunLongitude(y,m,d);
+  const _rl=sunLonReal(y,m,d); let lam=(_rl===null||isNaN(_rl))?sunLongitude(y,m,d):_rl;
   let si=Math.floor(lam/30)%12; const target=signIndex(signId);
   if(si!==target) lam=target*30+15;
   const ang=deg=>(deg-90)*Math.PI/180;
@@ -3634,7 +3697,7 @@ function drawChartResult(){
   const u=U(), D=T(), C=CHART[S.lang], x=X(), st=S.cres;
   if(!st) return;
   if(st.bad||!st.day||!st.month){ $("#cOut").innerHTML=`<div class="note" style="margin-top:14px">${esc(u.chartNeed)}</div>`; return; }
-  const id=signFromDate(st.month,st.day), SS=D.signs[id], sm=SIGNS[signIndex(id)];
+  const id=signFromDate(st.month,st.day,st.year), SS=D.signs[id], sm=SIGNS[signIndex(id)];
   const name=st.name||"";
   $("#cOut").innerHTML=`<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
     <h3 style="margin-top:0">${esc(u.chartSun)}: ${esc(SS.n)} ${sm.sym}</h3>
@@ -3694,7 +3757,7 @@ document.addEventListener("click",e=>{
 $("#dGo").addEventListener("click",()=>{
   const d=+$("#dDay").value, m=+$("#dMonth").value, u=U();
   if(!d||!m){ $("#dRes").innerHTML=esc(u.pickErr); return; }
-  const id=signFromDate(m,d); S.sign=id; S.detected=id;
+  const id=signFromDate(m,d,+$("#dYear").value); S.sign=id; S.detected=id;
   $("#dRes").innerHTML=esc(u.yourSign)+": <b>"+esc(T().signs[id].n)+" "+SIGNS[signIndex(id)].sym+"</b>";
   go({sign:id},true);
 });
