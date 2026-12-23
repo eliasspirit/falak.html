@@ -3634,7 +3634,7 @@ function skyLon(body,dt){const A=AEOBJ();return A.Ecliptic(A.GeoVector(body,dt,t
 function skyMoonLon(dt){const A=AEOBJ();return A.EclipticGeoMoon(dt).lon}
 function skyChart(dt){
   const A=AEOBJ(); if(!A||!dt||isNaN(dt.getTime())) return null;
-  const key=dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate();
+  const key=dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate()+"-"+dt.getHours()+"-"+dt.getMinutes();
   const hit=SKY_CACHE.get(key); if(hit!==undefined) return hit;
   const B=A.Body, lon={}, retro={}, next=new Date(dt.getTime()+86400000);
   try{
