@@ -3445,7 +3445,7 @@ function renderDaily(){
   const _u=new Set(), si=signIndex(S.sign); let parts=[];
   for(let m=0;m<=S.dMon;m++){const dm=new Date(2027,m+1,0).getDate();
     for(let d=1;d<=dm;d++){ if(m<S.dMon||d<=S.dDay){ const p=uniqText("day",si,m*32+d,_u); if(m===S.dMon&&d===S.dDay) parts=p; } }}
-  const title=u.dayTitle.replace("{s}",SS.n)+" · "+S.dDay+" "+u.months[S.dMon];
+  const title=u.dayTitle.replace("{s}",SS.n)+" · "+yrNum(S.dDay)+(S.lang==="de"?". ":" ")+u.months[S.dMon];
   $("#dailyBox").innerHTML=`<div class="card"><span class="tag">${esc(u.tagDaily)}</span><h2>${esc(title)}</h2>
   <p style="margin-top:12px">${parts.map(esc).join(" ")}</p>${deepHTML("daily",si,S.dMon*32+S.dDay)}
   <div class="meta">${esc(u.chooseMonth)}</div><div class="strip">${chips}</div>
