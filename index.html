@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07090D">
-<title>Elias Spirit | الأبراج والتوقعات ٢٠٢٧</title>
-<meta name="description" content="الأبراج والتوقعات ٢٠٢٧ بالعربي والإنجليزي والألماني: سنوية وشهرية وأسبوعية ويومية، توقعات لحد ٢٠٤٠، خريطة أبراج، تفسير أحلام، علم أرقام، معاني أسماء، ورموز وعناصر. مجاني بالكامل.">
+<title>Elias Spirit | الأبراج والتوقعات ٢٠٢٦</title>
+<meta name="description" content="الأبراج والتوقعات ٢٠٢٦ بالعربي والإنجليزي والألماني: سنوية وشهرية وأسبوعية ويومية، توقعات لحد ٢٠٤٠، خريطة أبراج، تفسير أحلام، علم أرقام، معاني أسماء، ورموز وعناصر. مجاني بالكامل.">
 <link href="fonts/fonts-3d988ed4b1.css" rel="stylesheet">
 <style>
 :root{
@@ -249,8 +249,8 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 
 <header class="hero">
 <div class="wrap">
-<div class="kick" id="kick">Elias Spirit · 2027</div>
-<h1 id="h1">الأبراج والتوقعات ٢٠٢٧</h1>
+<div class="kick" id="kick">Elias Spirit · 2026</div>
+<h1 id="h1">الأبراج والتوقعات ٢٠٢٦</h1>
 <p id="sub">اثنا عشر برجاً، وأربع نوافذ زمنية: سنة كاملة، شهر، أسبوع، ويوم. اختر برجك أو أدخل تاريخ ميلادك.</p>
 <div class="langline" id="langLine"></div>
 <div class="heroLangs" id="heroLangs"></div>
@@ -299,12 +299,15 @@ body[dir="ltr"] .dsec h4{font-family:'Cormorant Garamond',Georgia,serif;font-siz
 </footer>
 <script src="astro.js"></script>
 <script>
+/* ===== السنة الحالية للعنوان ===== */
+var CUR_YEAR=new Date().getFullYear();
+function arYear(y){return String(y).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});}
 /* ===== بيانات عربية ===== */
 window.AR = {
 ui:{
 brandSub:"فلك · أبراج · توقعات",
-kick:"Elias Spirit · 2027",
-h1:"الأبراج والتوقعات ٢٠٢٧",
+kick:"Elias Spirit · "+CUR_YEAR,
+h1:"الأبراج والتوقعات "+arYear(CUR_YEAR),
 sub:"اثناشر برج وأربع نوافذ وقت: سنة كاملة، شهر، أسبوع، ويوم، وكمان تفسير أحلام وأرقام وأسماء وتوقعات لحد ٢٠٤٠. اختار برجك أو اكتب تاريخ ميلادك.",
 bdayLabel:"اعرف برجك من تاريخ ميلادك",
 dGo:"اعرف برجي",
@@ -538,8 +541,8 @@ closers:[
 window.EN = {
 ui:{
 brandSub:"Astrology · Forecasts",
-kick:"Elias Spirit · 2027",
-h1:"Zodiac Signs & 2027 Forecasts",
+kick:"Elias Spirit · "+CUR_YEAR,
+h1:"Zodiac Signs & "+CUR_YEAR+" Forecasts",
 sub:"Twelve signs and four windows in time: a full year, a month, a week, a day. Pick your sign or enter your birth date.",
 bdayLabel:"Find your sign from your birth date",
 dGo:"Find my sign",
@@ -773,8 +776,8 @@ closers:[
 window.DE = {
 ui:{
 brandSub:"Astrologie · Prognosen",
-kick:"Elias Spirit · 2027",
-h1:"Sternzeichen & Prognosen 2027",
+kick:"Elias Spirit · "+CUR_YEAR,
+h1:"Sternzeichen & Prognosen "+CUR_YEAR,
 sub:"Zwölf Zeichen und vier Zeitfenster: ein ganzes Jahr, ein Monat, eine Woche, ein Tag. Wähle dein Zeichen oder gib dein Geburtsdatum ein.",
 bdayLabel:"Finde dein Zeichen über dein Geburtsdatum",
 dGo:"Zeichen finden",
@@ -3473,7 +3476,7 @@ function renderLong(){
   <p class="meta">${esc(x.longSub)}</p>
   <div class="meta">${esc(x.longPick)}</div><div class="yearbar">${bar}</div>
   <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-  <h3 style="margin-top:0;color:var(--gold)">${yrNum(+y)}</h3><p>${esc(body)}</p></div>
+  <h3 style="margin-top:0;color:var(--gold)">${yrNum(+y)}</h3><p>${esc(body)}</p>${skyReading("long",new Date(+y,6,1,12))}</div>
   <div class="note" style="margin-top:12px">${esc(x.longNote)}</div></div>`;
 }
 
