@@ -1,0 +1,52 @@
+name: Hide the 2027 banner after its window
+
+on:
+  schedule:
+    - cron: '10 23 3 1 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap the banner images for a transparent line
+        run: |
+          set -e
+          TODAY=$(date -u +%Y%m%d)
+          if [ "$TODAY" -lt 20270103 ]; then
+            echo "still inside the banner window, nothing to do"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import zlib, struct
+          def chunk(t, d):
+              c = t + d
+              return struct.pack('>I', len(d)) + c + struct.pack('>I', zlib.crc32(c) & 0xffffffff)
+          w, h = 1800, 1
+          raw = b'\x00' + b'\x00\x00\x00\x00' * w
+          png = (b'\x89PNG\r\n\x1a\n'
+                 + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0))
+                 + chunk(b'IDAT', zlib.compress(raw, 9))
+                 + chunk(b'IEND', b''))
+          for name in ('banner2027-ar.png', 'banner2027-de.png', 'banner2027-en.png'):
+              open(name, 'wb').write(png)
+              print('cleared', name)
+          PY
+      - name: Commit the change
+        run: |
+          set -e
+          git config user.name "Elias Spirit"
+          git config user.email "eliasspirit961@gmail.com"
+          git add banner2027-ar.png banner2027-de.png banner2027-en.png
+          if git diff --cached --quiet; then
+            echo "already clear"
+            exit 0
+          fi
+          git commit -m "Hide the 2027 banner now that its window has closed
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>"
+          git push

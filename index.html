@@ -3420,7 +3420,13 @@ const PROMO={
  ar:{t:"توقعات الأبراج ٢٠٢٧",s:"اضغط وشوف برجك لسنة ٢٠٢٧ شهر بشهر، محسوبة من الفلك",cta:"شوف ٢٠٢٧",alt:"إعلان توقعات الأبراج ٢٠٢٧"},
  en:{t:"Zodiac forecasts 2027",s:"Tap and see your sign for 2027, month by month, computed from the same calculations",cta:"See 2027",alt:"2027 zodiac forecasts"},
  de:{t:"Tierkreisprognosen 2027",s:"Tippe und sieh dein Zeichen für 2027, Monat für Monat, aus denselben Werten",cta:"2027 ansehen",alt:"Tierkreisprognosen 2027"}};
+function promoLive(){
+  var now=new Date();
+  var end=new Date(2027,0,4,0,0,0);
+  return now<end;
+}
 function promoHTML(){
+  if(!promoLive()) return "";
   const p=PROMO[S.lang]||PROMO.ar;
   return `<a class="promo" href="falak2027.html" aria-label="${esc(p.alt)}"><img class="promo-img" src="img2027.jpg" alt="${esc(p.alt)}" loading="lazy"><span class="promo-shade"></span>`+
    `<span class="promo-in"><span class="promo-yr">2027</span><span><span class="promo-t">${esc(p.t)}</span><span class="promo-s" style="display:block">${esc(p.s)}</span></span>`+
