@@ -1,36 +1,22 @@
-name: Hide the 2027 banner after its window
-
+name: Banner expire
 on:
   schedule:
     - cron: "10 23 3 1 *"
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   expire:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Clear the banner images once the window is over
-        run: |
-          TODAY=$(date -u +%Y%m%d)
-          if [ "$TODAY" -lt 20270103 ]; then
-            echo "still inside the banner window, nothing to do"
-            exit 0
-          fi
-          python3 tools/clear-banner.py
-      - name: Commit the cleared images
+      - name: Clear banner images
+        run: python3 tools/clear-banner.py
+      - name: Commit
         run: |
           git config user.name "Elias Spirit"
           git config user.email "eliasspirit961@gmail.com"
           git add banner2027-ar.png banner2027-de.png banner2027-en.png
-          if git diff --cached --quiet; then
-            echo "already clear"
-            exit 0
-          fi
-          git commit -m "Hide the 2027 banner now that its window has closed
-
-Co-authored-by: Perplexity <noreply@perplexity.ai>"
+          git diff --cached --quiet && exit 0
+          git commit -m "Hide the 2027 banner now that its window has closed" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"
           git push
