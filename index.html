@@ -143,6 +143,10 @@ body.t-person{--acc:150,116,178;--gx:46%}
 /* nav groups */
 .navg{margin-top:14px}
 .guideline{text-align:center;margin:12px 0 2px;letter-spacing:.2px;color:rgba(246,238,222,.62);font-size:12px}
+.drow{padding:12px 0;border-bottom:1px dashed rgba(215,183,124,.16)}
+.drow:last-child{border-bottom:0}
+.drow .dh{color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:6px;letter-spacing:.2px}
+.drow p{margin:0;color:#D9D2C4;font-size:13.5px;line-height:2;max-width:78ch}
 .navlbl{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mut);margin:0 0 7px;padding:0 2px}
 @media(max-width:560px){.navlbl{font-size:9.5px;letter-spacing:1.6px}}
 
@@ -3497,7 +3501,7 @@ function nextDaysHTML(signId,base){
   const rb=skyRelBuckets(scs);
   const block=function(k,lbl){
     const d=dts[k], wd=WD[d.getDay()], head=lbl+" · "+esc(wd)+" "+yrNum(d.getDate())+" "+esc(u.months[d.getMonth()]);
-    return `<h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${head}</h4><p style="margin:0">${esc(skyBriefDay(signId,d,rb[k]))}</p>`;
+    return `<div class="drow"><div class="dh">${head}</div><p>${esc(skyDayFull(signId,d,rb[k]))}</p></div>`;
   };
   return `<div class="card">${block(1,u.tomorrowLbl)}${block(2,u.dayAfterLbl)}</div>`;
 }
@@ -3730,6 +3734,37 @@ ar:{
  dshort:["اليوم مدعوم: الحركة بتمشي معك.","اليوم متوازن: خطوة وحدة واضحة بتكفي.","اليوم فيه شدّ: خطوات صغيرة بتوصل."],
  ph:["والبشريات بطيئة: الأفكار بتحتاج وقت لتصير واضحة.","وكل شي عم يوضح شوي شوي.","وأول دفع جدّي بيطلع نتايجو هلق.","والضغط والوضوح بيرتفعوا سوا.","وكل شي مبين على حقيقته والمشاعر عالية.","ووقت الحصاد والمراجعة أقرب من وقت الابتدا.","والتركيز بيروح للتفاصيل، فخفّف الوعود.","ووقت تخلّي أمور وتفضى مكان."],
  elS:["والحماس والسرعة غالبين اليوم.","والتركيز عالشغل والمصاري غالب اليوم.","والكلام والتواصل غالبين اليوم.","والإحساس والحدس عاليين اليوم."],
+ thL:["الفترة بتفتح ملفات جديدة، وأي بداية بتعملها هلق بتلاقي مجال تكبر فيه.",
+  "الأمور بتمشي بسلاسة أكتر من العادة، فاستغل هالهدوء لتخلّص يلي متراكم عندك.",
+  "الفرص موجودة بس صغيرة، وبتطلب منك مبادرة واضحة مش انتظار.",
+  "في عوائق وشدّ، وأي شي بدو يصير بدو صبر ومحاولة تانية مش مرة وحدة.",
+  "التوتر بيطلع بالعلاقات أو بالتوازن، فخفّف التوقعات واحكي واضح من أول مرة.",
+  "الهدوء غالب وما في أحداث كبيرة، وهاد وقت مناسب للترتيب أكتر من الإطلاق."],
+ relS:["وهو من أقوى الأيام بهالفترة، فحط فيه يلي بدك ياه يصير.",
+  "وهو يوم وسط بهالفترة، لا تتوقع كتير منّو ولا تقلّل من قيمتو.",
+  "وهو من أصعب أيام هالفترة، فخد وقتك وقلّل الالتزامات فيه."],
+ adv:["خد خطوة وحدة واضحة وكمّلها لآخرها بدل ما توزّع طاقتك على كذا شي.",
+  "رتّب أولوياتك وبلّش بالأهم، والباقي بيلاقي وقتو لحالو.",
+  "اسمع حدسك، بس راجع التفاصيل قبل ما تقرّر قرار كبير.",
+  "خلي عندك هامش بالوقت، لأن الأمور بتمشي أسرع أو أبطأ من يلي متوقّع.",
+  "قسّم شغلك على خطوات صغيرة، وكل خطوة خلّصها قبل ما تبلّش يلي بعدها.",
+  "ما تتسرّع بالرد عالرسائل المهمة، خد نفس وارجع اقرا قبل ما تبعت.",
+  "حط حدّ واضح للوقت يلي بتعطيه للناس اليوم، وخلّي وقت كمان إلك.",
+  "اسأل سؤال مباشر بدل ما تخمّن، الجواب بيوفّر عليك يوم كامل."],
+ thL2:["قالب جديد عم يتفتح قدامك، وأي خطوة أولى بتعملها هلق بتكبر بسرعة.",
+  "الطريق أسهل من يلي متوقّع، فاستغل النعومة لتنجز يلي بدك ياه بلا مقاومة.",
+  "الفرص هالفترة بتنام بالتفاصيل الصغيرة، وبتصحى وقت تعمل خطوة واضحة.",
+  "في شدّ عم يبطّئ الأمور، والحل إنك تقسّم الشغل وتشتغل على وحدة وحدة.",
+  "الشدّ بيظهر جوا العلاقات أو جوا توازنك الشخصي، فوضّح كلامك من أول جملة.",
+  "الهدوء هو السايد الغالب، وما في شي مستعجل، فاستغله للترتيب والمراجعة."],
+ elS2:["والاندفاع عالي، فالسرعة بتساعد بس بدها تركيز.",
+  "والاهتمام رايح عالشغل والمصاري، فالأرقام بتاخد مساحة اليوم.",
+  "والحكي بياخد مكان، فالكلمة الصحيحة اليوم بتعمل فرق.",
+  "والحدس أوضح من العادة، فالإحساس الداخلي بيعطي إشارة صح."],
+ relS2:["وهو من الأيام القوية بهالفترة، فاستعمله للأشياء يلي بدها دفعة.",
+  "وموقعه وسط هالفترة، فيوم عادي بيقدر يتحوّل لشي مفيد إذا استعملته صح.",
+  "وهو من الأصعب بهالفترة، فقلّل الالتزامات وخد الأمور بهدوء."],
+
  retro:"وفي أمور بترجع أو بتتأجّل، فراجع قبل ما تكمّل.",
  lvl:["يوم صعب: خدها خطوة خطوة","يوم فيه شدّ: خد وقتك","يوم متوازن: خطوة وحدة واضحة بتكفي","يوم قوي: الحركة بتمشي معك","يوم قوي كتير: التوقيت ممتاز"],
  els:["حماس وسرعة غالبين","تركيز عالشغل والمصاري","كلام وتواصل غالبين","إحساس وحدس عاليين"],
@@ -3772,6 +3807,37 @@ en:{
  dshort:["Supported today: movement goes with you.","Balanced today: one clear step is enough.","Friction today: small steps land."],
  ph:["Beginnings are slow: ideas need time to sharpen.","Things are clearing little by little.","The first real push now shows results.","Pressure and clarity rise together.","Everything shows as it is and feelings run high.","Harvest and review matter more than starting.","Focus goes to detail, so promise less.","A good time to drop what is finished."],
  elS:["Drive and speed lead today.","Work and money lead today.","Words and contact lead today.","Feeling and instinct run high today."],
+ thL:["This period opens new files, and any start you make now has room to grow.",
+  "Things flow more easily than usual, so use the calm to clear what has piled up.",
+  "Chances are there but small, and they ask for a clear move from you rather than waiting.",
+  "There are obstacles and friction, and anything that happens needs patience and a second try, not one.",
+  "Tension shows up in relations or in balance, so lower expectations and speak plainly the first time.",
+  "Calm leads and there are no big events, so this is a time for arranging rather than launching."],
+ relS:["It is one of the strongest days in this period, so put in it what you want to happen.",
+  "It is a middle day in this period, so do not expect too much and do not undervalue it.",
+  "It is one of the hardest days in this period, so take your time and promise less."],
+ adv:["Take one clear step and carry it to the end instead of spreading your energy over several things.",
+  "Order your priorities and start with the most important, the rest will find its time.",
+  "Listen to your instinct, but check the details before you make a big decision.",
+  "Keep some room in your time, because things move faster or slower than expected.",
+  "Break your work into small steps and finish each one before starting the next.",
+  "Do not answer important messages in a hurry, breathe and read again before you send.",
+  "Set a clear limit on the time you give people today, and keep some time for yourself.",
+  "Ask a direct question instead of guessing, the answer saves you a whole day."],
+ thL2:["A new frame is opening in front of you, and any first step you take now grows faster than usual.",
+  "The road is softer than expected, so use the smooth stretch to finish what you want without resistance.",
+  "The chances this period hide in small details, and they wake up when you take one clear step.",
+  "Friction is slowing things down, and the way through is to split the work and take it one piece at a time.",
+  "The tension shows up inside relationships or inside your own balance, so say your point in the first sentence.",
+  "Calm is the dominant note and nothing is urgent, so use it for sorting and review."],
+ elS2:["Drive is high, so speed helps but it needs focus.",
+  "Attention is on work and money, so numbers take the space today.",
+  "Words take the lead, and the right sentence today makes a difference.",
+  "Instinct is clearer than usual, so the inner signal is worth trusting."],
+ relS2:["It is one of the strong days in this period, so use it for what needs a push.",
+  "It sits in the middle of this period, an ordinary day that turns useful if you use it well.",
+  "It is one of the hardest days here, so cut the commitments and take things slowly."],
+
  retro:"Some matters come back or get delayed, so check before you continue.",
  lvl:["A hard day: take it step by step","A day with friction: give yourself time","A balanced day: one clear step is enough","A strong day: movement goes with you","A very strong day: excellent timing"],
  els:["drive and speed lead","work and money lead","words and contact lead","feeling and instinct run high"],
@@ -3814,6 +3880,37 @@ de:{
  dshort:["Heute getragen: die Bewegung geht mit dir.","Heute ausgewogen: ein klarer Schritt genügt.","Heute Reibung: kleine Schritte kommen an."],
  ph:["Anfänge sind langsam: Ideen brauchen Zeit.","Es klärt sich Stück für Stück.","Der erste echte Anschub zeigt Ergebnisse.","Druck und Klarheit steigen gemeinsam.","Alles zeigt sich, wie es ist, und Gefühle gehen hoch.","Ernte und Rückblick zählen mehr als Aufbruch.","Der Fokus geht ins Detail, versprich weniger.","Ein guter Moment, Abgeschlossenes loszulassen."],
  elS:["Antrieb und Tempo führen heute.","Arbeit und Geld führen heute.","Worte und Kontakt führen heute.","Gefühl und Instinkt sind heute stark."],
+ thL:["Dieser Zeitraum öffnet neue Themen, und jeder Anfang, den du jetzt machst, hat Raum zu wachsen.",
+  "Die Dinge laufen leichter als sonst, also nutze die Ruhe, um Aufgestautes zu erledigen.",
+  "Chancen sind da, aber klein, und sie verlangen einen klaren Schritt von dir statt Warten.",
+  "Es gibt Hindernisse und Reibung, und was geschieht, braucht Geduld und einen zweiten Versuch, nicht einen.",
+  "Spannung zeigt sich in Beziehungen oder im Gleichgewicht, also senke die Erwartungen und sprich gleich deutlich.",
+  "Ruhe führt und es gibt keine großen Ereignisse, also ist das eine Zeit zum Ordnen statt zum Starten."],
+ relS:["Es ist einer der stärksten Tage in diesem Zeitraum, also lege hinein, was geschehen soll.",
+  "Es ist ein mittlerer Tag in diesem Zeitraum, also erwarte nicht zu viel und unterschätze ihn nicht.",
+  "Es ist einer der härtesten Tage in diesem Zeitraum, also nimm dir Zeit und versprich weniger."],
+ adv:["Mach einen klaren Schritt und bring ihn zu Ende, statt deine Kraft auf mehrere Dinge zu verteilen.",
+  "Ordne deine Prioritäten und beginne mit dem Wichtigsten, der Rest findet seine Zeit.",
+  "Höre auf dein Gefühl, aber prüfe die Details, bevor du eine große Entscheidung triffst.",
+  "Lass etwas Luft in deiner Zeit, denn die Dinge laufen schneller oder langsamer als erwartet.",
+  "Teile deine Arbeit in kleine Schritte und beende jeden, bevor du den nächsten beginnst.",
+  "Beantworte wichtige Nachrichten nicht in Eile, atme und lies noch einmal, bevor du sendest.",
+  "Setze eine klare Grenze für die Zeit, die du heute Menschen gibst, und behalte Zeit für dich.",
+  "Stell eine direkte Frage statt zu raten, die Antwort spart dir einen ganzen Tag."],
+ thL2:["Ein neuer Rahmen öffnet sich vor dir, und jeder erste Schritt, den du jetzt machst, wächst schneller als sonst.",
+  "Der Weg ist weicher als erwartet, also nutze die ruhige Strecke, um ohne Widerstand zu erledigen, was du willst.",
+  "Die Chancen dieses Zeitraums verstecken sich im Kleinen, und sie wachen auf, wenn du einen klaren Schritt machst.",
+  "Reibung bremst die Dinge, und der Weg hindurch ist, die Arbeit zu teilen und Stück für Stück zu gehen.",
+  "Die Spannung zeigt sich in Beziehungen oder in deinem eigenen Gleichgewicht, also sag deinen Punkt im ersten Satz.",
+  "Ruhe ist der Grundton und nichts drängt, also nutze sie zum Sortieren und Prüfen."],
+ elS2:["Der Antrieb ist hoch, Tempo hilft, braucht aber Fokus.",
+  "Die Aufmerksamkeit liegt bei Arbeit und Geld, also bekommen Zahlen heute Raum.",
+  "Das Wort führt, und der richtige Satz heute macht einen Unterschied.",
+  "Der Instinkt ist klarer als sonst, also lohnt es sich, dem inneren Signal zu trauen."],
+ relS2:["Es ist einer der starken Tage in diesem Zeitraum, also nutze ihn für das, was einen Schub braucht.",
+  "Er liegt in der Mitte dieses Zeitraums, ein gewöhnlicher Tag, der nützlich wird, wenn du ihn gut nutzt.",
+  "Es ist einer der schwersten Tage hier, also kürze die Verpflichtungen und geh es ruhig an."],
+
  retro:"Einiges kommt zurück oder verzögert sich, prüfe, bevor du weitermachst.",
  lvl:["Ein harter Tag: Schritt für Schritt","Ein Tag mit Reibung: nimm dir Zeit","Ein ausgewogener Tag: ein klarer Schritt genügt","Ein starker Tag: die Bewegung geht mit dir","Ein sehr starker Tag: ausgezeichnetes Timing"],
  els:["Antrieb und Tempo führen","Arbeit und Geld führen","Worte und Kontakt führen","Gefühl und Instinkt sind stark"],
@@ -3946,7 +4043,7 @@ function skyYearHTML(signId,Y){
   const line=t.best.replace("{a}",bm[0]).replace("{b}",bm[1]).replace("{c}",bm[2])+" "+t.hard.replace("{a}",wm[0]).replace("{b}",wm[1]);
   const mb=rankBuckets(d.scores);
   const rows=u.months.map(function(nm,i){
-    return `<div class="mrow"><b>${esc(nm)}</b><span>${esc(skyBriefDay(signId,new Date(Y,i,15,12),mb[i]))}</span></div>`;
+    return `<div class="drow"><div class="dh">${esc(nm)}</div><p>${esc(skyDayFull(signId,new Date(Y,i,15,12),mb[i]))}</p></div>`;
   }).join("");
   return `<p style="margin-top:14px">${esc(line)}</p><h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${esc(t.months)}</h4>${rows}`;
 }
@@ -3992,6 +4089,22 @@ function skyRelBuckets(arr){
   return out;
 }
 function skyLevel(sc){return sc>=6?4:(sc>=3?3:(sc>=-1?2:(sc>=-4?1:0)))}
+function skyDayFull(signId,dt,bucket){
+  const c=skyChart(dt), sh=signHarm(signId,dt), t=skyG(); if(!c||!sh) return "";
+  const li=bucket==null?2:(bucket===0?3:(bucket===2?1:2));
+  const lv=t.lvl[li]||t.lvl[2];
+  const ti=(sh.top==null?5:sh.top);
+  const dk=dt.getFullYear()+"-"+(dt.getMonth()+1)+"-"+dt.getDate();
+  const dn=dt.getDate();
+  const th=((dn%2===1)&&t.thL2&&t.thL2[ti])?t.thL2[ti]:((t.thL&&t.thL[ti])||t.th[ti]||"");
+  const ei=((c.domEl||0)%4);
+  const el=((dn%3===0)&&t.elS2&&t.elS2[ei])?t.elS2[ei]:((t.elS&&t.elS[ei])||"");
+  const rk=bucket==null?1:bucket;
+  const rel=((dn%4<2)&&t.relS2&&t.relS2[rk])?t.relS2[rk]:((t.relS&&t.relS[rk])||"");
+  const ap=t.adv||[];
+  const av=ap.length?(ap[h("ad"+signId,dk+bucket,13)%ap.length]||""):"";
+  return [lv,th,el,rel,av].filter(Boolean).map(function(x){return /[.!؟]$/.test(x)?x:x+"."}).join(" ");
+}
 function skyBriefDay(signId,dt,bucket){
   const c=skyChart(dt), sh=signHarm(signId,dt), t=skyG(); if(!c||!sh) return "";
   const li=bucket==null?2:(bucket===0?3:(bucket===2?1:2));
@@ -4015,7 +4128,7 @@ function skyWeekHTML(signId,d0){
   const line=t.wsum[b]+" "+t.wday.replace("{a}",WD[d.best]).replace("{b}",WD[d.worst]);
   const rb=rankBuckets(d.days.map(function(o){return o.sc}));
   const rows=d.days.map(function(o,i){
-    return `<div class="mrow"><b>${esc(WD[o.wd])} ${yrNum(o.dt.getDate())}</b><span>${esc(skyBriefDay(signId,new Date(o.dt.getFullYear(),o.dt.getMonth(),o.dt.getDate(),12),rb[i]))}</span></div>`;
+    return `<div class="drow"><div class="dh">${esc(WD[o.wd])} ${yrNum(o.dt.getDate())}</div><p>${esc(skyDayFull(signId,new Date(o.dt.getFullYear(),o.dt.getMonth(),o.dt.getDate(),12),rb[i]))}</p></div>`;
   }).join("");
   return `<p style="margin-top:14px">${esc(line)}</p><h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${esc(t.dTitle)}</h4>${rows}`;
 }
@@ -4036,7 +4149,7 @@ function skyMonthHTML(signId,Y,M){
   const wb=rankBuckets(d.weeks.map(function(w){return w.sc}));
   const rows=d.weeks.map(function(w,i){
     const mid=Math.round((w.a+w.b)/2);
-    return `<div class="mrow"><b>${yrNum(w.a)} – ${yrNum(w.b)}</b><span>${esc(skyBriefDay(signId,new Date(Y,M,mid,12),wb[i]))}</span></div>`;
+    return `<div class="drow"><div class="dh">${yrNum(w.a)} – ${yrNum(w.b)}</div><p>${esc(skyDayFull(signId,new Date(Y,M,mid,12),wb[i]))}</p></div>`;
   }).join("");
   return `<p style="margin-top:14px">${esc(line)}</p><h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${esc(SKYT[S.lang].months)}</h4>${rows}`;
 }
@@ -4050,7 +4163,7 @@ function skyYearQuartersHTML(signId,Y){
   }
   const qb=rankBuckets(rows.map(function(r){return r.avg}));
   const html=rows.map(function(r,i){
-    return `<div class="mrow"><b>${esc(r.lab)}</b><span>${esc(skyBriefDay(signId,new Date(Y,r.q*3+1,15,12),qb[i]))}</span></div>`;
+    return `<div class="drow"><div class="dh">${esc(r.lab)}</div><p>${esc(skyDayFull(signId,new Date(Y,r.q*3+1,15,12),qb[i]))}</p></div>`;
   }).join("");
   return `<h4 style="color:var(--gold);margin:16px 0 2px;font-size:14px">${esc(t.dTitle)}</h4>${html}`;
 }
