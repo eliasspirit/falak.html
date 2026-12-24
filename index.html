@@ -4378,6 +4378,8 @@ renderAll();
 #esG2:not(:empty):before{content:'\00B7';margin-inline-end:4px}
 #esClockT{font-size:13px;font-weight:600;color:#D7B77C;direction:ltr}
 #esClockD{font-size:10px;opacity:.72;direction:ltr}
+@media(max-width:400px){#esClock{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;padding:4px 9px;border-radius:11px;max-width:calc(100vw - 20px)}
+#esGreet{font-size:10px}#esClockT{font-size:11px}#esClockD{font-size:9px;opacity:.7}}
 @media(max-width:640px){#esClock{padding:5px 9px;border-radius:11px;max-width:calc(100vw - 16px)}
 #esGreet{font-size:10px}#esG2{font-size:9px}#esClockT{font-size:12px}#esClockD{font-size:9px}}
 </style>
