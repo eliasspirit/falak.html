@@ -4415,20 +4415,21 @@ function headInfo(){var sy=window.pageYOffset||0,all=document.getElementsByTagNa
   if(/^(AR|EN|DE|FR|TR|Deutsch|English|Arabisch|Englisch|\u0627\u0644\u0639\u0631\u0628\u064a\u0629|\u0627\u0644\u0644\u063a\u0629)$/i.test(txt)&&r.left<vw*0.6){if(r.right>langR)langR=r.right;if(!langL||r.left<langL)langL=r.left}}
  return {brand:brandL,lang:langR,langL:langL};
 }
+function clockArea(x,y,w,h,list){var s=0;for(var i=0;i<list.length;i++){var q=list[i];var ix=Math.min(x+w,q.rr)-Math.max(x,q.l),iy=Math.min(y+h,q.b)-Math.max(y,q.t);if(ix>0&&iy>0)s+=ix*iy}return s}
 function place(){var e=document.getElementById('esClock');e.style.top='0px';e.style.left='0px';e.style.transform='none';
- var list=rects(),w=e.offsetWidth||100,h=e.offsetHeight||52,pad=14;
- var bestX=Math.round((window.innerWidth-w)/2),bestY=window.innerWidth<=640?4:14,bestScore=1e9;
- var hi=headInfo(),done=false;
- if(hi.lang&&hi.brand&&hi.brand-hi.lang>w+12){
-  var lo=Math.ceil(hi.lang+6),up=Math.floor(hi.brand-6-w),mid=(lo+up)/2,cands=[];
-  for(var x=lo;x<=up;x+=2)cands.push(x);
-  cands.sort(function(a,b){return Math.abs(a+w/2-mid)-Math.abs(b+w/2-mid)});
-  for(var c=0;c<cands.length&&!done;c++){for(var y=6;y<=90;y+=3){if(score(cands[c],y,cands[c]+w,y+h,list)===0){bestX=cands[c];bestY=y;done=true;break}}}
+ var list=rects(),w=e.offsetWidth||100,h=e.offsetHeight||52;
+ var st=window.innerWidth<=640?4:14,ymax=window.innerWidth<=640?92:130,vw=window.innerWidth;
+ var cx0=vw/2,best=null;
+ for(var y=st;y<=ymax;y+=4){
+  for(var x=0;x<=vw-w;x+=4){
+   var a=clockArea(x,y,w,h,list);
+   var cx=Math.abs(x+w/2-cx0);
+   var sc=a*10000+cx+Math.abs(y-st)*0.3;
+   if(!best||sc<best.sc){best={x:x,y:y,sc:sc,a:a};if(a===0&&cx<3){y=ymax+1;break}}
+  }
  }
- if(!done){var cols=[Math.round((window.innerWidth-w)/2),window.innerWidth-w-pad,pad],st=window.innerWidth<=640?4:14;
-  bestScore=1e9;bestY=st;
-  for(var c2=0;c2<cols.length;c2++){for(var y2=st;y2<=(window.innerWidth<=640?460:300);y2+=2){var sc=score(cols[c2],y2,cols[c2]+w,y2+h,list);if(sc<bestScore){bestScore=sc;bestX=cols[c2];bestY=y2}if(sc===0)break}if(bestScore===0)break}}
- e.style.left=bestX+'px';e.style.top=bestY+'px';
+ if(!best){best={x:Math.round((vw-w)/2),y:st};}
+ e.style.left=best.x+'px';e.style.top=best.y+'px';
 }
 place();window.addEventListener('resize',place);setTimeout(place,400);setTimeout(place,1500);
 
