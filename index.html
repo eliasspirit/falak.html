@@ -3467,7 +3467,7 @@ function renderChrome(){
   $("#tabs3").innerHTML=t3.map(([k,l])=>`<button class="tb${k===S.tab?" on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
   $("#signGrid").innerHTML=SIGNS.map(s=>`<a href="#" class="sg${s.id===S.sign?" on":""}" data-sign="${s.id}"><span class="sy">${s.sym}</span><span class="sn">${esc(D.signs[s.id].n)}</span></a>`).join("");
   if($("#guideLine")) $("#guideLine").textContent=u.guideSteps||"";
-  const ph=promoHTML(); ["#promoTop","#promoMid"].forEach(k=>{const e2=$(k); if(e2) e2.innerHTML=ph;});
+  const ph=promoHTML(); ["#promoTop","#promoMid"].forEach(k=>{const e2=$(k); if(!e2) return; e2.innerHTML=ph; e2.style.display=ph?"":"none";});
 }
 
 /* ---------- forecast sections ---------- */
