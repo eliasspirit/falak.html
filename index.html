@@ -4319,7 +4319,7 @@ function applyState(st){
 }
 function parseHash(){
   const hsh=(location.hash||"").replace(/^#\/?/,"").split("/");
-  const o={}; if(hsh[0])o.tab=hsh[0]; if(hsh[1])o.sign=hsh[1]; if(hsh[2])o.lang=hsh[2]; return o;
+  const o={}; if(hsh[0])o.tab=hsh[0]; if(hsh[1])o.sign=hsh[1]; if(hsh[2])o.lang=hsh[2]; try{var _q=(new URLSearchParams(location.search)).get("lang"); if(!o.lang&&_q&&/^(ar|de|en)$/.test(_q))o.lang=_q;}catch(e){} return o;
 }
 function go(patch,push){
   if(patch) Object.assign(S,patch);
