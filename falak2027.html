@@ -245,6 +245,7 @@ document.addEventListener("click",function(e){
   var b=e.target.closest("[data-lang]");
   if(b){ lang=b.getAttribute("data-lang"); render(); }
 });
+try{var _q=(new URLSearchParams(location.search)).get("lang"); if(_q&&/^(ar|de|en)$/.test(_q))lang=_q;}catch(e){}
 render();
 fillMonths();
 </script>
